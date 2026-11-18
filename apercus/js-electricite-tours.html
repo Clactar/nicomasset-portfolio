@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>JS Électricité, électricien à Tours</title>
+<meta name="description" content="JS Électricité, entreprise d'électricité générale à Tours : rénovation, chauffage électrique, dépannage, installation. 5,0 sur 5 sur Google. 07 65 71 10 43.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%232E3A4A'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Didot,Georgia,serif' font-size='30' fill='%23EDE6D6'%3EJS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --tuffeau:#EDE6D6; --surface:#F8F4EA; --voile:#E3DAC6; --filet:#D3C8B2;
+  --encre:#26303D; --doux:#5A5F66;
+  --ardoise:#2E3A4A; --ardoise-2:#3A4759; --sur-ardoise:#EEE8DB; --sur-ardoise-doux:#B9BFC6;
+  --loire:#4F7A5E; --loire-fonce:#3F6550; --loire-pale:#9CC1A6;
+  --ombre:0 30px 60px -34px rgba(46,58,74,.55);
+  --ombre-longue:0 46px 90px -42px rgba(46,58,74,.62);
+  --ombre-courte:0 14px 30px -20px rgba(46,58,74,.5);
+  --titre:"Libre Bodoni", "Bodoni 72", Georgia, serif;
+  --texte:"Red Hat Text", "Avenir Next", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--tuffeau);color:var(--encre);font-family:var(--texte);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--loire);color:var(--surface)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--titre);font-weight:500;margin:0;text-wrap:balance;letter-spacing:-.012em}
+p{margin:0}
+.wrap{width:min(1200px,100%);margin:0 auto;padding:0 32px}
+.nobr{white-space:nowrap}
+
+/* En-tête */
+.entete{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:24px}
+.marque{text-decoration:none;display:flex;align-items:baseline;gap:14px}
+.marque b{font-family:var(--titre);font-weight:500;font-size:30px;letter-spacing:-.01em;white-space:nowrap}
+.marque span{font-size:15px;color:var(--doux)}
+.nav{display:flex;align-items:center;gap:30px;font-size:16px}
+.nav a{text-decoration:none;color:var(--doux);transition:color .2s}
+.nav a:hover{color:var(--encre)}
+.nav .tel{color:var(--encre);font-weight:600;padding:10px 20px;border-radius:999px;border:1.5px solid var(--ardoise);white-space:nowrap;transition:background .2s,color .2s}
+.nav .tel:hover{background:var(--ardoise);color:var(--surface)}
+
+/* Héros : grande photo à gauche, carte claire qui la chevauche à droite */
+.heros{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center;padding-top:24px}
+.photo-heros{grid-column:1/8;grid-row:1;margin:0;border-radius:20px;box-shadow:var(--ombre-longue);aspect-ratio:7/7.4;position:relative}
+.photo-heros img{width:100%;height:100%;object-fit:cover;object-position:50% 52%;border-radius:20px}
+.etiquette{position:absolute;left:16px;bottom:16px;background:rgba(248,244,234,.95);color:var(--encre);font-size:14px;font-weight:600;padding:7px 13px;border-radius:10px;box-shadow:var(--ombre-courte);max-width:calc(100% - 32px);line-height:1.35}
+.carte{grid-column:6/13;grid-row:1;position:relative;z-index:2;background:var(--surface);border-radius:24px;box-shadow:var(--ombre-longue);padding:56px 52px 48px;margin-top:80px}
+.carte h1{font-size:clamp(40px,5.4vw,74px);line-height:1;font-weight:500}
+.carte h1 em{font-style:italic;color:var(--loire)}
+.carte-corps p{font-size:18px;color:var(--doux);margin-top:24px;max-width:44ch}
+.boutons{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:600;font-size:16px;padding:15px 26px;border-radius:999px;border:1.5px solid var(--ardoise);transition:transform .22s ease,background .22s ease,color .22s ease;font-family:var(--texte)}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-plein{background:var(--ardoise);color:var(--surface)}
+.btn-plein:hover{background:var(--ardoise-2)}
+.btn-contour{background:transparent;color:var(--ardoise)}
+.btn-contour:hover{background:var(--tuffeau)}
+.btn-loire{background:var(--loire);border-color:var(--loire);color:var(--surface)}
+.btn-loire:hover{background:var(--loire-fonce);border-color:var(--loire-fonce)}
+.btn-clair{border-color:rgba(238,232,219,.45);color:var(--sur-ardoise)}
+.btn-clair:hover{background:var(--ardoise-2)}
+.heures{margin-top:22px;padding-top:18px;border-top:1px solid var(--filet);font-size:16px;color:var(--doux)}
+.heures b{color:var(--encre);font-weight:600}
+
+/* Bandeau de faits */
+.faits{margin-top:72px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:var(--voile);border-radius:20px;padding:10px}
+.fait{padding:22px 24px;border-radius:14px}
+.fait:first-child{background:var(--surface);box-shadow:var(--ombre-courte)}
+.fait b{font-family:var(--titre);font-weight:500;font-size:32px;line-height:1.05;display:block}
+.fait span{display:block;margin-top:6px;font-size:16px;color:var(--doux)}
+.etoiles{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}
+.etoiles i{width:13px;height:13px;background:var(--loire);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+
+/* Prestations : texte + photo en passe-partout */
+.prestations{padding-block:128px 112px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+.prest-texte{grid-column:1/7}
+.prest-texte h2{font-size:clamp(34px,4.2vw,54px);line-height:1.04}
+.prest-texte > p{color:var(--doux);margin-top:22px;max-width:46ch;font-size:18px}
+.prest-liste{list-style:none;margin:40px 0 0;padding:0}
+.prest-liste li{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:24px;padding:20px 0;border-top:1px solid var(--filet);align-items:baseline}
+.prest-liste li:last-child{border-bottom:1px solid var(--filet)}
+.prest-liste h3{font-size:24px;line-height:1.2}
+.prest-liste p{color:var(--doux);font-size:16px}
+.prest-photos{grid-column:8/13;position:relative;margin-top:24px}
+.passe{margin:0;background:var(--surface);padding:14px 14px 0;border-radius:18px;box-shadow:var(--ombre-longue)}
+.passe img{width:100%;aspect-ratio:3/3.7;object-fit:cover;object-position:50% 35%;border-radius:10px}
+.passe figcaption{font-size:15px;color:var(--doux);padding:12px 4px 14px;line-height:1.4}
+.tableau{position:absolute;left:-56px;top:46%;width:min(150px,38%);margin:0;border-radius:12px;box-shadow:var(--ombre);border:6px solid var(--surface);background:var(--surface);transform:rotate(-3deg)}
+.tableau img{width:100%;aspect-ratio:573/860;object-fit:cover;object-position:50% 30%;border-radius:6px}
+
+/* Section ardoise : une maison rénovée */
+.ardoise{background:var(--ardoise);color:var(--sur-ardoise);padding:112px 0 120px}
+.ardoise-haut{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
+.ardoise h2{grid-column:1/7;font-size:clamp(34px,4.4vw,56px);line-height:1.04}
+.ardoise h2 em{font-style:italic;color:var(--loire-pale)}
+.ardoise-intro{grid-column:8/13;color:var(--sur-ardoise-doux);font-size:18px}
+.etapes{margin:64px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
+.etape{position:relative}
+.etape figure{margin:0;width:min(200px,100%);border-radius:14px;box-shadow:0 30px 50px -26px rgba(8,12,18,.85)}
+.etape img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.etape b{display:block;font-family:var(--titre);font-weight:500;font-size:26px;margin-top:16px}
+.etape span{display:block;font-size:16px;color:var(--sur-ardoise-doux);max-width:24ch}
+.etape:nth-child(1){grid-column:1/4}
+.etape:nth-child(2){grid-column:4/7;padding-bottom:40px}
+.etape:nth-child(3){grid-column:7/10;padding-bottom:80px}
+.etape:nth-child(3) figure{aspect-ratio:auto}
+.etape:nth-child(3) img{aspect-ratio:3/4}
+.fil{position:absolute;left:0;right:0;top:-34px;height:1px;background:rgba(238,232,219,.18)}
+.temoin{grid-column:10/13;align-self:start;background:var(--ardoise-2);border-radius:20px;padding:30px 28px;margin-top:-10px}
+.temoin p{font-family:var(--titre);font-style:italic;font-size:23px;line-height:1.35;color:var(--sur-ardoise)}
+.temoin cite{display:block;margin-top:14px;font-style:normal;font-size:15px;color:var(--sur-ardoise-doux)}
+.temoin cite b{color:var(--sur-ardoise);font-weight:600}
+
+/* Chantier : deux photos décalées et texte */
+.chantier{padding-block:128px 104px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center}
+.chantier-photos{grid-column:1/8;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:24px;align-items:start}
+.spot{grid-column:1/5;margin:0;border-radius:20px;box-shadow:var(--ombre-longue);position:relative;aspect-ratio:3/4}
+.spot img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;border-radius:20px}
+.combles{grid-column:5/8;margin:120px 0 0;border-radius:999px 999px 18px 18px;box-shadow:var(--ombre);aspect-ratio:3/4.6;position:relative}
+.combles img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;border-radius:999px 999px 18px 18px}
+.combles .etiquette{bottom:14px;left:12px}
+.vmc{grid-column:5/8;margin:20px 0 0;display:flex;gap:14px;align-items:center}
+.vmc img{width:min(110px,45%);aspect-ratio:1/1;object-fit:cover;border-radius:12px;box-shadow:var(--ombre-courte)}
+.vmc figcaption{font-size:15px;color:var(--doux);line-height:1.4}
+.chantier-texte{grid-column:9/13}
+.chantier-texte h2{font-size:clamp(34px,4.2vw,52px);line-height:1.04}
+.chantier-texte p{color:var(--doux);margin-top:22px;font-size:18px}
+.lien{display:inline-block;margin-top:24px;font-weight:600;color:var(--ardoise);text-decoration:underline;text-decoration-color:var(--loire);text-decoration-thickness:2px;text-underline-offset:6px;transition:color .2s}
+.lien:hover{color:var(--loire)}
+
+/* Avis */
+.avis{padding-block:24px 128px}
+.avis-tete{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid var(--filet)}
+.avis-tete h2{font-size:clamp(34px,4.2vw,52px);line-height:1.04;max-width:16ch}
+.score{display:flex;align-items:baseline;gap:14px;text-decoration:none}
+.score b{font-family:var(--titre);font-weight:500;font-size:64px;line-height:1;color:var(--loire)}
+.score span{font-size:16px;color:var(--doux)}
+.avis-grille{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:48px;margin-top:56px}
+.avis blockquote{margin:0}
+.avis blockquote p{font-family:var(--titre);font-size:24px;line-height:1.35;text-wrap:pretty}
+.avis cite{display:block;margin-top:12px;font-style:normal;font-size:15px;color:var(--doux)}
+.avis cite b{color:var(--encre);font-weight:600}
+.av-1{grid-column:1/7}
+.av-1 p{font-size:clamp(26px,2.8vw,36px);font-style:italic;line-height:1.28}
+.av-2{grid-column:8/13;background:var(--surface);border-radius:20px;padding:32px;box-shadow:var(--ombre)}
+.av-3{grid-column:2/6}
+.av-4{grid-column:7/12}
+
+/* Contact */
+.contact{padding-block:0 128px}
+.contact-bloc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;background:var(--surface);border-radius:28px;box-shadow:var(--ombre-longue);overflow:clip}
+.contact-gauche{grid-column:1/7;padding:56px 48px}
+.contact h2{font-size:clamp(34px,4.2vw,52px);line-height:1.04}
+.contact-gauche > p{color:var(--doux);margin-top:16px;font-size:18px;max-width:40ch}
+.gros-tel{display:block;margin-top:28px;font-family:var(--titre);font-weight:500;font-size:clamp(34px,4vw,52px);line-height:1;text-decoration:none;white-space:nowrap;color:var(--ardoise)}
+.gros-tel:hover{color:var(--loire)}
+.contact-droite{grid-column:7/13;background:var(--voile);padding:48px}
+.coord{padding:16px 0;border-top:1px solid var(--filet)}
+.coord:first-child{border-top:0;padding-top:0}
+.coord span{display:block;font-size:14px;color:var(--doux);font-weight:600}
+.coord a,.coord p{display:block;font-size:17px;margin-top:4px}
+.coord a{text-decoration:none;font-weight:600}
+.coord a:hover{text-decoration:underline;text-decoration-color:var(--loire);text-underline-offset:4px}
+.semaine{display:grid;grid-template-columns:auto auto;gap:2px 20px;justify-content:start;margin-top:4px}
+
+/* Pied */
+.pied{background:var(--ardoise);color:var(--sur-ardoise);padding:72px 0 36px}
+.pied-grille{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:32px}
+.pied-marque{grid-column:1/6}
+.pied-marque b{font-family:var(--titre);font-weight:500;font-size:36px;display:block}
+.pied-marque p{color:var(--sur-ardoise-doux);margin-top:8px;max-width:34ch}
+.pied-col{grid-column:span 3;font-size:16px}
+.pied-col span{display:block;color:var(--loire-pale);font-size:14px;font-weight:600;margin-bottom:10px}
+.pied-col a{display:block;text-decoration:none;color:var(--sur-ardoise);margin-bottom:4px}
+.pied-col a:hover{text-decoration:underline;text-underline-offset:4px}
+.pied-col p{color:var(--sur-ardoise-doux)}
+.pied-bas{margin-top:56px;padding-top:22px;border-top:1px solid rgba(238,232,219,.14);color:var(--sur-ardoise-doux);font-size:14px}
+.proposition{background:var(--ardoise);color:#9AA2AC;text-align:center;font-size:13px;padding:0 24px 28px}
+
+/* Mouvement : photos seulement */
+@media (prefers-reduced-motion:no-preference){
+  .js .photo-heros{opacity:0;transform:scale(.975)}
+  .pret .photo-heros{opacity:1;transform:none;transition:opacity 1.1s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+  .js .apparait{opacity:0;transform:translateY(24px)}
+  .apparait.vu{opacity:1;transform:none;transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+  .tableau.apparait.vu{transform:rotate(-3deg);transition-delay:.15s}
+  .combles.apparait.vu{transition-delay:.12s}
+}
+
+/* Tablette */
+@media (max-width:1080px){
+  .carte{padding:44px 36px 36px}
+  .tableau{left:-16px}
+  .faits{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .etapes{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:40px}
+  .etape:nth-child(n){grid-column:auto;padding-bottom:0}
+  .temoin{grid-column:1/-1;margin-top:0}
+}
+/* Téléphone */
+@media (max-width:860px){
+  .wrap{padding:0 20px}
+  .nav a:not(.tel){display:none}
+  .marque span{display:none}
+  .heros{display:flex;flex-direction:column;padding-top:8px}
+  .carte{display:contents}
+  .carte h1{order:1;font-size:clamp(38px,11vw,60px);padding:0 2px}
+  .photo-heros{order:2;margin-top:22px;aspect-ratio:4/4.1}
+  .photo-heros img{object-position:50% 48%}
+  .carte-corps{order:3;position:relative;z-index:2;background:var(--surface);border-radius:20px;box-shadow:var(--ombre-longue);padding:8px 22px 24px;margin:-56px 12px 0}
+  .carte-corps p{font-size:17px;max-width:none}
+  .photo-heros .etiquette{top:14px;bottom:auto}
+  .faits{margin-top:44px}
+  .fait b{font-size:26px}
+  .prestations{display:flex;flex-direction:column;padding-block:88px 72px}
+  .prest-liste li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .prest-photos{margin-top:48px;width:calc(100% - 28px);align-self:flex-end}
+  .tableau{left:-28px;top:40%;width:min(120px,36%)}
+  .ardoise{padding:80px 0}
+  .ardoise-haut{display:flex;flex-direction:column;align-items:stretch;gap:20px}
+  .etapes{display:flex;flex-direction:column;gap:32px;margin-top:48px}
+  .etape{display:grid;grid-template-columns:minmax(0,140px) minmax(0,1fr);gap:18px;align-items:center}
+  .etape b{margin-top:0;font-size:24px}
+  .fil{display:none}
+  .chantier{display:flex;flex-direction:column;gap:44px;padding-block:88px 72px}
+  .chantier-texte{order:-1}
+  .chantier-photos{width:100%;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:14px}
+  .combles{margin-top:64px}
+  .vmc{grid-column:1/-1;margin-top:20px}
+  .avis{padding-block:0 88px}
+  .avis-grille{display:flex;flex-direction:column;gap:36px;margin-top:40px}
+  .av-2{padding:26px}
+  .contact{padding-block:0 88px}
+  .contact-bloc{display:flex;flex-direction:column;border-radius:24px}
+  .contact-gauche{padding:36px 24px}
+  .contact-droite{padding:32px 24px}
+  .pied-grille{display:flex;flex-direction:column}
+}
+@media (max-width:520px){
+  .faits{grid-template-columns:minmax(0,1fr)}
+  .combles .etiquette{display:none}
+}
+@media (max-width:420px){
+  .btn{width:100%;white-space:normal;text-align:center}
+  .boutons{flex-direction:column}
+  .nav .tel{padding:9px 14px;font-size:15px}
+  .marque b{font-size:26px}
+  .carte-corps{margin:-48px 6px 0;padding:6px 18px 22px}
+  .gros-tel{font-size:32px}
+  .etape{grid-template-columns:minmax(0,112px) minmax(0,1fr)}
+}
+@media (max-width:350px){
+  .marque b{font-size:22px}
+}
+</style>
+</head>
+<body>
+<header class="wrap entete">
+  <a class="marque" href="#haut" id="haut"><b>JS Électricité</b><span>Électricien à Tours</span></a>
+  <nav class="nav" aria-label="Menu">
+    <a href="#prestations">Prestations</a>
+    <a href="#renovation">Rénovation</a>
+    <a href="#avis">Avis</a>
+    <a class="tel" href="tel:+33765711043">07&nbsp;65&nbsp;71&nbsp;10&nbsp;43</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap">
+    <div class="heros">
+      <figure class="photo-heros">
+        <img src="assets/js-electricite-tours/couloir-faux-plafond-eclairage-led.webp" alt="Long couloir aux portes grises, faux plafond en dalles blanches et plafonnier LED rond allumé, posé par JS Électricité" width="1200" height="1600" fetchpriority="high">
+        <figcaption class="etiquette">Faux plafond et éclairage LED d'un couloir</figcaption>
+      </figure>
+      <div class="carte">
+        <h1>Votre électricien à <em>Tours</em>.</h1>
+        <div class="carte-corps">
+          <p>Entreprise d'électricité générale&nbsp;: rénovation, chauffage électrique, dépannage et installation, du tableau électrique au point lumineux.</p>
+          <div class="boutons">
+            <a class="btn btn-plein" href="tel:+33765711043"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Appeler le <span class="nobr">07&nbsp;65&nbsp;71&nbsp;10&nbsp;43</span></span></a>
+            <a class="btn btn-contour" href="https://wa.me/33765711043" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+          </div>
+          <p class="heures"><b>Du lundi au vendredi</b>, de 8&nbsp;h à 17&nbsp;h&nbsp;30</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faits" aria-label="En bref">
+      <div class="fait"><b>5,0 sur&nbsp;5<span class="etoiles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></b><span>18 avis sur Google</span></div>
+      <div class="fait"><b>«&nbsp;Réactif&nbsp;»</b><span>relevé 7 fois dans les avis Google</span></div>
+      <div class="fait"><b>8&nbsp;h à 17&nbsp;h&nbsp;30</b><span>du lundi au vendredi</span></div>
+      <div class="fait"><b>Tours</b><span>12 rue Desteur, 37000</span></div>
+    </div>
+  </section>
+
+  <section class="wrap prestations" id="prestations">
+    <div class="prest-texte">
+      <h2>L'électricité générale, de la rénovation au dépannage.</h2>
+      <p>Une maison à rénover, un radiateur à brancher, un tableau à refaire&nbsp;: JS Électricité s'en occupe, du devis aux travaux.</p>
+      <ul class="prest-liste">
+        <li><h3>Rénovation</h3><p>Rénovation de l'électricité d'une pièce ou d'une maison entière.</p></li>
+        <li><h3>Tableau électrique</h3><p>Rénovation d'un tableau électrique basse tension.</p></li>
+        <li><h3>Chauffage électrique</h3><p>Pose et branchement de radiateurs électriques.</p></li>
+        <li><h3>Installation</h3><p>Points lumineux, prises, alimentation d'un volet roulant.</p></li>
+        <li><h3>Dépannage</h3><p>Un souci de branchement, une panne&nbsp;: un appel suffit.</p></li>
+      </ul>
+    </div>
+    <div class="prest-photos">
+      <figure class="passe apparait">
+        <img src="assets/js-electricite-tours/boite-de-derivation-bornes-wago.webp" alt="Boîte de dérivation ouverte sur un mur crépi, fils raccordés par des bornes à levier orange" width="1200" height="1600" loading="lazy">
+        <figcaption>Boîte de dérivation, fils raccordés et rangés.</figcaption>
+      </figure>
+      <figure class="tableau apparait">
+        <img src="assets/js-electricite-tours/tableau-electrique-renove-trois-rangees.webp" alt="Tableau électrique blanc neuf à trois rangées" width="573" height="960" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="ardoise" id="renovation">
+    <div class="wrap">
+      <div class="ardoise-haut">
+        <h2>Une maison rénovée, <em>du câble au mur fini</em>.</h2>
+        <p class="ardoise-intro">Une rénovation suivie par JS Électricité et publiée sur sa page&nbsp;: les câbles tirés au plafond, les gaines en attente dans les murs, puis la pièce terminée avec ses prises et son radiateur.</p>
+      </div>
+      <ol class="etapes">
+        <li class="etape">
+          <figure class="apparait"><img src="assets/js-electricite-tours/chantier-cables-plafond-avant-renovation.webp" alt="Pièce avant rénovation, câbles noirs tirés au plafond" width="960" height="720" loading="lazy"></figure>
+          <div><b>Avant</b><span>Les anciens câbles courent au plafond et le long des murs.</span></div></li>
+        <li class="etape">
+          <figure class="apparait"><img src="assets/js-electricite-tours/piece-en-renovation-saignees-murs.webp" alt="Même pièce pendant les travaux, murs rebouchés et gaines en attente" width="960" height="720" loading="lazy"></figure>
+          <div><b>Pendant</b><span>Gaines et boîtiers en attente, murs rebouchés.</span></div></li>
+        <li class="etape">
+          <figure class="apparait"><img src="assets/js-electricite-tours/piece-renovee-radiateur-vertical-blanc.webp" alt="Pièce rénovée, murs gris clair et radiateur électrique vertical blanc" width="720" height="960" loading="lazy"></figure>
+          <div><b>Après</b><span>Murs gris clair, prises posées, radiateur vertical.</span></div></li>
+        <li class="temoin">
+          <p>«&nbsp;Nous avons confié la rénovation complète de l'électricité de notre maison à Jeremy.&nbsp;»</p>
+          <cite><b>Anne</b>, recommandation Facebook</cite>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap chantier" id="chantier">
+    <div class="chantier-photos">
+      <figure class="spot apparait">
+        <img src="assets/js-electricite-tours/couloir-pose-spot-dalle-faux-plafond.webp" alt="Couloir pendant le chantier : dalle de faux plafond retirée et nouvelle dalle percée pour un spot" width="1200" height="1600" loading="lazy">
+        <figcaption class="etiquette">Une dalle percée pour le spot</figcaption>
+      </figure>
+      <figure class="combles apparait">
+        <img src="assets/js-electricite-tours/combles-gaines-vmc-charpente.webp" alt="Combles sous charpente bois, gaine de VMC isolée et câbles" width="1200" height="1600" loading="lazy">
+        <figcaption class="etiquette">Dans les combles</figcaption>
+      </figure>
+      <figure class="vmc">
+        <img src="assets/js-electricite-tours/caisson-vmc-trappe-gaines.webp" alt="Caisson de VMC et gaines souples dans un placard technique" width="1009" height="757" loading="lazy">
+        <figcaption>Caisson de VMC dans un placard technique.</figcaption>
+      </figure>
+    </div>
+    <div class="chantier-texte">
+      <h2>Au plafond comme dans les combles.</h2>
+      <p>Un couloir pendant le chantier&nbsp;: une dalle de faux plafond retirée, la nouvelle percée pour son spot, puis le couloir éclairé. Et sous la charpente, les gaines et les câbles qui rejoignent la maison.</p>
+      <a class="lien" href="https://www.facebook.com/profile.php?id=100082965627835" target="_blank" rel="noopener">Voir la page Facebook de JS Électricité</a>
+    </div>
+  </section>
+
+  <section class="wrap avis" id="avis">
+    <div class="avis-tete">
+      <h2>Ce que disent ses clients.</h2>
+      <a class="score" href="https://www.google.com/maps/place/JS+%C3%89lectricit%C3%A9+-+%C3%89lectricien+Tours/@47.3744701,0.685925,17z/data=!4m8!3m7!1s0xa17126568d9dbed9:0x548fcdd6ebebc2c0!8m2!3d47.3744701!4d0.685925!9m1!1b1!16s%2Fg%2F11sprshskn" target="_blank" rel="noopener"><b>5,0</b><span>sur&nbsp;5, 18 avis Google</span></a>
+    </div>
+    <div class="avis-grille">
+      <blockquote class="av-1"><p>«&nbsp;Jeremy a été très réactif, de très bons conseils, et professionnel.&nbsp;»</p><cite><b>Clotilde</b>, décoratrice d'intérieur</cite></blockquote>
+      <blockquote class="av-2"><p>«&nbsp;Nous l'avons appelé le matin et en tout début d'après-midi Jérémy est intervenu.&nbsp;»</p><cite><b>Sophie</b>, branchement d'un radiateur électrique</cite></blockquote>
+      <blockquote class="av-3"><p>«&nbsp;Travail de qualité, soigné et toujours avec le sourire.&nbsp;»</p><cite><b>Thibaut</b>, avis Google</cite></blockquote>
+      <blockquote class="av-4"><p>«&nbsp;Devis réactif et clair, travaux réalisés.&nbsp;»</p><cite><b>Justine</b>, alimentation d'un volet roulant</cite></blockquote>
+    </div>
+  </section>
+
+  <section class="wrap contact" id="contact">
+    <div class="contact-bloc">
+      <div class="contact-gauche">
+        <h2>Un devis, une panne&nbsp;? Appelez.</h2>
+        <p>Par téléphone, par WhatsApp ou par mail, du lundi au vendredi.</p>
+        <a class="gros-tel" href="tel:+33765711043">07&nbsp;65&nbsp;71&nbsp;10&nbsp;43</a>
+        <div class="boutons">
+          <a class="btn btn-loire" href="tel:+33765711043">Appeler JS Électricité</a>
+          <a class="btn btn-contour" href="mailto:js.electricite@outlook.fr?subject=Demande%20de%20devis">Écrire un mail</a>
+        </div>
+      </div>
+      <div class="contact-droite">
+        <div class="coord"><span>Mail</span><a href="mailto:js.electricite@outlook.fr">js.electricite@outlook.fr</a></div>
+        <div class="coord"><span>WhatsApp</span><a href="https://wa.me/33765711043" target="_blank" rel="noopener">+33&nbsp;7&nbsp;65&nbsp;71&nbsp;10&nbsp;43</a></div>
+        <div class="coord"><span>Adresse</span><p>12 rue Desteur, 37000 Tours</p></div>
+        <div class="coord"><span>Horaires</span><div class="semaine"><span>Lundi au vendredi</span><p>8&nbsp;h à 17&nbsp;h&nbsp;30</p><span>Samedi et dimanche</span><p>fermé</p></div></div>
+        <div class="coord"><span>En ligne</span><a href="https://www.facebook.com/profile.php?id=100082965627835" target="_blank" rel="noopener">Page Facebook</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied-grille">
+      <div class="pied-marque"><b>JS Électricité</b><p>Électricité générale à Tours&nbsp;: rénovation, chauffage électrique, dépannage, installation.</p></div>
+      <div class="pied-col"><span>Joindre JS Électricité</span><a href="tel:+33765711043">07&nbsp;65&nbsp;71&nbsp;10&nbsp;43</a><a href="mailto:js.electricite@outlook.fr">js.electricite@outlook.fr</a><a href="https://www.facebook.com/profile.php?id=100082965627835" target="_blank" rel="noopener">Facebook</a></div>
+      <div class="pied-col"><span>Adresse et horaires</span><p>12 rue Desteur, 37000 Tours</p><p>Du lundi au vendredi, 8&nbsp;h à 17&nbsp;h&nbsp;30</p></div>
+    </div>
+    <div class="pied-bas">JS Électricité, électricien à Tours</div>
+  </div>
+</footer>
+<div class="proposition">Proposition de Nicolas Masset pour JS Électricité</div>
+
+<script>
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('pret')));
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.apparait').forEach(el=>io.observe(el));
+}else{document.querySelectorAll('.apparait').forEach(el=>el.classList.add('vu'))}
+</script>
+</body>
+</html>
