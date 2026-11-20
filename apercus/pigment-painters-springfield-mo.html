@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Pigment Painters | Painting contractor in Springfield, MO</title>
+<meta name="description" content="Interior, exterior, cabinet, deck and fence painting in Springfield, Ozark, Republic, Battlefield and Nixa, MO. Family owned, veteran led, since 2020.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231F2350'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='36' fill='%23F0B6CB'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --lin:#EBE6DD;
+  --lin-clair:#F6F3EE;
+  --surface:#FBFAF7;
+  --indigo:#1F2350;
+  --indigo-2:#2A2F68;
+  --rose:#D63A72;
+  --rose-texte:#B8285C;
+  --rose-pale:#F4D3DF;
+  --encre:#1D1E30;
+  --gris:#55566A;
+  --bleu:#5C7A94;
+  --vert:#3E5230;
+  --cedre:#93473A;
+  --ombre:0 30px 60px -34px rgba(31,35,80,.55);
+  --display:"Fraunces",Georgia,serif;
+  --texte:"Epilogue",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--lin);color:var(--encre);font-family:var(--texte);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+::selection{background:var(--rose);color:#fff}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.04;margin:0;text-wrap:balance;font-optical-sizing:auto}
+p{margin:0;text-wrap:pretty}
+section{padding:120px 0}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:999px;font-family:var(--texte);font-weight:600;font-size:16px;text-decoration:none;border:2px solid transparent;transition:transform .25s cubic-bezier(.2,.7,.2,1),background-color .25s,color .25s,box-shadow .25s,border-color .25s;text-align:center}
+.btn-plein{background:var(--indigo);color:#fff;box-shadow:0 14px 28px -16px rgba(31,35,80,.75)}
+.btn-plein:hover{background:var(--rose);transform:translateY(-2px);box-shadow:0 20px 34px -18px rgba(214,58,114,.75)}
+.btn-contour{border-color:var(--indigo);color:var(--indigo)}
+.btn-contour:hover{background:var(--indigo);color:#fff;transform:translateY(-2px)}
+.btn-rose{background:var(--rose);color:#fff}
+.btn-rose:hover{background:#fff;color:var(--indigo);transform:translateY(-2px)}
+.btn-clair{border-color:rgba(255,255,255,.6);color:#fff}
+.btn-clair:hover{background:#fff;color:var(--indigo);transform:translateY(-2px)}
+
+/* en-tête */
+.entete{position:sticky;top:0;z-index:20;background:rgba(235,230,221,.95);border-bottom:1px solid rgba(31,35,80,.08)}
+.entete .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:74px}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-size:25px;font-weight:500;color:var(--indigo)}
+.marque i{display:inline-flex}
+.marque i b{width:12px;height:12px;border-radius:50%;margin-left:-4px;border:2px solid var(--lin)}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a.lien{text-decoration:none;font-weight:500;font-size:16px;color:var(--gris)}
+.nav a.lien:hover{color:var(--indigo)}
+.nav .btn{min-height:46px;padding:0 20px}
+.court{display:none}
+
+/* héros */
+.heros{padding:72px 0 0}
+.heros .grille-heros{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:64px;align-items:center}
+.heros h1{font-size:clamp(50px,8.2vw,128px);font-weight:400;line-height:.96;letter-spacing:-.02em;color:var(--indigo);font-variation-settings:"opsz" 144}
+.heros h1 em{font-style:italic;color:var(--rose-texte)}
+.heros .sous{margin-top:28px;font-size:19px;color:var(--gris);max-width:31em}
+.heros .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.toile{position:relative;padding-right:44px}
+.cadre-apres{position:relative;aspect-ratio:5/4;overflow:hidden;border-radius:24px;box-shadow:var(--ombre)}
+.cadre-apres img{position:absolute;bottom:0;left:-24%;height:200%;width:auto;max-width:none}
+.etiquette{position:absolute;left:16px;top:16px;padding:7px 14px;border-radius:999px;background:var(--surface);color:var(--indigo);font-weight:600;font-size:14px;line-height:1.2;box-shadow:0 8px 18px -10px rgba(31,35,80,.6)}
+.etiquette.rose{background:var(--rose);color:#fff}
+.avant-mini{position:absolute;left:-28px;bottom:-40px;width:min(220px,46%);background:var(--surface);padding:8px 8px 34px;border-radius:6px;transform:rotate(-3deg);box-shadow:0 24px 40px -22px rgba(31,35,80,.65)}
+.avant-mini .fen{aspect-ratio:2/1;overflow:hidden;border-radius:3px;position:relative}
+.avant-mini img{position:absolute;top:0;left:0;width:100%;height:200%;max-width:none;object-fit:cover}
+.avant-mini span{position:absolute;left:12px;bottom:8px;font-size:14px;font-weight:600;color:var(--indigo)}
+.pigments{position:absolute;right:0;top:50%;transform:translateY(-50%);display:grid;gap:14px}
+.pigments b{display:block;width:88px;height:88px;border-radius:50%;border:6px solid var(--lin-clair);box-shadow:0 18px 30px -16px rgba(31,35,80,.7)}
+.pig-bleu{background:var(--bleu)}
+.pig-vert{background:var(--vert)}
+.pig-cedre{background:var(--cedre)}
+.legende-toile{margin-top:60px;padding-left:200px;font-size:15px;color:var(--gris)}
+
+/* bandeau de faits */
+.faits{margin-top:88px;border-top:1px solid rgba(31,35,80,.14);border-bottom:1px solid rgba(31,35,80,.14);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;padding:28px 0}
+.fait{display:grid;grid-template-columns:14px minmax(0,1fr);gap:12px;align-items:start}
+.fait i{width:14px;height:14px;border-radius:50%;margin-top:6px}
+.fait strong{display:block;font-family:var(--display);font-weight:500;font-size:21px;line-height:1.2;color:var(--indigo)}
+.fait span{display:block;font-size:15px;line-height:1.45;color:var(--gris);margin-top:2px}
+
+/* méthode */
+.methode .scene{position:relative}
+.methode .scene figure{margin:0;position:relative}
+.methode .scene img{width:100%;aspect-ratio:1422/560;object-fit:cover;object-position:50% 40%;border-radius:22px;box-shadow:var(--ombre)}
+.methode .scene .etiquette{top:20px;left:20px}
+.methode h2{font-size:clamp(38px,4.8vw,66px);color:var(--indigo);max-width:14em;margin-bottom:48px}
+.etapes{position:relative;margin:-72px 48px 0;background:var(--surface);border-radius:20px;box-shadow:0 30px 60px -30px rgba(31,35,80,.45);display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.etape{padding:36px 36px 40px}
+.etape + .etape{border-left:1px solid rgba(31,35,80,.08)}
+.etape .num{font-family:var(--display);font-style:italic;font-size:22px;color:var(--rose-texte)}
+.etape h3{font-size:34px;color:var(--indigo);margin-top:6px}
+.etape p{margin-top:12px;color:var(--gris);font-size:16.5px}
+
+/* armoires */
+.armoires{background:var(--lin-clair)}
+.armoires .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:80px;align-items:center}
+.armoires h2{font-size:clamp(42px,5.6vw,80px);color:var(--indigo)}
+.armoires .intro{margin-top:22px;color:var(--gris);max-width:28em}
+.armoires .actions{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+.avis-court{margin-top:44px;padding:28px 30px;background:var(--surface);border-radius:18px;box-shadow:0 22px 44px -30px rgba(31,35,80,.5)}
+.avis-court blockquote{margin:0;font-family:var(--display);font-size:21px;line-height:1.45;color:var(--encre)}
+.avis-court cite{display:block;margin-top:14px;font-style:normal;font-weight:600;font-size:15px;color:var(--rose-texte)}
+.cheminee{position:relative;padding-bottom:180px}
+.cheminee figure{margin:0}
+.cheminee .avant{width:64%;background:var(--surface);padding:10px 10px 42px;border-radius:6px;transform:rotate(-2.5deg);box-shadow:0 24px 44px -24px rgba(31,35,80,.6);position:relative;z-index:1}
+.cheminee .avant img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:3px}
+.cheminee .avant figcaption{position:absolute;left:14px;bottom:11px;font-size:15px;font-weight:600;color:var(--indigo)}
+.cheminee .apres{position:absolute;right:0;bottom:0;width:80%;z-index:2}
+.cheminee .apres img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:18px;box-shadow:var(--ombre)}
+.cheminee .apres .etiquette{top:auto;bottom:16px}
+.cuisine{margin-top:28px;width:72%;position:relative}
+.cuisine img{width:100%;aspect-ratio:1422/700;object-fit:cover;border-radius:14px;box-shadow:0 22px 40px -26px rgba(31,35,80,.55)}
+.cuisine .etiquette{top:auto;bottom:14px;left:14px}
+
+/* extérieur, sombre */
+.exterieur{background:var(--indigo);color:#DCDDEB}
+.exterieur .haut{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:72px;align-items:end}
+.exterieur h2{font-size:clamp(42px,5.6vw,80px);color:#fff}
+.exterieur h2 + p{margin-top:22px;color:#C6C8DD;max-width:32em}
+.exterieur .types{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.exterieur .types li{padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-size:15.5px}
+.montages{margin-top:72px;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;align-items:start}
+.montage{margin:0;position:relative;background:#F3F1EC;padding:14px;border-radius:14px;box-shadow:0 34px 60px -30px rgba(0,0,0,.7)}
+.montage img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:6px}
+.montage .etiquette{left:28px;top:28px}
+.montage .etiquette.bas{top:calc(50% + 10px)}
+.montage figcaption{padding:14px 6px 2px;color:var(--indigo);font-size:15.5px;font-weight:500}
+.montages .decale{margin-top:120px}
+
+/* avis */
+.avis .grand{max-width:1000px}
+.avis .grand blockquote{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(28px,3.2vw,44px);line-height:1.22;color:var(--indigo);text-wrap:pretty;font-variation-settings:"opsz" 72}
+.avis .grand blockquote::before{content:"\201C";display:block;font-size:110px;line-height:.6;color:var(--rose);margin-bottom:18px}
+.avis .grand cite{display:block;margin-top:24px;font-style:normal;font-weight:600;color:var(--rose-texte)}
+.avis .deux{margin-top:72px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:start}
+.avis .deux figure{margin:0;background:var(--surface);border-radius:20px;padding:32px 34px;box-shadow:0 26px 50px -34px rgba(31,35,80,.5)}
+.avis .deux figure:nth-child(2){margin-top:56px;background:var(--rose-pale);box-shadow:none}
+.avis .deux blockquote{margin:0;font-size:17px;line-height:1.6}
+.avis .deux figcaption{margin-top:16px;font-weight:600;font-size:15px;color:var(--indigo)}
+.avis .lien-avis{margin-top:40px;display:inline-block;font-weight:600;color:var(--indigo);text-underline-offset:4px;text-decoration-color:var(--rose)}
+
+/* terrasses : curseur */
+.terrasse{padding-top:0}
+.terrasse .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:72px;align-items:center}
+.terrasse h2{font-size:clamp(36px,4.4vw,60px);color:var(--indigo)}
+.terrasse p{margin-top:18px;color:var(--gris)}
+.terrasse .astuce{margin-top:18px;font-size:15px}
+.compare{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--ombre);aspect-ratio:2/1;touch-action:pan-y}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.compare .dessus{clip-path:inset(0 calc(100% - var(--pos,50%)) 0 0)}
+.compare .trait{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+.compare .poignee{position:absolute;top:50%;left:var(--pos,50%);width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#fff;box-shadow:0 10px 24px -8px rgba(31,35,80,.6);display:grid;place-items:center;pointer-events:none;color:var(--indigo)}
+.compare .poignee svg{width:24px;height:24px}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.compare .etiquette.g{left:16px;top:16px}
+.compare .etiquette.d{left:auto;right:16px;top:16px}
+.compare:has(input:focus-visible){outline:3px solid var(--rose);outline-offset:4px}
+
+/* à propos */
+.apropos{background:var(--lin-clair)}
+.apropos .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:80px;align-items:start}
+.apropos .annee{font-family:var(--display);font-style:italic;font-size:22px;color:var(--rose-texte)}
+.apropos h2{margin-top:8px;font-size:clamp(40px,5vw,70px);color:var(--indigo)}
+.apropos .texte p{margin-top:20px;color:var(--gris);max-width:34em}
+.apropos .citation{margin-top:32px;font-family:var(--display);font-size:26px;line-height:1.35;color:var(--indigo);max-width:24em}
+.valeurs{list-style:none;margin:0;padding:0}
+.valeurs li{padding:28px 0;border-bottom:1px solid rgba(31,35,80,.12)}
+.valeurs li:first-child{padding-top:0}
+.valeurs h3{font-size:30px;color:var(--indigo)}
+.valeurs p{margin-top:8px;color:var(--gris);font-size:16.5px}
+.bande-photo{margin-top:36px;position:relative}
+.bande-photo img{width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:16px;box-shadow:var(--ombre)}
+.bande-photo .etiquette{top:auto;bottom:14px}
+
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:72px;align-items:center}
+.contact h2{font-size:clamp(38px,4.2vw,60px);color:var(--indigo)}
+.contact .intro{margin-top:20px;color:var(--gris);max-width:30em}
+.villes{margin-top:30px;font-family:var(--display);font-size:clamp(24px,2.6vw,34px);line-height:1.3;color:var(--indigo)}
+.villes a{text-decoration-color:var(--rose);text-underline-offset:5px;text-decoration-thickness:2px}
+.carte-appel{background:var(--rose);color:#fff;border-radius:26px;padding:40px;box-shadow:0 34px 60px -30px rgba(184,40,92,.7)}
+.carte-appel p{font-size:17px;color:#FFE9F1}
+.carte-appel .tel{display:block;margin-top:8px;font-family:var(--display);font-size:46px;line-height:1.1;color:#fff;text-decoration:none;white-space:nowrap}
+.carte-appel .actions{margin-top:26px;display:grid;gap:10px}
+.carte-appel .btn-plein{background:#fff;color:var(--indigo);box-shadow:none}
+.carte-appel .btn-plein:hover{background:var(--indigo);color:#fff}
+
+/* pied */
+.pied{background:#171A3D;color:#C9CADB;padding:80px 0 0}
+.pied .grille{display:grid;grid-template-columns:minmax(0,4fr) repeat(3,minmax(0,3fr));gap:40px}
+.pied .nom{font-family:var(--display);font-size:34px;line-height:1.1;color:#fff}
+.pied h3{font-family:var(--texte);font-size:15px;font-weight:600;color:#F0B6CB;margin-bottom:12px}
+.pied p,.pied li{font-size:16px;line-height:1.65}
+.pied ul{list-style:none;margin:0;padding:0}
+.pied a{color:#fff;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:3px}
+.pied a:hover{text-decoration-color:#F0B6CB}
+.proposition{margin-top:64px;border-top:1px solid rgba(255,255,255,.1);padding:22px 0 26px;font-size:14px;color:#8E90AA}
+
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none;transition:none}
+  .btn{transition:none}
+}
+
+@media (max-width:1080px){
+  .faits{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  section{padding:84px 0}
+  .nav a.lien{display:none}
+  .heros{padding-top:36px}
+  .heros .grille-heros,.armoires .wrap,.exterieur .haut,.terrasse .wrap,.apropos .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr);gap:48px}
+  .legende-toile{padding-left:0;margin-top:56px}
+  .etapes{margin:-40px 0 0;grid-template-columns:minmax(0,1fr)}
+  .etape + .etape{border-left:0;border-top:1px solid rgba(31,35,80,.08)}
+  .montages{grid-template-columns:minmax(0,1fr);gap:32px}
+  .montages .decale{margin-top:0}
+  .avis .deux{grid-template-columns:minmax(0,1fr)}
+  .avis .deux figure:nth-child(2){margin-top:0}
+  .pied .grille{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:600px){
+  body{font-size:16.5px}
+  .toile{padding-right:30px}
+  .pigments{gap:10px}
+  .pigments b{width:58px;height:58px;border-width:4px}
+  .avant-mini{left:-6px;bottom:-34px}
+  .faits{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 16px}
+  .fait:last-child{grid-column:1 / -1}
+  .methode .scene img{aspect-ratio:4/3}
+  .etape{padding:26px 24px 28px}
+  .etape h3{font-size:28px}
+  .cheminee{padding-bottom:150px}
+  .cheminee .avant{width:74%}
+  .cheminee .apres{width:88%}
+  .cuisine{width:100%}
+  .avis .deux figure{padding:26px 22px}
+  .carte-appel{padding:30px 22px}
+  .carte-appel .tel{font-size:36px}
+  .pied .grille{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:420px){
+  .long{display:none}
+  .court{display:inline}
+  .marque{font-size:22px}
+  .fait strong{font-size:19px}
+  .heros .actions{flex-direction:column}
+  .heros .actions .btn,.armoires .actions .btn{width:100%}
+  .heros .sous{font-size:17px}
+  .etiquette{font-size:13px;padding:5px 11px;left:10px;top:10px}
+  .compare .etiquette.d{right:10px}
+  .carte-appel .tel{font-size:32px}
+}
+</style>
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap">
+    <a class="marque" href="#haut"><i aria-hidden="true"><b style="background:var(--bleu);margin-left:0"></b><b style="background:var(--vert)"></b><b style="background:var(--rose)"></b></i>Pigment Painters</a>
+    <nav class="nav" aria-label="Main">
+      <a class="lien" href="#cabinets">Cabinets</a>
+      <a class="lien" href="#exterior">Exterior</a>
+      <a class="lien" href="#reviews">Reviews</a>
+      <a class="lien" href="#about">About</a>
+      <a class="btn btn-plein" href="tel:4178189152"><span class="long">(417) 818-9152</span><span class="court">Call</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="haut">
+  <section class="heros" style="padding-bottom:0">
+    <div class="wrap grille-heros">
+      <div>
+        <h1>Professionals that happen to <em>paint.</em></h1>
+        <p class="sous">Pigment Painters is Springfield, MO's preferred choice for a professional painting company, known for outstanding customer service and for respecting your home. Interiors, cabinets, ceilings, exteriors, decks and fences.</p>
+        <div class="actions">
+          <a class="btn btn-plein" href="tel:4178189152">Call (417) 818-9152</a>
+          <a class="btn btn-contour" href="#contact">Get a free quote</a>
+        </div>
+      </div>
+      <div>
+        <div class="toile rv">
+          <div class="cadre-apres"><img src="assets/pigment-painters-springfield-mo/maison-bardage-blanc-repeint-bleu-avant-apres.webp" alt="A single-story house repainted steel blue with crisp white trim" width="1200" height="1200"><span class="etiquette rose">After</span></div>
+          <figure class="avant-mini" style="margin:0"><div class="fen"><img src="assets/pigment-painters-springfield-mo/maison-bardage-blanc-repeint-bleu-avant-apres.webp" alt="The same house before, with worn white siding" width="1200" height="1200"></div><span>Before</span></figure>
+          <div class="pigments" aria-hidden="true"><b class="pig-bleu"></b><b class="pig-vert"></b><b class="pig-cedre"></b></div>
+        </div>
+        <p class="legende-toile">Steel blue, forest green and cedar: three colors from our own gallery.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="faits">
+        <div class="fait"><i style="background:var(--bleu)"></i><div><strong>Family owned</strong><span>and veteran led</span></div></div>
+        <div class="fait"><i style="background:var(--vert)"></i><div><strong>Since 2020</strong><span>founded by Justin Petrillo</span></div></div>
+        <div class="fait"><i style="background:var(--cedre)"></i><div><strong>Springfield metro</strong><span>Springfield, Ozark, Republic, Battlefield and Nixa</span></div></div>
+        <div class="fait"><i style="background:var(--rose)"></i><div><strong>We call within 24&nbsp;hrs</strong><span>after your quote request</span></div></div>
+        <div class="fait"><i style="background:var(--indigo)"></i><div><strong>Office hours</strong><span>8&nbsp;am to 5&nbsp;pm, Monday to Friday</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="methode">
+    <div class="wrap">
+      <h2>Our team holds itself to an internally high standard.</h2>
+      <div class="scene">
+        <figure class="rv"><img src="assets/pigment-painters-springfield-mo/porte-placard-poncage-atelier.webp" alt="Hands sanding a black cabinet door on a protected work table, primer can beside it" width="1422" height="640" loading="lazy"><span class="etiquette">More time prepping than painting</span></figure>
+      </div>
+      <div class="etapes">
+        <div class="etape"><span class="num">First</span><h3>Present</h3><p>From your initial paint proposal, we present ourselves in a professional manner, and our team acts professionally on every job site.</p></div>
+        <div class="etape"><span class="num">Then</span><h3>Prepare</h3><p>Once a project starts, we take the time to properly prepare your home. More time is spent prepping to paint than actually painting.</p></div>
+        <div class="etape"><span class="num">Finally</span><h3>Paint</h3><p>We hold ourselves responsible for maintaining that standard of painting on every project, with a full crew that finishes faster and better.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="armoires" id="cabinets">
+    <div class="wrap">
+      <div>
+        <h2>Cabinet painting</h2>
+        <p class="intro">Kitchen cabinets, built-ins and millwork. Like every project we take on, more time goes into prepping than into painting, and it shows in the finish.</p>
+        <div class="actions">
+          <a class="btn btn-plein" href="https://www.pigmentpainters.com/services/cabinet-painter/">See cabinet painting</a>
+          <a class="btn btn-contour" href="tel:4178189152">Ask about your cabinets</a>
+        </div>
+        <figure class="avis-court" style="margin-inline:0">
+          <blockquote>Pigment Painters exceeded our expectations! A quality staff transformed our kitchen cabinets. They listened to our concerns, and provided the finished product we had envisioned!</blockquote>
+          <cite>Doug Bell</cite>
+        </figure>
+      </div>
+      <div>
+        <div class="cheminee">
+          <figure class="avant rv"><img src="assets/pigment-painters-springfield-mo/cheminee-bibliotheque-bois-avant.webp" alt="Orange stained wood fireplace mantel with built-in bookcases" width="1564" height="782" loading="lazy"><figcaption>Before</figcaption></figure>
+          <figure class="apres rv"><img src="assets/pigment-painters-springfield-mo/cheminee-bibliotheque-repeinte-blanc-apres.webp" alt="The same mantel and bookcases painted off-white" width="1564" height="782" loading="lazy"><span class="etiquette rose">After, same mantel</span></figure>
+        </div>
+        <figure class="cuisine rv" style="margin-left:auto;margin-right:0"><img src="assets/pigment-painters-springfield-mo/meubles-cuisine-repeints-blanc-casse.webp" alt="Lower kitchen cabinets painted off-white with black pulls" width="1422" height="640" loading="lazy"><span class="etiquette">Kitchen cabinets, off-white</span></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="exterieur" id="exterior">
+    <div class="wrap">
+      <div class="haut">
+        <div>
+          <h2>Curb appeal. Your home deserves it.</h2>
+          <p>First impressions matter. Curb appeal is what friends, family or potential homebuyers see when they pull up, and what you get to come home to every day. We paint the whole exterior of your home, or just certain portions.</p>
+        </div>
+        <ul class="types">
+          <li>Houses</li><li>Garages</li><li>Outbuildings and sheds</li><li>Shutters</li><li>Barns</li><li>Garage doors</li>
+        </ul>
+      </div>
+      <div class="montages">
+        <figure class="montage rv"><img src="assets/pigment-painters-springfield-mo/garage-bardage-repeint-bleu-avant-apres.webp" alt="Warped white siding and garage door, then the same wall and door painted blue" width="1200" height="1200" loading="lazy"><span class="etiquette">Before</span><span class="etiquette rose bas">After</span><figcaption>Garage side, siding and door repainted.</figcaption></figure>
+        <figure class="montage decale rv"><img src="assets/pigment-painters-springfield-mo/annexe-bois-repeinte-vert-avant-apres.webp" alt="Dull gray board and batten siding, then painted forest green with yellow-green window trim" width="1200" height="1200" loading="lazy"><span class="etiquette">Before</span><span class="etiquette rose bas">After</span><figcaption>Board and batten, gray to forest green.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="avis" id="reviews">
+    <div class="wrap">
+      <figure class="grand" style="margin:0">
+        <blockquote>I wanted my very traditional home to have a fresh, more contemporary look as it has been on the market for awhile. Justin Petrillo, owner of Pigment Painters helped me turn my vision into a reality.</blockquote>
+        <cite>Judy Wozniak</cite>
+      </figure>
+      <div class="deux">
+        <figure><blockquote>We have very high ceilings in several rooms. Many painters didn't want to tackle it. Pigment Painters had been recommended to us by a neighbor. They did a wonderful job. If we need any other painting done we will definitely call them. Justin's customer service was outstanding as well.</blockquote><figcaption>Gary Drumm</figcaption></figure>
+        <figure><blockquote>We have been very happy with the quality, professionalism, and promptness from Pigment Painters. We had them refinish our kitchen cabinets, which turned out great, as well as our garage doors twice.</blockquote><figcaption>Ross Keesling, Google review</figcaption></figure>
+      </div>
+      <a class="lien-avis" href="https://www.pigmentpainters.com/reviews/">Read all our reviews</a>
+    </div>
+  </section>
+
+  <section class="terrasse">
+    <div class="wrap">
+      <div>
+        <h2>Patio decks and fences. Relax in your backyard.</h2>
+        <p>Fence and deck staining, done with the same prep and the same standard as every other project.</p>
+        <p class="astuce">Drag the handle to compare the same deck before and after.</p>
+      </div>
+      <div class="compare rv" style="--pos:50%">
+        <img src="assets/pigment-painters-springfield-mo/terrasse-bois-teintee-apres.webp" alt="The deck after, stained a uniform cedar red" width="1564" height="782" loading="lazy">
+        <img class="dessus" src="assets/pigment-painters-springfield-mo/terrasse-bois-grisee-avant.webp" alt="The deck before, gray and stained wood" width="1564" height="782" loading="lazy">
+        <span class="trait"></span>
+        <span class="poignee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+        <span class="etiquette g">Before</span><span class="etiquette rose d">After</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare the deck before and after">
+      </div>
+    </div>
+  </section>
+
+  <section class="apropos" id="about">
+    <div class="wrap">
+      <div class="texte">
+        <p class="annee">Since 2020</p>
+        <h2>Family owned. Veteran led.</h2>
+        <p>After meeting numerous homeowners in the Springfield area who had bad experiences with painting contractors, Justin Petrillo decided to start his own. Pigment Painters was started in 2020 to bring together a team of hardworking painters who put quality first.</p>
+        <p class="citation">“Our company values are driven by the U.S. Air Force, where I served. If those values are good enough for the Air Force, they are more than great for a paint company.”</p>
+        <figure class="bande-photo rv" style="margin-inline:0"><img src="assets/pigment-painters-springfield-mo/bardage-gris-anthracite-fenetre-blanche.webp" alt="Vertical siding painted charcoal gray around a crisp white triple window" width="1600" height="720" loading="lazy"><span class="etiquette">Charcoal siding, white trim</span></figure>
+      </div>
+      <ul class="valeurs">
+        <li><h3>Service before self</h3><p>Respecting your home, your family and your neighbors by providing professional quality service. Your home is a sacred place for you and your family.</p></li>
+        <li><h3>Excellence in all we do</h3><p>It doesn't start or end with painting. It is our communication, our prep and our service, and after every project we follow up to make sure we met your expectations.</p></li>
+        <li><h3>Integrity first</h3><p>When unexpected events occur, we focus on our integrity and on doing right by our clients.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div>
+        <h2>Proudly serving the Springfield, Missouri metro area.</h2>
+        <p class="intro">Interior and exterior painters with the same level of professionalism, from Springfield to the rest of Southwest Missouri.</p>
+        <p class="villes">Springfield, <a href="https://www.pigmentpainters.com/locations/ozark-mo-painter/">Ozark</a>, Republic, Battlefield, Nixa, Rogersville and Willard.</p>
+      </div>
+      <div class="carte-appel">
+        <p>Get a free quote. We take pride in our customer service, and it starts with our first conversation: call us or send a request and we will respond within 24&nbsp;hours.</p>
+        <a class="tel" href="tel:4178189152">(417) 818-9152</a>
+        <div class="actions">
+          <a class="btn btn-plein" href="tel:4178189152">Call now</a>
+          <a class="btn btn-clair" href="mailto:justin@pigmentpainters.com">Email Justin</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="grille">
+      <div>
+        <p class="nom">Pigment Painters</p>
+        <p style="margin-top:14px">4154 N. 20th St<br>Ozark, MO 65721</p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="tel:4178189152">(417) 818-9152</a></li>
+          <li><a href="mailto:justin@pigmentpainters.com">justin@<wbr>pigmentpainters.com</a></li>
+        </ul>
+        <h3 style="margin-top:24px">Office hours</h3>
+        <p>8&nbsp;am to 5&nbsp;pm<br>Monday to Friday</p>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <ul>
+          <li><a href="https://www.pigmentpainters.com/services/cabinet-painter/">Cabinet painting</a></li>
+          <li><a href="https://www.pigmentpainters.com/services/paint-interior-walls-ceiling/">Interior walls and ceilings</a></li>
+          <li><a href="https://www.pigmentpainters.com/services/exterior-painter/">Exterior painting</a></li>
+          <li><a href="https://www.pigmentpainters.com/services/deck-and-fence-painter/">Deck and fence staining</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Locations</h3>
+        <ul>
+          <li>Springfield, MO</li>
+          <li><a href="https://www.pigmentpainters.com/locations/ozark-mo-painter/">Ozark, MO</a></li>
+          <li>Republic, MO</li>
+          <li>Battlefield, MO</li>
+          <li>Nixa, MO</li>
+        </ul>
+      </div>
+    </div>
+    <p class="proposition">Proposal by Nicolas Masset for Pigment Painters</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  var calme=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(calme||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')})}
+  else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(e){io.observe(e)});
+  }
+  document.querySelectorAll('.compare').forEach(function(c){
+    var r=c.querySelector('input');
+    r.addEventListener('input',function(){c.style.setProperty('--pos',r.value+'%')});
+  });
+})();
+</script>
+</body>
+</html>

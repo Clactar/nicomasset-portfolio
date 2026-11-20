@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Gardès &amp; Laroche · Chauffage, climatisation et salle de bain à Roanne</title>
+<meta name="description" content="Gardès & Laroche, installateur conseil en chauffage, climatisation et sanitaire à Roanne. Installation, entretien, dépannage, showroom salle de bain. 04 77 72 11 36.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23173429'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-weight='600' font-size='32' fill='%23F3EEDF'%3EG%3C/text%3E%3Crect x='22' y='49' width='20' height='4' rx='2' fill='%23D4A12A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3EEDF; --surface:#FBF8EF; --creme-fonce:#EAE2CC; --ink:#173429; --ink-soft:#4A5E53; --line:#DCD2B8;
+  --moutarde:#D4A12A; --moutarde-deep:#8A6410; --sapin-deep:#0F241C; --sapin-clair:#24493B;
+  --ombre:0 30px 60px -34px rgba(23,52,41,.5);
+  --titre:"Hanken Grotesk", "Avenir Next", sans-serif; --texte:Literata, Georgia, serif;
+  --pad:clamp(20px,5vw,48px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--texte);font-size:17px;line-height:1.7}
+::selection{background:var(--moutarde);color:var(--ink)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--titre);font-weight:500;line-height:1.06;letter-spacing:-.025em;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.wrap{width:min(1220px,100%);margin-inline:auto;padding-inline:var(--pad)}
+.nowrap{white-space:nowrap}
+:focus-visible{outline:2.5px solid var(--moutarde-deep);outline-offset:3px;border-radius:6px}
+
+/* En-tête */
+.top{padding-block:20px;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
+.logo{font-family:var(--titre);font-weight:600;font-size:22px;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--moutarde)}
+.nav{display:flex;align-items:center;gap:28px;font-family:var(--titre);font-size:16px}
+.nav a{text-decoration:none;color:var(--ink-soft)}
+.nav a:hover{color:var(--ink)}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 .32em;min-height:52px;padding:12px 26px;border-radius:999px;font-family:var(--titre);font-weight:600;font-size:17px;text-decoration:none;text-align:center;border:1.5px solid var(--ink);transition:background-color .25s,color .25s,border-color .25s,transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.btn-plein{background:var(--ink);color:var(--surface)}
+.btn-plein:hover{background:var(--moutarde);border-color:var(--moutarde);color:var(--ink);transform:translateY(-2px);box-shadow:0 18px 30px -18px rgba(138,100,16,.9)}
+.btn-contour{background:transparent;color:var(--ink)}
+.btn-contour:hover{background:var(--ink);color:var(--surface);transform:translateY(-2px)}
+.btn-petit{min-height:44px;padding:8px 20px;font-size:16px}
+.sombre .btn-plein{background:var(--moutarde);border-color:var(--moutarde);color:var(--ink)}
+.sombre .btn-plein:hover{background:var(--surface);border-color:var(--surface)}
+
+/* Héros */
+.hero{padding-block:clamp(24px,3.5vw,48px) clamp(56px,6vw,88px)}
+.hero-grille{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center}
+.hero-photo{grid-column:6 / -1;grid-row:1;margin:0;position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--ombre)}
+.hero-photo img{width:100%;aspect-ratio:4/3.45;object-fit:cover;object-position:40% 70%}
+.hero-carte{grid-column:1 / span 6;margin-right:-24px;grid-row:1;position:relative;z-index:2;background:var(--surface);border-radius:26px;padding:clamp(28px,4vw,56px);box-shadow:0 40px 80px -40px rgba(23,52,41,.55);margin-block:56px}
+.situ{font-family:var(--titre);font-size:17px;font-weight:500;color:var(--moutarde-deep);margin-bottom:18px}
+.hero h1{font-size:clamp(38px,4.1vw,58px)}
+.hero-lead{margin-top:22px;font-size:18.5px;color:var(--ink-soft);max-width:33em}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.pastille{position:absolute;right:18px;bottom:18px;max-width:calc(100% - 36px);background:rgba(251,248,239,.95);color:var(--ink);font-family:var(--titre);font-size:15px;font-weight:500;line-height:1.35;padding:9px 15px;border-radius:999px;box-shadow:0 10px 24px -14px rgba(23,52,41,.6)}
+
+/* Faits */
+.faits{background:var(--creme-fonce)}
+.faits ul{list-style:none;margin:0 auto;padding-block:30px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 0}
+.faits li{font-family:var(--titre);font-size:16px;line-height:1.4;color:var(--ink-soft);padding-inline:28px;border-left:1px solid #CFC3A3}
+.faits li:first-child{border-left:0;padding-left:0}
+.faits strong{display:block;font-size:20px;font-weight:600;color:var(--ink);margin-bottom:4px;letter-spacing:-.01em}
+
+/* Activités */
+.activites{padding-block:clamp(96px,11vw,150px)}
+.activites .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,104px)}
+.act-gauche{position:sticky;top:28px;align-self:start}
+h2{font-size:clamp(32px,3.7vw,50px)}
+.act-gauche p{margin-top:20px;color:var(--ink-soft)}
+.act-photo{margin:40px 0 0;position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--ombre);width:min(420px,100%)}
+.act-photo img{aspect-ratio:4/4.6;object-fit:cover;width:100%;object-position:50% 60%}
+.theme{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:24px;padding-block:30px;border-top:1px solid var(--line)}
+.theme:last-child{border-bottom:1px solid var(--line)}
+.theme > h3{font-size:17px;font-weight:600;color:var(--moutarde-deep);letter-spacing:0;padding-top:6px}
+.theme dl{margin:0;display:grid;gap:22px}
+.theme dt{font-family:var(--titre);font-size:clamp(22px,2vw,26px);font-weight:500;letter-spacing:-.015em;line-height:1.2}
+.theme dd{margin:6px 0 0;color:var(--ink-soft);max-width:36em}
+
+/* Installation, entretien, dépannage : sapin */
+.sombre{background:var(--ink);color:#E8E6D8;padding-block:clamp(96px,11vw,150px)}
+.service .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(48px,7vw,112px);align-items:center}
+.service .situ{color:var(--moutarde)}
+.service h2{color:var(--surface)}
+.service-intro{margin-top:20px;color:#C4CEC5;max-width:34em}
+.prestations{margin-top:40px;display:grid;gap:0}
+.prestation{padding-block:22px;border-top:1px solid var(--sapin-clair)}
+.prestation h3{font-size:22px;color:var(--surface);margin-bottom:8px;letter-spacing:-.01em}
+.prestation p{color:#C4CEC5}
+.astreinte{margin-top:28px;background:var(--sapin-clair);border-radius:18px;padding:22px 24px;color:#E8E6D8}
+.astreinte strong{font-family:var(--titre);font-size:21px;color:var(--moutarde);font-weight:600}
+.empile{position:relative;padding:0 0 80px 64px;order:-1}
+.empile-a{margin:0;border-radius:22px;overflow:hidden;box-shadow:0 40px 70px -36px rgba(0,0,0,.75);position:relative}
+.empile-a img{aspect-ratio:3/3.9;object-fit:cover;width:100%;object-position:50% 45%}
+.empile-b{position:absolute;left:0;bottom:0;width:50%;margin:0;border-radius:18px;overflow:hidden;border:9px solid var(--ink);box-shadow:0 30px 60px -28px rgba(0,0,0,.8)}
+.empile-b img{aspect-ratio:3/3.4;object-fit:cover;width:100%;object-position:50% 58%}
+.pastille-moutarde{position:absolute;right:16px;top:16px;background:var(--moutarde);color:var(--ink);font-family:var(--titre);font-size:15px;font-weight:600;padding:8px 14px;border-radius:999px}
+
+/* Showroom et marques */
+.showroom{padding-block:clamp(96px,11vw,150px) clamp(80px,9vw,120px)}
+.show-tete{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:end;margin-bottom:52px}
+.show-tete p{color:var(--ink-soft)}
+.show-photos{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px;align-items:start}
+.sp1{grid-column:1 / span 7;margin:0;border-radius:24px;overflow:hidden;box-shadow:var(--ombre);position:relative}
+.sp1 img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.sp2{grid-column:8 / span 5;margin:72px 0 0;background:var(--surface);padding:12px;border-radius:20px;box-shadow:0 22px 44px -30px rgba(23,52,41,.55)}
+.sp2 img{border-radius:12px;aspect-ratio:4/4.3;object-fit:cover;width:100%;object-position:50% 40%}
+.sp2 figcaption{font-family:var(--titre);font-size:16px;color:var(--ink-soft);padding:12px 6px 4px}
+.marques{margin-top:clamp(64px,8vw,104px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,80px);align-items:start}
+.marques h3{font-size:clamp(26px,2.6vw,34px)}
+.marques-texte p{margin-top:14px;color:var(--ink-soft)}
+.liste-marques{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.liste-marques li{font-family:var(--titre);font-size:18px;font-weight:500;padding:10px 20px;border-radius:999px;background:var(--surface);box-shadow:0 1px 0 var(--line), 0 12px 24px -20px rgba(23,52,41,.45);transition:background-color .2s,transform .2s}
+.liste-marques li:hover{background:var(--moutarde);transform:translateY(-2px)}
+
+/* Contact */
+.contact{padding-block:clamp(80px,9vw,128px);background:var(--creme-fonce)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,6vw,96px);align-items:start}
+.contact h2{font-size:clamp(34px,4.2vw,56px)}
+.contact-intro p{margin-top:22px;color:var(--ink-soft);max-width:30em}
+.fiche{background:var(--surface);border-radius:24px;padding:clamp(24px,3.4vw,44px);box-shadow:var(--ombre);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 36px}
+.fiche h3{font-size:17px;font-weight:600;color:var(--moutarde-deep);letter-spacing:0;margin-bottom:8px}
+.fiche p{font-size:17px;line-height:1.6}
+.fiche .large{grid-column:1 / -1;padding-top:24px;border-top:1px solid var(--line)}
+.fiche a{text-decoration-color:var(--moutarde);text-underline-offset:4px}
+.horaires{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:0}
+.horaires dt{font-family:var(--titre);font-weight:500}
+.horaires dd{margin:0}
+
+/* Pied */
+.pied{background:var(--sapin-deep);color:#C3CBC2;padding-block:72px 28px;font-size:16px}
+.pied .wrap{display:grid;grid-template-columns:minmax(0,4fr) repeat(3,minmax(0,3fr));gap:40px}
+.pied h3{font-size:16px;font-weight:600;color:var(--surface);margin-bottom:12px;letter-spacing:0}
+.pied .marque{font-family:var(--titre);font-size:26px;font-weight:600;color:var(--surface);letter-spacing:-.02em;margin-bottom:10px}
+.pied a{color:var(--surface);text-decoration-color:var(--moutarde);text-underline-offset:4px}
+.proposition{grid-column:1 / -1;margin-top:36px;padding-top:22px;border-top:1px solid #23402F;font-family:var(--titre);font-size:15px;color:#8C9C90}
+
+.js .apparait{opacity:0;translate:0 28px;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1)}
+.js .apparait.vu{opacity:1;translate:0 0}
+
+@media (max-width:980px){
+  .nav a:not(.btn){display:none}
+  .hero-grille{grid-template-columns:minmax(0,1fr)}
+  .hero-carte{display:contents}
+  .hero-carte .situ{order:1}
+  .hero h1{order:2}
+  .hero-photo{grid-column:1;grid-row:auto;order:3;margin-top:26px}
+  .hero-lead{order:4}
+  .hero-carte .actions{order:5}
+  .hero-photo img{aspect-ratio:4/3.4}
+  .faits ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .faits li:nth-child(3){border-left:0;padding-left:0}
+  .activites .wrap,.service .wrap,.show-tete,.marques,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .act-gauche{position:static}
+  .empile{order:0;padding-left:40px}
+  .show-photos{grid-template-columns:minmax(0,1fr);gap:0}
+  .sp1{grid-column:1}
+  .sp2{grid-column:1;justify-self:end;width:min(420px,74%);margin-top:-64px;position:relative;z-index:1}
+  .hero-carte{margin:0}
+  .pied .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .top .nav .btn{display:none}
+  .hero-lead{font-size:18px}
+  .faits ul{grid-template-columns:minmax(0,1fr)}
+  .faits li{border-left:0;padding-left:0;padding-inline:0}
+  .theme{grid-template-columns:minmax(0,1fr);gap:12px}
+  .empile{padding-left:24px;padding-bottom:64px}
+  .empile-b{width:56%}
+  .sp2{margin-top:-36px}
+  .horaires{grid-template-columns:minmax(0,1fr)}
+  .horaires dd{margin-bottom:8px}
+  .fiche{grid-template-columns:minmax(0,1fr)}
+  .pied .wrap{grid-template-columns:minmax(0,1fr)}
+  .liste-marques li{font-size:17px;padding:8px 16px}
+}
+@media (max-width:420px){
+  .actions .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .apparait{opacity:1;translate:none;transition:none}
+  .btn,.liste-marques li{transition:none}
+  .btn:hover,.liste-marques li:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#haut"><i aria-hidden="true"></i>Gardès &amp; Laroche</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#activites">Activités</a>
+      <a href="#depannage">Entretien et dépannage</a>
+      <a href="#showroom">Showroom et marques</a>
+      <a href="#contact">Horaires</a>
+      <a class="btn btn-contour btn-petit" href="tel:0477721136"><span class="nowrap">04 77 72 11 36</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="haut">
+  <section class="hero">
+    <div class="wrap hero-grille">
+      <figure class="hero-photo">
+        <img src="assets/gardes-laroche-roanne/pompe-a-chaleur-vaillant-arotherm-posee-facade.webp" alt="Pompe à chaleur Vaillant aroTHERM plus posée sur ses supports au pied d'une façade crépie, sous une fenêtre" width="1600" height="1200" fetchpriority="high">
+        <figcaption class="pastille">Pompe à chaleur posée en façade, Vaillant aroTHERM plus</figcaption>
+      </figure>
+      <div class="hero-carte">
+        <div class="situ">Roanne et sa région, dans la Loire</div>
+        <h1>Votre installateur conseil en chauffage, climatisation et sanitaire.</h1>
+        <p class="hero-lead">Chauffage, climatisation, énergies renouvelables, plomberie, salle de bain clé en main avec showroom, électricité, ventilation et zinguerie. Gardès &amp; Laroche est au service des particuliers pour vos travaux neufs ou en rénovation.</p>
+        <div class="actions">
+          <a class="btn btn-plein" href="tel:0477721136">Appeler le <span class="nowrap">04 77 72 11 36</span></a>
+          <a class="btn btn-contour" href="mailto:contact@gardes-laroche.com">Demander un devis</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="faits">
+    <ul class="wrap">
+      <li><strong>Roanne</strong>24 rue du Moulin Paillasson</li>
+      <li><strong>Installation, entretien, dépannage</strong>En neuf comme en rénovation</li>
+      <li><strong>Dépannage</strong>Sur le Roannais et 40&nbsp;km autour</li>
+      <li><strong>Entreprise familiale</strong>Troisième génération, avec un showroom salle de bain</li>
+    </ul>
+  </div>
+
+  <section class="activites" id="activites">
+    <div class="wrap">
+      <div class="act-gauche">
+        <p class="situ">Nos activités</p>
+        <h2>Tout le confort de la maison, sous un même toit.</h2>
+        <p>Le chauffage, toutes énergies, et la salle de bain restent le cœur du métier, complétés par la plomberie, l'électricité, la climatisation et un service de couverture zinguerie.</p>
+        <figure class="act-photo apparait">
+          <img src="assets/gardes-laroche-roanne/plancher-chauffant-pose-piece-entiere.webp" alt="Pièce en chantier dont tout le sol est couvert de tubes rouges de plancher chauffant posés en serpentin" width="1200" height="1600" loading="lazy">
+          <figcaption class="pastille" style="left:16px;right:auto;bottom:16px">Plancher chauffant en cours de pose</figcaption>
+        </figure>
+      </div>
+      <div>
+        <div class="theme">
+          <h3>Confort de la maison</h3>
+          <dl>
+            <div><dt>Chauffage</dt><dd>Chaudière gaz, fioul ou bois, pompe à chaleur, plancher chauffant, poêle à bois et à granulés&nbsp;: en neuf ou à la place de votre ancien système.</dd></div>
+            <div><dt>Climatisation</dt><dd>Climatisation réversible, qui chauffe aussi l'hiver grâce à la pompe à chaleur air/air, en monozone ou sur toute la maison, en gainable ou en multi-splits.</dd></div>
+            <div><dt>Salle de bain clé en main</dt><dd>Aménagement, rénovation ou création de votre salle de bain, avec un large choix de marques&nbsp;: robinetterie, WC, cabine de douche, meubles.</dd></div>
+            <div><dt>Ventilation</dt><dd>Mise en place et entretien de VMC hygroréglables, simple ou double flux, pour un air sain et des économies d'énergie.</dd></div>
+          </dl>
+        </div>
+        <div class="theme">
+          <h3>Étanchéité</h3>
+          <dl>
+            <div><dt>Plomberie et zinguerie</dt><dd>Une équipe de couvreurs zingueurs pour l'entretien et l'étanchéité de votre toiture&nbsp;: chéneaux, abergements, noues, ramonage de cheminée, remplacement de velux.</dd></div>
+          </dl>
+        </div>
+        <div class="theme">
+          <h3>Sécurité</h3>
+          <dl>
+            <div><dt>Électricité</dt><dd>Réfection ou mise aux normes du tableau et de l'installation électrique, interphone, alarme, domotique.</dd></div>
+          </dl>
+        </div>
+        <div class="theme">
+          <h3>Économie d'énergie</h3>
+          <dl>
+            <div><dt>Énergies renouvelables</dt><dd>Pompe à chaleur, chauffe-eau thermodynamique, panneaux photovoltaïques&nbsp;: pour accompagner la transition de vos systèmes énergétiques.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sombre service" id="depannage">
+    <div class="wrap">
+      <div>
+        <p class="situ">Installation, entretien et dépannage</p>
+        <h2>De l'installation à l'entretien, jusqu'au dépannage.</h2>
+        <p class="service-intro">Implanté sur le Roannais, Gardès &amp; Laroche vend, installe et entretient tout système de chauffage, en neuf comme en rénovation.</p>
+        <div class="prestations">
+          <div class="prestation">
+            <h3>Installation et vente</h3>
+            <p>Chaudière gaz, fioul, bois ou granulés, pompe à chaleur, climatisation réversible, plancher chauffant, système solaire, poêle. Côté sanitaire, la vente et la pose de vos équipements de salle de bain.</p>
+          </div>
+          <div class="prestation">
+            <h3>Entretien</h3>
+            <p>L'entretien annuel de votre chaudière, de votre pompe à chaleur ou de votre climatisation, et le dépannage comme l'entretien de votre installation électrique.</p>
+          </div>
+          <div class="prestation">
+            <h3>Dépannage</h3>
+            <p>Une fuite d'eau, un robinet à changer, un tuyau bouché&nbsp;: un service de dépannage rapide en plomberie sur le Roannais et 40&nbsp;km autour.</p>
+          </div>
+        </div>
+        <p class="astreinte"><strong class="nowrap">06 16 99 66 88</strong><br>Astreinte de dépannage le samedi de 14h à 18h, puis les dimanches et jours fériés de 8h à 12h et de 14h à 18h, du 1er novembre au 31 mars. Hors contrat et sur tarification spécifique.</p>
+      </div>
+      <div class="empile">
+        <figure class="empile-a apparait">
+          <img src="assets/gardes-laroche-roanne/chaufferie-module-interieur-vaillant-cave.webp" alt="Chaufferie dans une cave ancienne&nbsp;: module intérieur Vaillant, ballon bleu, vase d'expansion rouge, tuyauterie calorifugée" width="1200" height="1600" loading="lazy">
+          <figcaption class="pastille-moutarde">Chaufferie posée en cave</figcaption>
+        </figure>
+        <figure class="empile-b apparait">
+          <img src="assets/gardes-laroche-roanne/pompe-a-chaleur-double-ventilateur-dalle-beton.webp" alt="Pompe à chaleur Vaillant à deux ventilateurs posée sur une dalle béton neuve devant un mur blanc" width="1200" height="1600" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="showroom" id="showroom">
+    <div class="wrap">
+      <div class="show-tete">
+        <h2>Un showroom sans cesse renouvelé, pour choisir votre salle de bain.</h2>
+        <p>Coloris mats, vert d'eau, baignoires îlot, douches de plus en plus grandes&nbsp;: les collections se succèdent au gré des tendances. Rien de mieux que de les voir en vrai pour faire le bon choix.</p>
+      </div>
+      <div class="show-photos">
+        <figure class="sp1 apparait">
+          <img src="assets/gardes-laroche-roanne/showroom-baignoire-ilot-mur-vert.webp" alt="Showroom&nbsp;: baignoire îlot blanche devant un lambris vert canard, miroir rond ajouré, échelle porte-serviettes" width="1600" height="1200" loading="lazy">
+          <figcaption class="pastille" style="left:18px;right:auto">Dans le showroom</figcaption>
+        </figure>
+        <figure class="sp2 apparait">
+          <img src="assets/gardes-laroche-roanne/showroom-meuble-vasque-faience-bleue.webp" alt="Showroom&nbsp;: meuble vasque arrondi bleu-gris, grand miroir, faïence métro bleu canard" width="1114" height="1600" loading="lazy">
+          <figcaption>Meuble vasque arrondi et faïence bleu canard</figcaption>
+        </figure>
+      </div>
+      <div class="marques">
+        <div class="marques-texte">
+          <h3>Les marques que nous posons</h3>
+          <p>Chauffage, climatisation, salle de bain&nbsp;: toutes nos marques, réunies ici.</p>
+        </div>
+        <ul class="liste-marques">
+          <li>Allia</li><li>Atlantic</li><li>Bosch</li><li>De Dietrich</li><li>Edilkamin</li><li>elm.leblanc</li><li>Frisquet</li><li>Froling</li><li>Geberit</li><li>Godin</li><li>Grohe</li><li>HS France</li><li>Hitachi</li><li>Inda</li><li>Jacob Delafon</li><li>Kinedo</li><li>Mitsubishi</li><li>Thermor</li><li>Vaillant</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-intro">
+        <h2>Un devis, un rendez-vous&nbsp;?</h2>
+        <p>Appelez-nous ou écrivez-nous pour une demande de devis ou une prise de rendez-vous, à Roanne et dans sa région.</p>
+        <div class="actions">
+          <a class="btn btn-plein" href="tel:0477721136">Appeler le <span class="nowrap">04 77 72 11 36</span></a>
+          <a class="btn btn-contour" href="mailto:contact@gardes-laroche.com">Écrire un e-mail</a>
+        </div>
+      </div>
+      <div class="fiche">
+        <div>
+          <h3>Adresse</h3>
+          <p>24 rue du Moulin Paillasson<br>42300 Roanne</p>
+        </div>
+        <div>
+          <h3>Nous joindre</h3>
+          <p><a href="tel:0477721136" class="nowrap">04 77 72 11 36</a><br><a href="mailto:contact@gardes-laroche.com">contact@gardes-laroche.com</a></p>
+        </div>
+        <div class="large">
+          <h3>Horaires</h3>
+          <dl class="horaires">
+            <dt>Lundi au vendredi</dt><dd>8h30 à 12h, 14h à 18h</dd>
+            <dt>Samedi</dt><dd>8h30 à 12h</dd>
+            <dt>Astreinte</dt><dd><a href="tel:0616996688" class="nowrap">06 16 99 66 88</a>, astreinte de dépannage le samedi après-midi, les dimanches et jours fériés de novembre à mars</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div>
+      <p class="marque">Gardès &amp; Laroche</p>
+      <p>Chauffage, climatisation, énergies renouvelables, plomberie, salle de bain clé en main, électricité, ventilation et zinguerie, à Roanne.</p>
+    </div>
+    <div>
+      <h3>Coordonnées</h3>
+      <p>24 rue du Moulin Paillasson<br>42300 Roanne<br><a href="tel:0477721136" class="nowrap">04 77 72 11 36</a><br><a href="mailto:contact@gardes-laroche.com">contact@gardes-laroche.com</a></p>
+    </div>
+    <div>
+      <h3>Horaires</h3>
+      <p>Lundi au vendredi<br>8h30 à 12h, 14h à 18h<br>Samedi, 8h30 à 12h</p>
+    </div>
+    <div>
+      <h3>Nous suivre</h3>
+      <p><a href="https://www.facebook.com/GardesetLaroche" rel="noopener">Facebook</a><br><a href="https://www.instagram.com/gardes_et_laroche/" rel="noopener">Instagram</a></p>
+    </div>
+    <p class="proposition">Proposition de Nicolas Masset pour Gardès &amp; Laroche</p>
+  </div>
+</footer>
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var els=document.querySelectorAll('.apparait');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vu')});return}
+  var io=new IntersectionObserver(function(entrees){entrees.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

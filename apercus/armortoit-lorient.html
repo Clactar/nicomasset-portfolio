@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ArmorToit · Couvreur à Lorient et ses alentours</title>
+<meta name="description" content="ArmorToit, artisan couvreur indépendant à Lorient : couverture, ravalement de façade, démoussage, zinguerie, isolation des combles et urgence fuite, sans sous-traitance.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E2A33'/%3E%3Cpath d='M10 30 L32 14 L54 30' fill='none' stroke='%23C9622C' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='32' y='54' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='26' fill='%23E8ECEF'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fond:#E8ECEF; --fond-2:#DCE2E7; --surface:#F6F8F9;
+  --encre:#1E2A33; --encre-douce:#4B5965; --filet:#C9D1D8;
+  --tuile:#C9622C; --tuile-fonce:#A94F1F;
+  --ardoise:#1E2A33; --ardoise-nuit:#141C22; --sur-ardoise:#D9E0E6;
+  --ombre:0 30px 60px -34px rgba(20,28,34,.55);
+  --titre:"Bricolage Grotesque",ui-sans-serif,sans-serif;
+  --texte:"Source Serif 4",Georgia,serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font-family:var(--texte);font-size:18px;line-height:1.6;font-optical-sizing:auto}
+::selection{background:var(--tuile);color:#FFF8F3}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tuile);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--titre);font-weight:500;line-height:1.05;letter-spacing:-.012em;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.cadre{width:min(1200px,100% - 48px);margin-inline:auto}
+
+/* En-tête */
+.entete{position:sticky;top:0;z-index:20;background:rgba(232,236,239,.94);border-bottom:1px solid transparent}
+.entete .cadre{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.marque{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marque svg{flex:none}
+.marque b{font-family:var(--titre);font-weight:600;font-size:22px;letter-spacing:-.01em}
+.marque span{display:block;font-family:var(--titre);font-size:14px;color:var(--encre-douce);line-height:1.2}
+.nav{display:flex;align-items:center;gap:28px;font-family:var(--titre);font-size:16px}
+.nav a{text-decoration:none;color:var(--encre-douce)}
+.nav a:hover{color:var(--encre)}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-family:var(--titre);font-weight:500;font-size:17px;text-decoration:none;border:1.5px solid transparent;transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .25s,color .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-plein{background:var(--tuile-fonce);color:#FFF8F3;box-shadow:0 14px 28px -18px rgba(169,79,31,.9)}
+.btn-plein:hover{background:#8F421A;box-shadow:0 18px 32px -18px rgba(169,79,31,.95)}
+.btn-contour{border-color:var(--encre);color:var(--encre)}
+.btn-contour:hover{background:var(--encre);color:var(--fond)}
+.btn-petit{min-height:44px;padding:0 20px;font-size:16px}
+.sur-sombre .btn-contour{border-color:var(--sur-ardoise);color:var(--sur-ardoise)}
+.sur-sombre .btn-contour:hover{background:var(--sur-ardoise);color:var(--ardoise)}
+
+/* Héros */
+.heros{padding:64px 0 0}
+.heros .cadre{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"kick photo" "titre photo" "lead photo" "cta photo";column-gap:72px;align-items:start}
+.kick{grid-area:kick;font-family:var(--titre);font-size:17px;color:var(--encre-douce);margin-bottom:22px;display:flex;align-items:center;gap:10px}
+.kick::before{content:"";width:28px;height:2px;background:var(--tuile);flex:none}
+.heros h1{grid-area:titre;font-size:clamp(42px,7.4vw,96px);font-weight:500;line-height:.98}
+.heros h1 em{font-style:normal;color:var(--tuile)}
+.lead{grid-area:lead;margin-top:28px;max-width:34em;font-size:20px;color:var(--encre-douce)}
+.cta{grid-area:cta;margin-top:36px;display:flex;flex-wrap:wrap;gap:14px}
+.heros .cta{margin-bottom:64px}
+.heros-photo{grid-area:photo;position:relative;z-index:3;margin:0 0 -260px;align-self:start}
+.heros-photo img{width:100%;aspect-ratio:2/3;object-fit:cover;object-position:50% 60%;border-radius:22px;box-shadow:0 40px 80px -40px rgba(20,28,34,.7)}
+.etiquette{position:absolute;left:16px;bottom:16px;background:var(--surface);color:var(--encre);font-family:var(--titre);font-size:15px;line-height:1.3;padding:10px 14px;border-radius:12px;box-shadow:0 10px 24px -14px rgba(20,28,34,.6);max-width:calc(100% - 32px)}
+.etiquette small{display:block;color:var(--encre-douce);font-size:13.5px}
+
+/* Bandeau de faits */
+.faits{margin-top:8px;background:var(--fond-2);position:relative;z-index:1}
+.faits .cadre{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:72px}
+.faits ul{list-style:none;margin:0;padding:40px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px}
+.faits li{font-family:var(--titre);font-size:16px;color:var(--encre-douce);line-height:1.35}
+.faits li b{display:block;font-weight:500;font-size:21px;color:var(--encre);margin-bottom:4px;letter-spacing:-.01em}
+
+/* Prestations : liste éditoriale */
+.prestations{padding:150px 0 120px}
+.prestations .cadre{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:72px;align-items:start}
+.prestations .intro{position:sticky;top:120px}
+.prestations h2{font-size:clamp(34px,4.4vw,56px)}
+.prestations .intro p{margin-top:20px;color:var(--encre-douce);max-width:26em}
+.liste{list-style:none;margin:0;padding:0}
+.liste li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 32px;padding:30px 0;border-top:1px solid var(--filet)}
+.liste li:last-child{border-bottom:1px solid var(--filet)}
+.liste h3{font-size:clamp(24px,2.4vw,30px);font-weight:500}
+.liste p{color:var(--encre-douce);font-size:17.5px}
+.liste a{grid-column:2;justify-self:start;font-family:var(--titre);font-size:16px;color:var(--tuile-fonce);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.liste a:hover{color:var(--encre)}
+.liste li.urgence h3{color:var(--tuile-fonce)}
+
+/* Réalisations */
+.realisations{padding:24px 0 120px}
+.real-tete{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:56px}
+.real-tete h2{font-size:clamp(34px,4.4vw,56px)}
+.real-tete p{max-width:24em;color:var(--encre-douce)}
+.vedette{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:72px;align-items:center;margin-bottom:96px}
+.duo{position:relative;padding:0 18% 64px 0}
+.duo .avant img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;box-shadow:var(--ombre)}
+.duo .apres{position:absolute;right:0;bottom:0;width:44%;background:var(--surface);padding:10px 10px 14px;border-radius:6px;transform:rotate(3deg);box-shadow:0 30px 50px -26px rgba(20,28,34,.6)}
+.duo .apres img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 70%;border-radius:2px}
+.duo .apres figcaption{font-family:var(--titre);font-size:15px;padding:10px 4px 0;color:var(--encre)}
+.pastille{position:absolute;top:14px;left:14px;background:var(--surface);color:var(--encre);font-family:var(--titre);font-size:14px;font-weight:500;padding:6px 12px;border-radius:999px;box-shadow:0 6px 16px -10px rgba(20,28,34,.6)}
+.pastille.apres-p{background:var(--tuile-fonce);color:#FFF8F3}
+.vedette h3{font-size:clamp(30px,3.2vw,42px)}
+.vedette p{margin-top:18px;color:var(--encre-douce)}
+.vedette .lieu{margin-top:24px;font-family:var(--titre);font-size:16px;color:var(--encre)}
+.paires{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.paire{background:var(--surface);border-radius:20px;padding:20px 20px 24px;box-shadow:0 24px 50px -40px rgba(20,28,34,.5)}
+.paire:nth-child(2){transform:translateY(40px)}
+.paire:nth-child(4){transform:translateY(40px)}
+.paire .photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.paire .photos.seule{grid-template-columns:minmax(0,1fr)}
+.paire figure{margin:0;position:relative}
+.paire img{width:100%;max-width:300px;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.paire .photos.seule img{aspect-ratio:16/10;max-width:100%;max-height:300px;object-position:50% 35%}
+.paire .photos.seule figure{max-width:320px}
+.paire img.rogne-haut{aspect-ratio:4/3;object-position:50% 100%}
+.paire .pastille{top:10px;left:10px;font-size:13px;padding:4px 10px}
+.paire h3{font-size:22px;margin-top:18px}
+.paire p{font-size:16px;color:var(--encre-douce);margin-top:6px}
+
+/* Section ardoise */
+.ardoise{background:var(--ardoise);color:var(--sur-ardoise);padding:120px 0;margin-top:40px}
+.ardoise .cadre{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:80px}
+.ardoise h2{font-size:clamp(34px,4.4vw,58px);color:#F2F5F7}
+.ardoise .chapo{margin-top:22px;font-size:19px}
+.citation{margin-top:48px;font-family:var(--texte);font-style:italic;font-size:clamp(22px,2.2vw,28px);line-height:1.4;color:#F2F5F7;padding-top:28px;border-top:2px solid var(--tuile)}
+.citation span{display:block;margin-top:12px;font-style:normal;font-family:var(--titre);font-size:15px;color:#9EADB8}
+.arguments{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px}
+.arguments h3{font-size:22px;color:#F2F5F7;margin-bottom:10px;display:flex;gap:12px;align-items:baseline}
+.arguments h3::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--tuile);transform:rotate(45deg) translateY(-2px);flex:none}
+.arguments p{font-size:17px;color:#B8C4CD}
+.labels{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.labels span{font-family:var(--titre);font-size:15px;border:1px solid #3B4A56;border-radius:999px;padding:8px 16px;color:var(--sur-ardoise)}
+
+/* Zone */
+.zone{padding:120px 0 96px}
+.zone .cadre{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:72px;align-items:start}
+.zone h2{font-size:clamp(34px,4.4vw,56px)}
+.zone .intro p{margin-top:18px;color:var(--encre-douce)}
+.communes{font-family:var(--titre);font-size:clamp(22px,2.6vw,34px);line-height:1.45;letter-spacing:-.01em;color:var(--encre-douce)}
+.communes span{white-space:nowrap}
+.communes span::after{content:" /";color:var(--filet);margin-right:.25em}
+.communes span:last-child::after{content:""}
+.communes .centre{color:var(--tuile-fonce)}
+.zone .rayon{margin-top:28px;font-size:17px;color:var(--encre-douce)}
+
+/* Questions */
+.questions{padding:24px 0 120px}
+.questions .cadre{max-width:900px}
+.questions h2{font-size:clamp(30px,3.6vw,46px);margin-bottom:32px}
+details{background:var(--surface);border-radius:16px;margin-bottom:12px;padding:0 24px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-family:var(--titre);font-weight:500;font-size:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:12px;height:12px;border-right:2px solid var(--tuile-fonce);border-bottom:2px solid var(--tuile-fonce);transform:rotate(45deg);transition:transform .25s;flex:none;margin-top:-6px}
+details[open] summary::after{transform:rotate(-135deg);margin-top:6px}
+details p{padding:0 0 24px;color:var(--encre-douce);max-width:44em}
+
+/* Devis */
+.devis{padding:0 0 120px}
+.devis .boite{background:var(--fond-2);border-radius:28px;padding:64px;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:center}
+.devis h2{font-size:clamp(32px,4vw,52px)}
+.devis .boite > div > p{margin-top:18px;color:var(--encre-douce);max-width:28em}
+.devis .cta{margin-top:30px}
+.carte-contact{background:var(--surface);border-radius:20px;padding:32px;box-shadow:var(--ombre);display:grid;gap:20px}
+.carte-contact dt{font-family:var(--titre);font-size:14px;color:var(--encre-douce)}
+.carte-contact dd{margin:2px 0 0;font-family:var(--titre);font-size:20px;font-weight:500;overflow-wrap:anywhere}
+.carte-contact dd a{text-decoration:none}
+.carte-contact dd a:hover{color:var(--tuile-fonce)}
+.carte-contact dl{margin:0;display:grid;gap:18px}
+
+/* Pied */
+.pied{background:var(--ardoise-nuit);color:#B8C4CD;padding:72px 0 32px;font-size:16px}
+.pied .cadre{display:grid;grid-template-columns:minmax(0,5fr) repeat(2,minmax(0,3fr));gap:48px}
+.pied b{font-family:var(--titre);font-weight:600;font-size:24px;color:#F2F5F7}
+.pied h3{font-size:15px;font-weight:500;color:#F2F5F7;margin-bottom:10px;letter-spacing:0}
+.pied p{line-height:1.6}
+.pied a{text-decoration:none;color:#F2F5F7}
+.pied a:hover{color:#F0A97F}
+.proposition{grid-column:1 / -1;margin-top:40px;padding-top:24px;border-top:1px solid #2A3741;font-family:var(--titre);font-size:14px;color:#8494A0}
+
+/* Apparition des photos */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .rv.vu{opacity:1;transform:none}
+.js .duo .apres.rv{transform:rotate(3deg) translateY(24px)}
+.js .duo .apres.rv.vu{transform:rotate(3deg)}
+
+@media (max-width:1100px){
+  .nav a:not(.btn){display:none}
+}
+@media (max-width:900px){
+  .heros{padding-top:36px}
+  .heros .cadre{grid-template-columns:minmax(0,1fr);grid-template-areas:"kick" "titre" "photo" "lead" "cta"}
+  .heros-photo{margin:28px 0 0}
+  .heros .cta{margin-bottom:0}
+  .heros-photo img{aspect-ratio:4/5;object-position:50% 55%}
+  .faits{margin-top:48px}
+  .faits .cadre{grid-template-columns:minmax(0,1fr)}
+  .faits ul{grid-template-columns:repeat(2,minmax(0,1fr));padding:32px 0}
+  .prestations{padding:88px 0 80px}
+  .prestations .cadre,.ardoise .cadre,.zone .cadre,.vedette,.devis .boite{grid-template-columns:minmax(0,1fr);gap:40px}
+  .prestations .intro{position:static}
+  .real-tete{flex-direction:column;align-items:start}
+  .vedette{margin-bottom:64px}
+  .paires{grid-template-columns:minmax(0,1fr)}
+  .paire:nth-child(2),.paire:nth-child(4){transform:none}
+  .ardoise{padding:88px 0}
+  .devis .boite{padding:40px 28px}
+  .pied .cadre{grid-template-columns:minmax(0,1fr);gap:32px}
+}
+@media (max-width:600px){
+  body{font-size:17px}
+  .cadre{width:min(1200px,100% - 40px)}
+  .marque span{display:none}
+  .liste li{grid-template-columns:minmax(0,1fr)}
+  .liste a{grid-column:1}
+  .arguments{grid-template-columns:minmax(0,1fr)}
+  .duo{padding:0 12% 56px 0}
+  .duo .apres{width:52%}
+  .lead{font-size:18px}
+  .devis .boite{padding:32px 20px;border-radius:22px}
+  .carte-contact{padding:24px 20px}
+  details{padding:0 18px}
+  summary{font-size:18px}
+}
+@media (max-width:420px){
+  .cta .btn{width:100%}
+  .entete .btn{padding:0 14px;font-size:15px}
+  .faits ul{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js .rv{opacity:1;transform:none}
+  .js .duo .apres.rv{transform:rotate(3deg)}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="entete">
+  <div class="cadre">
+    <a class="marque" href="#haut" aria-label="ArmorToit, retour en haut">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1E2A33"/><path d="M10 30 L32 14 L54 30" fill="none" stroke="#C9622C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="32" y="54" text-anchor="middle" font-family="Bricolage Grotesque,Arial,sans-serif" font-weight="600" font-size="26" fill="#E8ECEF">A</text></svg>
+      <div><b>ArmorToit</b><span>Artisan couvreur à Lorient</span></div>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#prestations">Prestations</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#zone">Zone</a>
+      <a class="btn btn-contour btn-petit" href="tel:+33780566588">07 80 56 65 88</a>
+    </nav>
+  </div>
+</header>
+
+<main id="haut">
+<section class="heros">
+  <div class="cadre">
+    <div class="kick">Artisan couvreur indépendant, sans sous-traitance</div>
+    <h1>Couvreur à Lorient et ses <em>alentours</em></h1>
+    <figure class="heros-photo">
+      <img src="assets/armortoit-lorient/pose-tuile-faitiere-ardoises-neuves-lorient.webp" alt="Le couvreur d'ArmorToit, harnais rouge, pose une tuile faîtière sur des ardoises neuves" width="1200" height="1600" fetchpriority="high">
+      <figcaption class="etiquette">Remplacement de faîtage<small>Pose de la tuile faîtière sur ardoises neuves</small></figcaption>
+    </figure>
+    <p class="lead">Couverture, ravalement de façade, démoussage et nettoyage de toiture, urgence fuite&nbsp;: un artisan local, du devis au chantier, sans sous-traitance.</p>
+    <div class="cta">
+      <a class="btn btn-plein" href="#devis">Obtenir un devis gratuit</a>
+      <a class="btn btn-contour" href="tel:+33780566588">Appeler le 07 80 56 65 88</a>
+    </div>
+  </div>
+</section>
+
+<section class="faits" aria-label="En bref">
+  <div class="cadre">
+    <ul>
+      <li><b>Lorient</b>1 rue de Kerdual, 56100</li>
+      <li><b>60&nbsp;km alentours</b>Tout le bassin lorientais</li>
+      <li><b>10 ans d'expérience</b>Travaux assurés 10 ans</li>
+      <li><b>Devis gratuit 48&nbsp;h</b>Déplacement offert</li>
+      <li><b>Applicateur DALEP</b>Certifié Tollens</li>
+      <li><b>Sans sous-traitance</b>Un artisan, du devis au chantier</li>
+    </ul>
+  </div>
+</section>
+
+<section class="prestations" id="prestations">
+  <div class="cadre">
+    <div class="intro">
+      <h2>Toutes les interventions d'un artisan couvreur</h2>
+      <p>Du Morbihan à la côte bretonne, on s'occupe de votre toiture de A à Z.</p>
+    </div>
+    <ul class="liste">
+      <li>
+        <h3>Couverture</h3>
+        <p>Toiture neuve, rénovation, changement d'ardoise et de tuiles, remplacement de faîtage. Travail soigné, matériaux durables adaptés au climat breton.</p>
+        <a href="#devis">Demander un devis</a>
+      </li>
+      <li>
+        <h3>Ravalement de façade</h3>
+        <p>Nettoyage, anti-mousse, réparation, ravalement extérieur, traitement hydrofuge. Redonnez éclat et protection à votre maison face aux intempéries bretonnes.</p>
+        <a href="#devis">Demander un devis</a>
+      </li>
+      <li>
+        <h3>Démoussage et nettoyage de toiture</h3>
+        <p>Traitement anti-mousse longue durée, hydrofuge coloré avec encapsulage d'amiante. La Bretagne est humide&nbsp;: prolongez la vie de votre toiture.</p>
+        <a href="#devis">Demander un devis</a>
+      </li>
+      <li class="urgence">
+        <h3>Urgence fuite</h3>
+        <p>Fuite, tuile cassée, infiltration, gouttière bouchée. Diagnostic et réparation dans la journée&nbsp;: on ne vous laisse pas sous la pluie bretonne.</p>
+        <a href="tel:+33780566588">Appeler pour une urgence</a>
+      </li>
+      <li>
+        <h3>Zinguerie</h3>
+        <p>Gouttières, descentes d'eau, solins, faîtages. Pose et remplacement de tous les ouvrages en zinc, nettoyage et réparation de gouttières pour une étanchéité parfaite.</p>
+        <a href="#devis">Demander un devis</a>
+      </li>
+      <li>
+        <h3>Isolation des combles</h3>
+        <p>Combles perdus ou aménageables, insufflation ou soufflage. Améliorez votre confort thermique et réduisez vos factures de chauffage.</p>
+        <a href="#devis">Demander un devis</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="realisations" id="realisations">
+  <div class="cadre">
+    <div class="real-tete">
+      <h2>Nos réalisations, avant et après</h2>
+      <p>Des chantiers menés à Lorient, Quéven, Lanester, Caudan, Hennebont et Port-Louis.</p>
+    </div>
+    <div class="vedette">
+      <div class="duo">
+        <figure class="avant rv" style="margin:0;position:relative">
+          <img src="assets/armortoit-lorient/faitage-fendu-avant-remplacement.webp" alt="Faîtage en tuiles rondes avec une tuile fendue et un mortier usé, avant remplacement" width="1080" height="1350" loading="lazy">
+          <span class="pastille">Avant</span>
+        </figure>
+        <figure class="apres rv">
+          <img src="assets/armortoit-lorient/pose-tuile-faitiere-ardoises-neuves-lorient.webp" alt="Pose de la nouvelle tuile faîtière sur ardoises neuves" width="1200" height="1600" loading="lazy">
+          <figcaption>Après&nbsp;: faîtage refait</figcaption>
+        </figure>
+      </div>
+      <div>
+        <h3>Remplacement de faîtage</h3>
+        <p>Une tuile fendue, un mortier usé&nbsp;: c'est par le faîtage que l'eau entre. Les tuiles faîtières sont déposées puis reposées sur des ardoises neuves.</p>
+        <p class="lieu">Couverture, bassin lorientais</p>
+      </div>
+    </div>
+    <div class="paires">
+      <article class="paire">
+        <div class="photos">
+          <figure class="rv"><img class="rogne-haut" src="assets/armortoit-lorient/ardoise-moussue-avant-resine.webp" alt="Ardoises couvertes de mousse avant traitement" width="1080" height="1080" loading="lazy"><span class="pastille">Avant</span></figure>
+          <figure class="rv"><img class="rogne-haut" src="assets/armortoit-lorient/ardoise-apres-resine-hydrofuge.webp" alt="Les mêmes ardoises après résine hydrofuge, sans mousse" width="1080" height="1080" loading="lazy"><span class="pastille apres-p">Après</span></figure>
+        </div>
+        <h3>Résine hydrofuge colorée</h3>
+        <p>Avec encapsulage d'amiante, pour ardoise fibro-ciment.</p>
+      </article>
+      <article class="paire">
+        <div class="photos">
+          <figure class="rv"><img src="assets/armortoit-lorient/pignon-facade-avant-nettoyage.webp" alt="Pignon à l'enduit noirci avant nettoyage" width="1080" height="1080" loading="lazy"><span class="pastille">Avant</span></figure>
+          <figure class="rv"><img src="assets/armortoit-lorient/pignon-facade-apres-nettoyage.webp" alt="Le même pignon après nettoyage, enduit uniforme" width="1080" height="1080" loading="lazy"><span class="pastille apres-p">Après</span></figure>
+        </div>
+        <h3>Nettoyage de façade</h3>
+        <p>Ravalement de façade&nbsp;: traînées noires et vertes retirées.</p>
+      </article>
+      <article class="paire">
+        <div class="photos">
+          <figure class="rv"><img src="assets/armortoit-lorient/facade-avant-ravalement-encadrements-pierre.webp" alt="Façade à l'enduit beige terne avant ravalement" width="559" height="418" loading="lazy"><span class="pastille">Avant</span></figure>
+          <figure class="rv"><img src="assets/armortoit-lorient/facade-blanche-apres-ravalement.webp" alt="La même façade refaite en blanc, encadrements en pierre conservés" width="579" height="430" loading="lazy"><span class="pastille apres-p">Après</span></figure>
+        </div>
+        <h3>Ravalement façade</h3>
+        <p>Enduit refait en blanc, encadrements en pierre conservés.</p>
+      </article>
+      <article class="paire">
+        <div class="photos seule">
+          <figure class="rv"><img src="assets/armortoit-lorient/couvreur-arretier-ardoise-cheminee.webp" alt="Couvreur sur une échelle de toit, au travail sur l'arêtier d'un toit d'ardoise" width="1100" height="1100" loading="lazy"></figure>
+        </div>
+        <h3>Couverture&nbsp;: changement d'ardoise</h3>
+        <p>Travail sur l'arêtier d'un toit d'ardoise, au pied de la souche de cheminée.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="ardoise sur-sombre" aria-labelledby="pourquoi">
+  <div class="cadre">
+    <div>
+      <h2 id="pourquoi">Un artisan local, pas une grande entreprise</h2>
+      <p class="chapo">Transparent sur les délais et les prix. On intervient du devis au chantier final, sans sous-traitance.</p>
+      <p class="citation">Plus qu'un métier, une passion. Plus de 10 ans d'expérience au service de vos projets de toiture et de façade.<span>ArmorToit, artisan couvreur indépendant, spécialiste de la toiture bretonne</span></p>
+    </div>
+    <ul class="arguments">
+      <li><h3>Basé à Lorient</h3><p>On connaît les toits bretons, leurs ardoises et leurs caprices face à l'Atlantique.</p></li>
+      <li><h3>Devis et déplacement gratuits</h3><p>Sous 48&nbsp;h&nbsp;: on se déplace, on évalue, on chiffre. Aucun frais avant le chantier.</p></li>
+      <li><h3>Garantie 10 ans</h3><p>Tous nos travaux sont couverts 10 ans, conformément à l'article L.241-1 du Code des assurances.</p></li>
+      <li><h3>Applicateur certifié DALEP</h3><p>Traitement hydrofuge réalisé avec les produits et protocoles professionnels certifiés.</p></li>
+      <li><h3>Urgences dans la journée</h3><p>Tempête, fuite, tuile arrachée&nbsp;? On intervient rapidement sur tout le secteur.</p></li>
+      <li><h3>Un seul interlocuteur</h3><p>Du premier coup de fil à la réception des travaux, vous avez le même artisan.</p></li>
+      <li class="labels" aria-label="Labels"><span>Garantie</span><span>Applicateur DALEP</span><span>Agréé Tollens</span><span>Sans sous-traitance</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="zone" id="zone">
+  <div class="cadre">
+    <div class="intro">
+      <h2>Lorient et 60&nbsp;km alentours</h2>
+      <p>Du Morbihan au Finistère sud, on se déplace sur tout le bassin lorientais.</p>
+    </div>
+    <div>
+      <p class="communes"><span class="centre">Lorient</span> <span>Hennebont</span> <span>Lanester</span> <span>Ploemeur</span> <span>Guidel</span> <span>Larmor-Plage</span> <span>Quéven</span> <span>Caudan</span> <span>Kervignac</span> <span>Port-Louis</span> <span>Locmiquélic</span> <span>Gâvres</span> <span>Inzinzac-Lochrist</span> <span>Brandérion</span> <span>Quimperlé</span> <span>Pont-Scorff</span> <span>Rédéné</span> <span>Groix</span> <span>Plouhinec</span></p>
+      <p class="rayon">Rayon de 60&nbsp;km autour de l'atelier, 1 rue de kerdual à Lorient, et tout le Morbihan (56).</p>
+    </div>
+  </div>
+</section>
+
+<section class="questions" aria-labelledby="faq">
+  <div class="cadre">
+    <h2 id="faq">Vos questions</h2>
+    <details>
+      <summary>Combien coûte un démoussage de toiture à Lorient&nbsp;?</summary>
+      <p>Le prix dépend de la surface et de l'état de la toiture. Un devis gratuit et précis vous est fourni sous 48&nbsp;h après visite sur site.</p>
+    </details>
+    <details>
+      <summary>Combien de temps dure une intervention&nbsp;?</summary>
+      <p>Un démoussage prend en général 1 à 2 jours selon la surface. Une réparation de fuite se règle souvent en quelques heures. Un ravalement de façade se fait sur 1 à 2 semaines. Une toiture neuve demande 2 à 4 semaines.</p>
+    </details>
+    <details>
+      <summary>Êtes-vous assurés et certifiés&nbsp;?</summary>
+      <p>Oui, ArmorToit dispose d'une assurance responsabilité civile professionnelle et d'une garantie décennale. Nous sommes également applicateur certifié DALEP pour les traitements hydrofuges.</p>
+    </details>
+    <details>
+      <summary>Intervenez-vous en urgence&nbsp;?</summary>
+      <p>Oui, pour les fuites de toiture, tuiles cassées, infiltrations ou gouttières bouchées, nous faisons au maximum pour intervenir dans la journée. Appelez-nous directement pour un diagnostic rapide.</p>
+    </details>
+    <details>
+      <summary>Proposez-vous un devis gratuit&nbsp;?</summary>
+      <p>Oui, le devis et le déplacement sont 100&nbsp;% gratuits et sans engagement. Écrivez-nous ou appelez-nous directement.</p>
+    </details>
+  </div>
+</section>
+
+<section class="devis" id="devis">
+  <div class="cadre">
+    <div class="boite">
+      <div>
+        <h2>Demandez votre devis gratuit, sans engagement</h2>
+        <p>Décrivez-nous votre projet. Réponse sous 48&nbsp;h ouvrées, déplacement offert.</p>
+        <div class="cta">
+          <a class="btn btn-plein" href="tel:+33780566588">Appeler le 07 80 56 65 88</a>
+          <a class="btn btn-contour" href="mailto:armortoit22@yahoo.com?subject=Demande%20de%20devis">Écrire un e-mail</a>
+        </div>
+      </div>
+      <div class="carte-contact">
+        <dl>
+          <div><dt>Téléphone</dt><dd><a href="tel:+33780566588">07 80 56 65 88</a></dd></div>
+          <div><dt>E-mail</dt><dd><a href="mailto:armortoit22@yahoo.com">armortoit22@yahoo.com</a></dd></div>
+          <div><dt>Horaires</dt><dd>Du lundi au samedi, de 7h30 à 19h30</dd></div>
+          <div><dt>Urgences toiture</dt><dd>Intervention dans la journée</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pied">
+  <div class="cadre">
+    <div>
+      <b>ArmorToit</b>
+      <p style="margin-top:12px;max-width:28em">Artisan couvreur à Lorient, intervention dans un rayon de 60&nbsp;km sur tout le bassin lorientais. Couverture, ravalement, démoussage et urgences toiture.</p>
+    </div>
+    <div>
+      <h3>Nous joindre</h3>
+      <p><a href="tel:+33780566588">07 80 56 65 88</a><br><a href="mailto:armortoit22@yahoo.com">armortoit22@yahoo.com</a><br>1 rue de kerdual, 56100 Lorient</p>
+    </div>
+    <div>
+      <h3>Horaires</h3>
+      <p>Du lundi au samedi<br>de 7h30 à 19h30<br>Siren 830.055.380</p>
+    </div>
+    <p class="proposition">Proposition de Nicolas Masset pour ArmorToit</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vu')});return}
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

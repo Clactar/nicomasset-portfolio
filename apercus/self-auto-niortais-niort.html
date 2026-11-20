@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Self Auto Niortais · Garage toutes marques et self-garage à Niort</title>
+<meta name="description" content="Self Auto Niortais, garage de réparation automobile toutes marques et self-garage, 4 rue du Vigneau de Souché à Niort. Horaires, téléphone, accès.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2123'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='38' fill='%23ECE9E4'%3ES%3C/text%3E%3Crect x='14' y='52' width='36' height='4' rx='2' fill='%23C3302A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fond:#ECE9E4; --fond-2:#E1DDD6; --surface:#F7F5F2;
+  --encre:#1F2123; --encre-douce:#565A5E; --filet:#CFCAC2;
+  --rouge:#C3302A; --rouge-fonce:#A3261F;
+  --graphite:#1F2123; --graphite-2:#2A2D30; --graphite-3:#3A3E42; --sur-graphite:#E4E1DC; --sur-graphite-doux:#A3A6A8;
+  --ombre:0 30px 60px -34px rgba(20,21,22,.6);
+  --titre:"Big Shoulders Display",ui-sans-serif,sans-serif;
+  --texte:"IBM Plex Sans",ui-sans-serif,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font-family:var(--texte);font-size:17px;line-height:1.6}
+::selection{background:var(--rouge);color:#FFF6F4}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rouge);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--titre);font-weight:600;line-height:1.02;letter-spacing:.005em;margin:0;text-wrap:balance;text-transform:uppercase}
+p{margin:0;text-wrap:pretty}
+.cadre{width:min(1200px,100% - 48px);margin-inline:auto}
+
+/* En-tête */
+.entete .cadre{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:80px}
+.marque{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marque svg{flex:none}
+.marque b{font-family:var(--titre);font-weight:600;font-size:26px;text-transform:uppercase;letter-spacing:.02em;line-height:1}
+.nav{display:flex;align-items:center;gap:28px;font-size:15px;font-weight:500}
+.nav a{text-decoration:none;color:var(--encre-douce)}
+.nav a:hover{color:var(--encre)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-family:var(--texte);font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid transparent;transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .25s,color .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-plein{background:var(--encre);color:var(--fond)}
+.btn-plein:hover{background:var(--rouge-fonce);box-shadow:0 14px 30px -16px rgba(163,38,31,.8)}
+.btn-contour{border-color:var(--encre);color:var(--encre)}
+.btn-contour:hover{background:var(--encre);color:var(--fond)}
+.btn-petit{min-height:44px;padding:0 20px;font-size:15px}
+.nav a.btn-contour{color:var(--encre)}
+.nav a.btn-contour:hover{color:var(--fond)}
+
+/* Héros */
+.heros{padding:40px 0 0}
+.heros h1{font-size:clamp(52px,8.6vw,124px);line-height:1.0;max-width:11.5em}
+.heros h1 em{font-style:normal;color:var(--rouge);white-space:nowrap}
+.sous-titre{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end;margin:28px 0 36px}
+.lead{font-size:20px;color:var(--encre-douce);max-width:32em}
+.lead strong{color:var(--encre);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:flex-end}
+.scene{position:relative}
+.scene .photo{margin:0;position:relative}
+.scene .photo img{width:100%;height:clamp(420px,40vw,560px);object-fit:cover;object-position:50% 62%;border-radius:26px;box-shadow:0 44px 80px -44px rgba(20,21,22,.75)}
+.etiquette{position:absolute;left:20px;top:20px;background:var(--surface);color:var(--encre);font-size:14px;font-weight:600;line-height:1.35;padding:10px 14px;border-radius:12px;box-shadow:0 10px 24px -14px rgba(0,0,0,.6);max-width:calc(100% - 40px)}
+.etiquette span{display:block;font-weight:400;color:var(--encre-douce)}
+.carte{position:absolute;right:48px;bottom:-96px;width:min(400px,100%);background:var(--surface);border-radius:22px;padding:30px 30px 28px;box-shadow:0 40px 70px -36px rgba(20,21,22,.7);z-index:2}
+.carte .nom{font-family:var(--titre);font-weight:600;font-size:28px;text-transform:uppercase;line-height:1}
+.carte .qui{font-size:15px;color:var(--encre-douce);margin-top:4px}
+.carte .tel{display:inline-block;margin-top:18px;font-family:var(--titre);font-weight:600;font-size:40px;line-height:1;text-decoration:none;letter-spacing:.02em}
+.carte .tel:hover{color:var(--rouge)}
+.carte dl{margin:18px 0 0;display:grid;gap:12px;font-size:15.5px}
+.carte dt{font-weight:600}
+.carte dd{margin:0;color:var(--encre-douce)}
+.carte .btn{margin-top:22px;width:100%}
+
+.faits{padding:56px 0 0}
+.faits ul{list-style:none;margin:0;padding:28px 0 0;border-top:2px solid var(--encre);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px;width:calc(100% - 480px)}
+.faits li{font-size:15px;color:var(--encre-douce);line-height:1.4}
+.faits li b{display:block;font-family:var(--titre);font-weight:600;font-size:26px;text-transform:uppercase;color:var(--encre);line-height:1;margin-bottom:6px}
+
+/* Deux façons */
+.facons{padding:150px 0 120px}
+.facons-tete{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:48px;align-items:end;margin-bottom:48px}
+.facons h2{font-size:clamp(44px,5.6vw,80px)}
+.facons-tete p{color:var(--encre-douce);max-width:30em}
+.duo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px}
+.facon{border-radius:24px;padding:44px}
+.facon h3{font-size:clamp(34px,3.4vw,48px)}
+.facon .dit{margin-top:12px;font-size:17px}
+.garage{background:var(--surface);box-shadow:var(--ombre)}
+.garage .dit{color:var(--encre-douce)}
+.prestas{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.prestas li{font-family:var(--titre);font-weight:500;font-size:28px;text-transform:uppercase;padding:12px 0;border-bottom:1px solid var(--filet);line-height:1.1}
+.garage .vignette{display:flex;gap:20px;align-items:center;margin-top:32px}
+.garage .vignette figure{margin:0;flex:none;width:min(200px,45%)}
+.garage .vignette img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.garage .vignette p{font-size:15px;color:var(--encre-douce)}
+.self{background:var(--fond-2);display:flex;flex-direction:column}
+.self .dit{color:var(--encre-douce)}
+.self .horaire-self{margin-top:auto;padding-top:32px}
+.self .horaire-self b{display:block;font-family:var(--titre);font-weight:600;font-size:44px;line-height:1;text-transform:uppercase}
+.self .horaire-self b span{color:var(--rouge)}
+.self .horaire-self p{margin-top:8px;font-size:15.5px;color:var(--encre-douce)}
+.temoin{margin-top:28px;padding:20px 22px;background:var(--surface);border-radius:16px;font-size:15.5px}
+.temoin q{quotes:none;font-style:italic}
+.temoin span{display:block;margin-top:8px;font-size:14px;color:var(--encre-douce)}
+
+/* Atelier (graphite) */
+.atelier{background:var(--graphite);color:var(--sur-graphite);padding:120px 0}
+.atelier-tete{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;align-items:end;margin-bottom:56px}
+.atelier h2{font-size:clamp(44px,5.6vw,80px);color:#F3F1ED}
+.atelier-tete p{color:var(--sur-graphite-doux)}
+.planche{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px;align-items:start}
+.planche figure{margin:0;position:relative}
+.planche img{width:100%;object-fit:cover}
+.p-trompettes{grid-column:1 / 8}
+.p-trompettes img{aspect-ratio:4/3;border-radius:22px;box-shadow:0 40px 70px -40px rgba(0,0,0,.9)}
+.p-optique{grid-column:8 / 13;margin-top:64px!important;background:#F3F1ED;padding:12px 12px 18px;border-radius:6px;transform:rotate(2.5deg);box-shadow:0 40px 60px -30px rgba(0,0,0,.85)}
+.p-optique img{aspect-ratio:1/1;border-radius:2px;object-position:40% 50%}
+.p-optique figcaption{color:var(--encre);font-size:15px;font-weight:500;padding:12px 4px 0}
+.p-turbo{grid-column:2 / 6;margin-top:-40px!important;background:var(--graphite-2);padding:14px;border-radius:20px}
+.p-turbo img{aspect-ratio:4/3;border-radius:12px}
+.p-turbo figcaption,.p-mini figcaption{font-size:15px;color:var(--sur-graphite-doux);padding:12px 4px 0}
+.p-mini{grid-column:6 / 13;margin-top:40px!important}
+.p-mini img{aspect-ratio:16/9;border-radius:22px;object-position:50% 62%;box-shadow:0 40px 70px -40px rgba(0,0,0,.9)}
+.pastille{position:absolute;left:16px;bottom:16px;background:rgba(247,245,242,.96);color:var(--encre);font-size:13.5px;font-weight:600;padding:7px 13px;border-radius:999px}
+.p-mini .pastille{bottom:58px}
+
+/* Avis */
+.avis{padding:120px 0 40px}
+.avis .cadre{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:center}
+.score{display:flex;align-items:flex-end;gap:20px}
+.score b{font-family:var(--titre);font-weight:600;font-size:clamp(110px,12vw,170px);line-height:.8}
+.score span{font-family:var(--texte);text-transform:none;font-weight:400;letter-spacing:0;line-height:1.4;font-size:16px;color:var(--encre-douce);padding-bottom:8px}
+.score span strong{display:block;color:var(--encre);font-size:18px}
+.avis .fb{margin-top:20px;color:var(--encre-douce);font-size:15.5px}
+.avis blockquote{margin:0;padding:40px 44px;background:var(--surface);border-radius:24px;box-shadow:var(--ombre)}
+.avis blockquote p{font-size:clamp(20px,1.9vw,24px);line-height:1.5}
+.avis blockquote footer{margin-top:18px;font-size:15px;color:var(--encre-douce)}
+
+/* Venir */
+.venir{padding:96px 0 120px}
+.venir .cadre{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:64px;align-items:center}
+.devanture{margin:0;position:relative;padding:14px;background:var(--surface);border-radius:26px;box-shadow:var(--ombre)}
+.devanture img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
+.devanture .pastille{left:30px;bottom:30px;background:var(--encre);color:var(--fond)}
+.venir h2{font-size:clamp(44px,5.6vw,80px)}
+.adresse{margin-top:16px;font-size:20px}
+.semaine{margin:28px 0 0;padding:0;list-style:none;border-top:2px solid var(--encre)}
+.semaine li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:12px 0;border-bottom:1px solid var(--filet);font-size:16.5px}
+.semaine li span:first-child{font-weight:600}
+.semaine li span:last-child{text-align:right;color:var(--encre-douce)}
+.semaine li.ferme span:last-child{color:var(--rouge-fonce)}
+.notes{margin-top:18px;font-size:15px;color:var(--encre-douce)}
+.venir .cta{justify-content:flex-start;margin-top:28px}
+
+/* Pied */
+.pied{background:#161718;color:var(--sur-graphite-doux);padding:72px 0 32px;font-size:15.5px}
+.pied .cadre{display:grid;grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,3fr));gap:40px}
+.pied .nom{font-family:var(--titre);font-weight:600;font-size:34px;text-transform:uppercase;color:#F3F1ED;line-height:1}
+.pied h3{font-family:var(--texte);text-transform:none;font-size:14px;font-weight:600;color:#F3F1ED;margin-bottom:10px;letter-spacing:0;line-height:1.3}
+.pied a{text-decoration:none;color:#F3F1ED}
+.pied a:hover{color:#F08C86}
+.proposition{grid-column:1 / -1;margin-top:36px;padding-top:24px;border-top:1px solid var(--graphite-3);font-size:13.5px;color:#7F8386}
+
+.js .rv{opacity:0;translate:0 26px;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.8,.2,1)}
+.js .rv.vu{opacity:1;translate:0 0}
+
+@media (max-width:1100px){
+  .nav a:not(.btn){display:none}
+  .faits ul{grid-template-columns:repeat(2,minmax(0,1fr));width:calc(100% - 460px)}
+}
+@media (max-width:900px){
+  .heros{padding-top:24px}
+  .sous-titre{grid-template-columns:minmax(0,1fr);margin:20px 0 24px;gap:24px}
+  .cta{justify-content:flex-start}
+  .sous-titre .cta{display:none}
+  .scene .photo img{height:auto;aspect-ratio:4/3;border-radius:20px;object-position:50% 60%}
+  .carte{position:relative;right:auto;bottom:auto;width:auto;margin:-36px 12px 0}
+  .faits{padding-top:40px}
+  .faits ul{width:auto;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facons{padding:88px 0 80px}
+  .facons-tete,.duo,.atelier-tete,.avis .cadre,.venir .cadre{grid-template-columns:minmax(0,1fr);gap:28px}
+  .facon{padding:32px 26px}
+  .atelier{padding:88px 0}
+  .planche{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .p-trompettes,.p-mini{grid-column:1 / -1;margin-top:0!important}
+  .p-optique{grid-column:1;margin-top:8px!important;padding:8px 8px 12px}
+  .p-optique figcaption{font-size:14px}
+  .p-turbo{grid-column:2;margin-top:32px!important;padding:8px}
+  .p-turbo figcaption{font-size:14px}
+  .avis{padding:88px 0 24px}
+  .venir{padding:72px 0 88px}
+  .pied .cadre{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pied .cadre > div:first-child{grid-column:1 / -1}
+}
+@media (max-width:600px){
+  .cadre{width:min(1200px,100% - 40px)}
+  .lead{font-size:18px}
+  .prestas{grid-template-columns:minmax(0,1fr)}
+  .prestas li{font-size:24px}
+  .garage .vignette{flex-direction:column;align-items:flex-start}
+  .garage .vignette figure{width:min(240px,100%)}
+  .carte{margin:-28px 8px 0;padding:24px 22px}
+  .carte .tel{font-size:36px}
+  .avis blockquote{padding:28px 24px}
+  .devanture{padding:8px;border-radius:20px}
+  .devanture .pastille{left:18px;bottom:18px}
+  .pied .cadre{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:420px){
+  .cta .btn{width:100%}
+  .entete .btn{padding:0 14px;font-size:14px}
+  .marque b{font-size:22px}
+  .marque svg{display:none}
+  .faits ul{grid-template-columns:minmax(0,1fr)}
+  .p-optique,.p-turbo{grid-column:1 / -1;margin-top:0!important}
+  .p-optique{width:min(300px,100%);justify-self:center}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js .rv{opacity:1;translate:0 0}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="entete">
+  <div class="cadre">
+    <a class="marque" href="#haut" aria-label="Self Auto Niortais, retour en haut">
+      <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1F2123"/><text x="32" y="47" text-anchor="middle" font-family="Big Shoulders Display,Arial Narrow,sans-serif" font-weight="600" font-size="40" fill="#ECE9E4">S</text><rect x="14" y="52" width="36" height="4" rx="2" fill="#C3302A"/></svg>
+      <b>Self Auto Niortais</b>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#garage">Le garage</a>
+      <a href="#atelier">L'atelier</a>
+      <a href="#venir">Horaires et accès</a>
+      <a class="btn btn-contour btn-petit" href="tel:+33516816849">05 16 81 68 49</a>
+    </nav>
+  </div>
+</header>
+
+<main id="haut">
+<section class="heros">
+  <div class="cadre">
+    <h1>Garage toutes marques et <em>self-garage</em> à Niort</h1>
+    <div class="sous-titre">
+      <p class="lead">Mécanique générale toutes marques, et un self-garage pour réparer vous-même. <strong>Faites-le vous-même, ou confiez-la-nous.</strong></p>
+      <div class="cta">
+        <a class="btn btn-plein" href="tel:+33516816849">Appeler le garage</a>
+        <a class="btn btn-contour" href="#venir">Horaires et accès</a>
+      </div>
+    </div>
+    <div class="scene">
+      <figure class="photo">
+        <img src="assets/self-auto-niortais-niort/moteur-papillons-individuels-atelier.webp" alt="Moteur quatre cylindres préparé à l'atelier, équipé de quatre papillons d'admission individuels" width="1600" height="1200" fetchpriority="high">
+        <figcaption class="etiquette">À l'atelier<span>Moteur préparé, quatre papillons individuels</span></figcaption>
+      </figure>
+      <aside class="carte" aria-label="Coordonnées">
+        <p class="nom">Self Auto Niortais</p>
+        <p class="qui">Frédéric André, votre conseiller</p>
+        <a class="tel" href="tel:+33516816849">05 16 81 68 49</a>
+        <dl>
+          <div><dt>Adresse</dt><dd>4 rue du Vigneau de Souché, 79000 Niort</dd></div>
+          <div><dt>Ouvert du mardi au samedi</dt><dd>8h30 à 12h et 14h à 18h30, le samedi matin seulement</dd></div>
+        </dl>
+        <a class="btn btn-plein" href="tel:+33516816849">Appeler le garage</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="faits" aria-label="En bref">
+  <div class="cadre">
+    <ul>
+      <li><b>Niort</b>Rue du Vigneau de Souché</li>
+      <li><b>Toutes marques</b>Mécanique générale</li>
+      <li><b>Self-garage</b>Réparez vous-même</li>
+      <li><b>4,4 sur 5</b>67 avis Google</li>
+    </ul>
+  </div>
+</section>
+
+<section class="facons" id="garage">
+  <div class="cadre">
+    <div class="facons-tete">
+      <h2>Deux façons de s'occuper de votre voiture</h2>
+      <p>Un garage de réparation automobile toutes marques, et son self-garage à votre service. Vous choisissez.</p>
+    </div>
+    <div class="duo">
+      <article class="facon garage">
+        <h3>Confiez-la-nous</h3>
+        <p class="dit">Le garage s'occupe de l'entretien et des réparations, quelle que soit la marque.</p>
+        <ul class="prestas">
+          <li>Entretien</li><li>Réparation</li><li>Pneumatique</li><li>Électricité</li><li>Climatisation</li><li>Diagnostic</li><li>Vidange</li><li>Toutes marques</li>
+        </ul>
+        <div class="vignette">
+          <figure><img src="assets/self-auto-niortais-niort/coccinelle-moteur-arriere-ouvert.webp" alt="Coccinelle Volkswagen blanche, capot moteur arrière ouvert" width="960" height="720" loading="lazy"></figure>
+          <p>Toutes marques&nbsp;: ici, une Coccinelle, moteur arrière ouvert.</p>
+        </div>
+      </article>
+      <article class="facon self">
+        <h3>Faites-le vous-même</h3>
+        <p class="dit">Au self-garage, vous réparez vous-même votre voiture, dans l'atelier du garage.</p>
+        <blockquote class="temoin"><q>Client aussi bien de la partie «&nbsp;self-service&nbsp;» (changement d'un train arrière de 206) que de la partie «&nbsp;garagiste classique&nbsp;» (suivi entretien 207).</q><span>Vinc Teteve, avis Google</span></blockquote>
+        <div class="horaire-self">
+          <b>De 12h à 14h <span>aussi</span></b>
+          <p>Le self reste ouvert entre 12h et 14h, uniquement sur rendez-vous.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="atelier" id="atelier">
+  <div class="cadre">
+    <div class="atelier-tete">
+      <h2>À l'atelier</h2>
+      <p>Optique rénovée, turbo remplacé, moteur préparé&nbsp;: quelques travaux sortis de l'atelier du Self Auto Niortais.</p>
+    </div>
+    <div class="planche">
+      <figure class="p-trompettes rv">
+        <img src="assets/self-auto-niortais-niort/trompettes-admission-compartiment-moteur.webp" alt="Quatre trompettes d'admission en aluminium poli montées sur le moteur" width="1600" height="1200" loading="lazy">
+        <span class="pastille">Trompettes d'admission montées</span>
+      </figure>
+      <figure class="p-optique rv">
+        <img src="assets/self-auto-niortais-niort/optique-de-phare-renovee-scenic.webp" alt="Optique avant d'un Renault Scénic II rénovée, plastique redevenu transparent" width="1600" height="1200" loading="lazy">
+        <figcaption>Un œil de Scénic II refait</figcaption>
+      </figure>
+      <figure class="p-turbo rv">
+        <img src="assets/self-auto-niortais-niort/turbo-depose-atelier.webp" alt="Turbo défectueux déposé, posé au sol de l'atelier" width="1600" height="1200" loading="lazy">
+        <figcaption>Turbo défectueux déposé, avant la pose d'un échange standard garanti.</figcaption>
+      </figure>
+      <figure class="p-mini rv">
+        <img src="assets/self-auto-niortais-niort/mini-rouge-course-sur-remorque.webp" alt="Mini rouge préparée pour la course, chargée sur une remorque plateau" width="1600" height="1200" loading="lazy">
+        <span class="pastille">Mini de course</span>
+        <figcaption>Une petite auto qui était au circuit, avec du caractère.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="avis" aria-labelledby="avis-titre">
+  <div class="cadre">
+    <div>
+      <h2 id="avis-titre" class="score"><b>4,4</b><span><strong>sur 5</strong>67 avis Google</span></h2>
+      <p class="fb">Sur Facebook, recommandé par 94&nbsp;% de 11 avis.</p>
+    </div>
+    <blockquote>
+      <p>«&nbsp;Je tiens à remercier pour tout le travail effectué sur mon véhicule, ainsi que l'amabilité de la personne qui m'a reçu, très humain et très pro.&nbsp;»</p>
+      <footer>PYPOPS Marc, avis Google</footer>
+    </blockquote>
+  </div>
+</section>
+
+<section class="venir" id="venir">
+  <div class="cadre">
+    <figure class="devanture rv">
+      <img src="assets/self-auto-niortais-niort/devanture-self-auto-niortais.webp" alt="Façade du garage Self Auto Niortais, enseigne et panneau des prestations" width="1600" height="1200" loading="lazy">
+      <span class="pastille">4 rue du Vigneau de Souché</span>
+    </figure>
+    <div>
+      <h2>Horaires et accès</h2>
+      <p class="adresse">4 rue du Vigneau de Souché, 79000 Niort</p>
+      <ul class="semaine">
+        <li class="ferme"><span>Lundi</span><span>Fermé</span></li>
+        <li><span>Mardi au vendredi</span><span>8h30 à 12h, 14h à 18h30</span></li>
+        <li><span>Samedi</span><span>8h30 à 12h</span></li>
+        <li class="ferme"><span>Dimanche</span><span>Fermé</span></li>
+      </ul>
+      <p class="notes">Rendez-vous recommandés. Entrée et parking accessibles en fauteuil roulant. Cartes bancaires et paiement mobile sans contact acceptés.</p>
+      <div class="cta">
+        <a class="btn btn-plein" href="tel:+33516816849">Appeler le 05 16 81 68 49</a>
+        <a class="btn btn-contour" href="https://maps.google.com/maps?cid=1305110288962491796">Itinéraire</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pied">
+  <div class="cadre">
+    <div>
+      <p class="nom">Self Auto Niortais</p>
+      <p style="margin-top:12px;max-width:26em">Garage réparation automobile toutes marques et son self-garage, à Niort.</p>
+    </div>
+    <div>
+      <h3>Nous joindre</h3>
+      <p><a href="tel:+33516816849">05 16 81 68 49</a><br><a href="mailto:selfautoniortais79@gmail.com">selfautoniortais79@gmail.com</a><br>4 rue du Vigneau de Souché<br>79000 Niort</p>
+    </div>
+    <div>
+      <h3>Horaires</h3>
+      <p>Mardi au vendredi<br>8h30 à 12h, 14h à 18h30<br>Samedi 8h30 à 12h</p>
+    </div>
+    <div>
+      <h3>Nous suivre</h3>
+      <p><a href="https://www.facebook.com/pages/Self-Auto-Niortais/396921620425571">Facebook</a><br><a href="https://maps.google.com/maps?cid=1305110288962491796">Fiche Google</a></p>
+    </div>
+    <p class="proposition">Proposition de Nicolas Masset pour Self Auto Niortais</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vu')});return}
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

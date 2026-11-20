@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>La Boîte à Fusibles · Électricien à Perpignan</title>
+<meta name="description" content="La Boîte à Fusibles, électricien à Perpignan et dans les Pyrénées-Orientales : installations électriques neuves et rénovations, dépannage, mise en sécurité.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23131A2A'/%3E%3Ctext x='30' y='47' text-anchor='middle' font-family='Georgia,serif' font-size='42' fill='%23F3E9E1'%3EB%3C/text%3E%3Ccircle cx='50' cy='16' r='5' fill='%23F0B03C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#131A2A; --nuit-2:#1D2639; --nuit-3:#2A3550;
+  --ambre:#F0B03C; --ambre-clair:#F7CF7E; --ambre-fonce:#8E5A0C;
+  --sable:#F3E9E1; --sable-2:#EADBD0; --surface:#FBF6F2;
+  --encre:#2C2026; --encre-douce:#6B5A5C; --filet:#DCCABE;
+  --sur-nuit:#E9E3DC; --sur-nuit-doux:#A8AFC0;
+  --ombre:0 30px 60px -34px rgba(19,26,42,.55);
+  --titre:"Instrument Serif",Georgia,serif;
+  --texte:"Manrope",ui-sans-serif,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--sable)}
+body{margin:0;background:var(--sable);color:var(--encre);font-family:var(--texte);font-size:17px;line-height:1.65}
+::selection{background:var(--ambre);color:var(--nuit)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ambre);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--titre);font-weight:400;line-height:1.02;letter-spacing:-.01em;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.cadre{width:min(1200px,100% - 48px);margin-inline:auto}
+
+/* Premier écran : crépuscule */
+.crepuscule{background:var(--nuit);color:var(--sur-nuit);padding-bottom:0}
+.entete .cadre{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:84px}
+.marque{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--sur-nuit)}
+.marque b{font-family:var(--titre);font-weight:400;font-size:28px;line-height:1}
+.marque svg{flex:none}
+.nav{display:flex;align-items:center;gap:28px;font-size:15px;font-weight:500}
+.nav a{text-decoration:none;color:var(--sur-nuit-doux)}
+.nav a:hover{color:var(--sur-nuit)}
+.nav a.btn-ambre,.nav a.btn-ambre:hover{color:var(--nuit)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-family:var(--texte);font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid transparent;transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .25s,color .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-ambre{background:var(--ambre);color:var(--nuit);box-shadow:0 0 0 0 rgba(240,176,60,0)}
+.btn-ambre:hover{background:var(--ambre-clair);box-shadow:0 12px 34px -10px rgba(240,176,60,.65)}
+.btn-clair{border-color:rgba(233,227,220,.7);color:var(--sur-nuit)}
+.btn-clair:hover{background:var(--sur-nuit);color:var(--nuit)}
+.btn-nuit{background:var(--nuit);color:var(--sable)}
+.btn-nuit:hover{background:var(--nuit-3);box-shadow:0 14px 30px -16px rgba(19,26,42,.8)}
+.btn-contour{border-color:var(--encre);color:var(--encre)}
+.btn-contour:hover{background:var(--encre);color:var(--sable)}
+.btn-petit{min-height:44px;padding:0 20px;font-size:15px}
+
+.heros{position:relative;margin-top:8px}
+.heros-photo{margin:0;position:relative;border-radius:26px;overflow:hidden;box-shadow:0 50px 90px -50px rgba(0,0,0,.9)}
+.heros-photo img{width:100%;height:clamp(520px,46vw,680px);object-fit:cover;object-position:50% 36%}
+.heros-photo::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 0% 100%,rgba(13,18,30,.9) 0%,rgba(13,18,30,.68) 38%,rgba(13,18,30,0) 66%);pointer-events:none}
+.heros-texte{position:absolute;left:56px;bottom:52px;z-index:2;max-width:640px}
+.heros h1{font-size:clamp(46px,6.4vw,92px);color:#FBF6F2;line-height:.98}
+.heros h1 em{color:var(--ambre)}
+.heros .lead{margin-top:20px;font-size:18px;color:#DCD6CF;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.etiquette{position:absolute;right:20px;top:20px;z-index:2;background:rgba(251,246,242,.96);color:var(--encre);font-size:14px;font-weight:600;line-height:1.35;padding:10px 14px;border-radius:12px;box-shadow:0 10px 24px -14px rgba(0,0,0,.6)}
+.etiquette span{display:block;font-weight:500;color:var(--encre-douce)}
+
+.faits{padding:44px 0 72px}
+.faits ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 28px}
+.faits li{font-size:14.5px;color:var(--sur-nuit-doux);line-height:1.4;padding-left:16px;border-left:1px solid var(--nuit-3)}
+.faits li b{display:block;font-family:var(--titre);font-weight:400;font-size:26px;color:var(--sur-nuit);line-height:1.1;margin-bottom:4px}
+.faits li b.ambre{color:var(--ambre)}
+
+/* Métier */
+.metier{padding:120px 0}
+.metier .cadre{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:80px;align-items:center}
+.metier h2{font-size:clamp(38px,4.6vw,64px)}
+.metier .chapo{margin-top:20px;font-size:18px;color:var(--encre-douce);max-width:30em}
+.services{list-style:none;margin:40px 0 0;padding:0}
+.services li{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:22px 0;border-top:1px solid var(--filet)}
+.services li:last-child{border-bottom:1px solid var(--filet)}
+.services h3{font-size:clamp(28px,2.6vw,34px)}
+.services p{color:var(--encre-douce);font-size:16px}
+.pile{position:relative;padding:0 0 90px 0}
+.pile .passe{background:var(--surface);padding:16px;border-radius:24px;box-shadow:var(--ombre);margin:0;width:82%;position:relative}
+.pile .passe img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;border-radius:14px}
+.pile .petite{position:absolute;right:0;bottom:0;width:46%;margin:0;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(19,26,42,.7);border:6px solid var(--sable)}
+.pile .petite img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.pastille{position:absolute;left:28px;bottom:28px;background:var(--nuit);color:var(--sur-nuit);font-size:13.5px;font-weight:600;padding:7px 14px;border-radius:999px}
+.pile .petite .pastille{left:12px;bottom:12px;background:rgba(251,246,242,.95);color:var(--encre)}
+
+/* Réalisations */
+.chantiers{padding:40px 0 120px}
+.chantiers-tete{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:end;margin-bottom:56px}
+.chantiers-tete h2{font-size:clamp(38px,4.6vw,64px)}
+.chantiers-tete p{color:var(--encre-douce)}
+.mosaique{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:28px;row-gap:28px;align-items:start}
+.mosaique figure{margin:0;position:relative}
+.mosaique img{width:100%;object-fit:cover}
+.m-sdb{grid-column:1 / 8}
+.m-sdb img{aspect-ratio:4/3;border-radius:24px;box-shadow:var(--ombre)}
+.m-couloir{grid-column:8 / 13;margin-top:90px!important}
+.m-couloir img{aspect-ratio:4/5;border-radius:16px;box-shadow:var(--ombre)}
+.m-polaroid{grid-column:1 / 5;margin-top:-70px!important;background:var(--surface);padding:12px 12px 16px;border-radius:6px;box-shadow:0 34px 60px -30px rgba(19,26,42,.6);transform:rotate(-3deg);z-index:2}
+.m-polaroid img{aspect-ratio:4/5;border-radius:2px;object-position:50% 60%}
+.m-polaroid figcaption{font-family:var(--titre);font-style:italic;font-size:22px;padding:12px 4px 0;color:var(--encre)}
+.m-sejour{grid-column:5 / 13;margin-top:40px!important}
+.m-sejour img{aspect-ratio:16/10;border-radius:22px;box-shadow:var(--ombre)}
+.m-entree{grid-column:1 / 5}
+.m-entree img{aspect-ratio:3/4;border-radius:18px;object-position:50% 30%;box-shadow:var(--ombre)}
+.m-cuisine{grid-column:5 / 9;margin-top:64px!important;background:var(--sable-2);padding:14px;border-radius:22px}
+.m-cuisine img{aspect-ratio:3/4;border-radius:12px;object-position:50% 30%}
+.m-camera{grid-column:9 / 13;margin-top:24px!important}
+.m-camera img{aspect-ratio:3/4;border-radius:999px 999px 18px 18px;object-position:50% 30%;box-shadow:var(--ombre)}
+.mosaique .pastille{left:16px;bottom:16px;top:auto;background:rgba(251,246,242,.95);color:var(--encre);font-weight:600}
+.m-cuisine .pastille{left:28px;bottom:28px}
+
+/* Avis */
+.avis{background:var(--sable-2);padding:110px 0}
+.avis .cadre{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:72px;align-items:start}
+.note{background:var(--surface);border-radius:24px;padding:36px;box-shadow:var(--ombre)}
+.note .chiffre{font-family:var(--titre);font-size:96px;line-height:.9;color:var(--encre)}
+.note .chiffre small{font-size:36px;color:var(--encre-douce)}
+.etoiles{display:flex;gap:4px;margin:16px 0 10px}
+.etoiles svg{width:22px;height:22px}
+.note p{color:var(--encre-douce);font-size:16px}
+.note p b{color:var(--encre)}
+.note .fb{margin-top:18px;padding-top:18px;border-top:1px solid var(--filet)}
+blockquote{margin:0}
+blockquote p{font-family:var(--titre);font-style:italic;font-size:clamp(28px,3.2vw,44px);line-height:1.18;color:var(--encre)}
+blockquote footer{margin-top:20px;font-size:15px;color:var(--encre-douce)}
+.mots{margin-top:44px}
+.mots p{font-size:15px;color:var(--encre-douce);margin-bottom:12px}
+.mots ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.mots li{background:var(--surface);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:600}
+
+/* Contact */
+.contact{padding:120px 0}
+.contact .cadre{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0;align-items:center}
+.carte{background:var(--surface);border-radius:26px;padding:44px;box-shadow:0 40px 80px -40px rgba(19,26,42,.6);position:relative;z-index:2;margin-right:-80px}
+.carte h2{font-size:clamp(36px,4vw,54px)}
+.carte > p{margin-top:12px;color:var(--encre-douce)}
+.carte dl{margin:28px 0 0;display:grid;gap:18px}
+.carte dt{font-size:13.5px;font-weight:600;color:var(--encre-douce)}
+.carte dd{margin:2px 0 0;font-size:18px;font-weight:600;overflow-wrap:anywhere}
+.carte dd a{text-decoration:none}
+.carte dd a:hover{color:var(--ambre-fonce)}
+.horaires{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 20px;font-weight:500}
+.horaires span:nth-child(odd){color:var(--encre-douce);font-weight:500}
+.carte .cta{margin-top:30px}
+.vans{margin:0;position:relative}
+.vans img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:26px;box-shadow:var(--ombre)}
+.vans .pastille{left:auto;right:20px;bottom:20px;background:var(--nuit);color:var(--sur-nuit)}
+
+/* Pied */
+.pied{background:var(--nuit);color:var(--sur-nuit-doux);padding:80px 0 32px;font-size:15.5px}
+.pied .cadre{display:grid;grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,3fr));gap:40px}
+.pied .nom{font-family:var(--titre);font-size:34px;color:var(--sur-nuit);line-height:1}
+.pied .devise{font-family:var(--titre);font-style:italic;font-size:22px;color:var(--ambre);margin-top:10px}
+.pied h3{font-family:var(--texte);font-size:14px;font-weight:700;color:var(--sur-nuit);margin-bottom:10px}
+.pied a{text-decoration:none;color:var(--sur-nuit)}
+.pied a:hover{color:var(--ambre)}
+.proposition{grid-column:1 / -1;margin-top:36px;padding-top:24px;border-top:1px solid var(--nuit-3);font-size:13.5px;color:#7E879A}
+
+/* Apparition des photos */
+.js .rv{opacity:0;translate:0 26px;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.8,.2,1)}
+.js .rv.vu{opacity:1;translate:0 0}
+
+@media (max-width:1100px){
+  .nav a:not(.btn){display:none}
+  .faits ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .heros-photo{border-radius:22px}
+  .heros-photo::after{display:none}
+  .heros-texte{display:contents}
+  .heros{display:flex;flex-direction:column;padding-top:12px}
+  .heros h1{order:-1;margin-bottom:24px}
+  .heros .lead{margin-top:24px}
+  .heros .cta{margin-bottom:8px}
+  .heros-photo img{height:auto;aspect-ratio:1/1;object-position:50% 0%}
+  .metier,.contact{padding:88px 0}
+  .metier .cadre,.chantiers-tete,.avis .cadre,.contact .cadre{grid-template-columns:minmax(0,1fr);gap:48px}
+  .mosaique{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:20px}
+  .m-sdb,.m-sejour{grid-column:1 / -1;margin-top:0!important}
+  .m-couloir{grid-column:2;margin-top:0!important}
+  .m-polaroid{grid-column:1;grid-row:2;margin-top:24px!important;padding:8px 8px 12px}
+  .m-polaroid figcaption{font-size:18px}
+  .m-entree{grid-column:1}
+  .m-cuisine{grid-column:2;margin-top:40px!important;padding:8px;border-radius:16px}
+  .m-cuisine .pastille{left:18px;bottom:18px}
+  .m-camera{grid-column:1 / -1;margin-top:0!important;width:min(320px,100%);justify-self:center}
+  .carte{margin:0 0 -60px;order:1}
+  .vans{order:2}
+  .contact .cadre{gap:0}
+  .avis{padding:88px 0}
+  .pied .cadre{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pied .cadre > div:first-child{grid-column:1 / -1}
+}
+@media (max-width:600px){
+  .cadre{width:min(1200px,100% - 40px)}
+  .faits ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .carte{padding:32px 22px;margin:0 0 -40px}
+  .note{padding:28px}
+  .mosaique .pastille{left:10px;bottom:10px;font-size:12.5px;padding:5px 10px}
+  .pile .passe{padding:10px;width:86%}
+  .pastille{left:20px;bottom:20px}
+  .pied .cadre{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:420px){
+  .cta .btn{width:100%}
+  .entete .btn{padding:0 14px;font-size:14px}
+  .marque b{font-size:24px}
+  .marque svg{display:none}
+  .faits ul{grid-template-columns:minmax(0,1fr)}
+  .m-polaroid,.m-couloir,.m-entree,.m-cuisine{grid-column:1 / -1;grid-row:auto;margin-top:0!important}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js .rv{opacity:1;translate:0 0}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="crepuscule">
+  <header class="entete">
+    <div class="cadre">
+      <a class="marque" href="#haut" aria-label="La Boîte à Fusibles, retour en haut">
+        <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1D2639"/><text x="30" y="47" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-size="42" fill="#F3E9E1">B</text><circle cx="50" cy="16" r="5" fill="#F0B03C"/></svg>
+        <b>La Boîte à Fusibles</b>
+      </a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="#metier">Le métier</a>
+        <a href="#chantiers">Chantiers</a>
+        <a href="#contact">Horaires</a>
+        <a class="btn btn-ambre btn-petit" href="tel:+33624669151">06 24 66 91 51</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="haut">
+  <section class="cadre heros">
+    <figure class="heros-photo">
+      <img src="assets/la-boite-a-fusibles-perpignan/appliques-murales-facade-maison-neuve-crepuscule-cabestany.webp" alt="Maison neuve au crépuscule, appliques murales allumées de part et d'autre des baies vitrées" width="1280" height="1600" fetchpriority="high">
+      <figcaption class="etiquette">Appliques murales posées<span>Maison neuve, Cabestany</span></figcaption>
+    </figure>
+    <div class="heros-texte">
+      <h1>Votre <em>électricien</em> dans le 66</h1>
+      <p class="lead">Installations électriques neuves et rénovations, dépannage, mise en sécurité. Du petit dépannage aux plus gros chantiers, à Perpignan et dans les Pyrénées-Orientales.</p>
+      <div class="cta">
+        <a class="btn btn-ambre" href="tel:+33624669151">Appeler le 06 24 66 91 51</a>
+        <a class="btn btn-clair" href="mailto:laboiteafusibles66@gmail.com?subject=Projet%20%C3%A9lectrique">Décrire mon projet</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="faits" aria-label="En bref">
+    <div class="cadre">
+      <ul>
+        <li><b>Perpignan</b>27 avenue Gilbert Brutus</li>
+        <li><b>Pyrénées-Orientales</b>Chantiers dans tout le 66</li>
+        <li><b class="ambre">4,9 sur 5</b>67 avis sur Google</li>
+        <li><b>Depuis 2018</b>Électricien, SASU</li>
+        <li><b>Certifié Legrand</b>Quali PV Elec, IRVE 1 et 2</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<section class="metier" id="metier">
+  <div class="cadre">
+    <div>
+      <h2>Du travail soigné, de la construction neuve au dépannage</h2>
+      <p class="chapo">Présents dans les Pyrénées-Orientales, nous intervenons pour tous vos travaux électriques. Du travail soigné, du professionnalisme et toujours la bonne humeur sur les chantiers.</p>
+      <ul class="services">
+        <li><h3>Installations neuves et rénovations</h3><p>Construction neuve, villa ou rénovation&nbsp;: on vous accompagne dans tous vos projets avec passion et savoir-faire.</p></li>
+        <li><h3>Service de dépannage</h3><p>Du petit dépannage aux plus gros chantiers, un seul numéro&nbsp;: le 06 24 66 91 51.</p></li>
+        <li><h3>Mise en sécurité</h3><p>Votre installation électrique existante remise en sécurité.</p></li>
+      </ul>
+    </div>
+    <div class="pile">
+      <figure class="passe rv">
+        <img src="assets/la-boite-a-fusibles-perpignan/tableau-electrique-quatre-rangees-pia.webp" alt="Tableau électrique neuf de quatre rangées, disjoncteurs repérés par étiquettes" width="1440" height="1550" loading="lazy">
+        <span class="pastille">Tableau neuf, Pia</span>
+      </figure>
+      <figure class="petite rv">
+        <img src="assets/la-boite-a-fusibles-perpignan/radiateur-electrique-pose-canet.webp" alt="Radiateur électrique blanc posé sous une fenêtre" width="1280" height="1600" loading="lazy">
+        <span class="pastille">Radiateur, Canet</span>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="chantiers" id="chantiers">
+  <div class="cadre">
+    <div class="chantiers-tete">
+      <h2>Des finitions qui font toute la différence</h2>
+      <p>Quelques chantiers terminés à Cabestany, Villeneuve-de-la-Raho, Canet-en-Roussillon, Pia et Perpignan.</p>
+    </div>
+    <div class="mosaique">
+      <figure class="m-sdb rv">
+        <img src="assets/la-boite-a-fusibles-perpignan/salle-de-bain-miroirs-led-faience-verte-cabestany.webp" alt="Salle de bain neuve, deux miroirs ovales rétroéclairés au-dessus d'un double meuble vasque" width="1440" height="1080" loading="lazy">
+        <span class="pastille">Miroirs rétroéclairés, Cabestany</span>
+      </figure>
+      <figure class="m-couloir rv">
+        <img src="assets/la-boite-a-fusibles-perpignan/couloir-spots-encastres-mur-bleu-villeneuve-de-la-raho.webp" alt="Pièce en longueur éclairée par une rangée de spots encastrés, mur bleu nuit" width="1280" height="1600" loading="lazy">
+        <span class="pastille">Spots encastrés, Villeneuve-de-la-Raho</span>
+      </figure>
+      <figure class="m-polaroid rv">
+        <img src="assets/la-boite-a-fusibles-perpignan/facade-baie-vitree-appliques-noires-cabestany.webp" alt="La même maison de jour, baie vitrée encadrée de deux appliques noires" width="1283" height="1600" loading="lazy">
+        <figcaption>La même maison, de jour</figcaption>
+      </figure>
+      <figure class="m-sejour rv">
+        <img src="assets/la-boite-a-fusibles-perpignan/sejour-neuf-suspension-interrupteurs-cabestany.webp" alt="Grand séjour neuf, suspension en rotin, interrupteurs ronds au premier plan" width="1440" height="1080" loading="lazy">
+        <span class="pastille">Séjour neuf, Cabestany</span>
+      </figure>
+      <figure class="m-entree rv">
+        <img src="assets/la-boite-a-fusibles-perpignan/entree-appliques-lanterne-perpignan.webp" alt="Porte d'entrée vitrée sous une applique lanterne allumée" width="1280" height="1600" loading="lazy">
+        <span class="pastille">Applique lanterne, Perpignan</span>
+      </figure>
+      <figure class="m-cuisine rv">
+        <img src="assets/la-boite-a-fusibles-perpignan/reglette-led-sous-meuble-cuisine.webp" alt="Réglette LED allumée sous un meuble haut de cuisine" width="1201" height="1600" loading="lazy">
+        <span class="pastille">Réglette LED en cuisine</span>
+      </figure>
+      <figure class="m-camera rv">
+        <img src="assets/la-boite-a-fusibles-perpignan/applique-exterieure-camera-ezviz-canet.webp" alt="Applique extérieure à caméra intégrée fixée sur un crépi beige" width="1201" height="1600" loading="lazy">
+        <span class="pastille">Applique caméra, Canet</span>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="avis" aria-labelledby="avis-titre">
+  <div class="cadre">
+    <div class="note">
+      <h2 id="avis-titre" class="chiffre">4,9 <small>sur 5</small></h2>
+      <div class="etoiles" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#E0A12E"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#E0A12E"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#E0A12E"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#E0A12E"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#E0A12E"/></svg>
+      </div>
+      <p><b>67 avis sur Google</b></p>
+      <p class="fb">Sur Facebook&nbsp;: recommandé par 100&nbsp;% des 26 avis.</p>
+    </div>
+    <div>
+      <blockquote>
+        <p>«&nbsp;Très bonne expérience avec la boîte à fusibles. N'habitant pas à Perpignan, j'ai pu organiser le chiffrage et la programmation des travaux à distance sans soucis.&nbsp;»</p>
+        <footer>Thibault Schmid, avis Google</footer>
+      </blockquote>
+      <div class="mots">
+        <p>Les mots qui reviennent le plus dans les avis Google</p>
+        <ul><li>réactif</li><li>prix</li><li>compétence</li><li>chantier</li><li>honnête</li><li>devis</li><li>interrupteurs</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="cadre">
+    <div class="carte">
+      <h2>Un projet électrique&nbsp;? Contactez-nous</h2>
+      <p>Appelez-nous ou écrivez-nous, on vous répond.</p>
+      <dl>
+        <div><dt>Téléphone</dt><dd><a href="tel:+33624669151">06 24 66 91 51</a></dd></div>
+        <div><dt>E-mail</dt><dd><a href="mailto:laboiteafusibles66@gmail.com">laboiteafusibles66@gmail.com</a></dd></div>
+        <div><dt>Adresse</dt><dd>27 avenue Gilbert Brutus, 66000 Perpignan</dd></div>
+        <div><dt>Horaires</dt><dd class="horaires"><span>Lundi au vendredi</span><span>8h à 18h</span><span>Samedi et dimanche</span><span>Fermé</span></dd></div>
+      </dl>
+      <div class="cta">
+        <a class="btn btn-nuit" href="tel:+33624669151">Appeler</a>
+        <a class="btn btn-contour" href="https://maps.google.com/maps?cid=3288268285450647519">Voir sur Google Maps</a>
+      </div>
+    </div>
+    <figure class="vans rv">
+      <img src="assets/la-boite-a-fusibles-perpignan/utilitaires-la-boite-a-fusibles-lac.webp" alt="Les deux utilitaires floqués La Boîte à Fusibles au bord d'un lac, montagnes au fond" width="1440" height="1080" loading="lazy">
+      <span class="pastille">Toujours sous tension&nbsp;!</span>
+    </figure>
+  </div>
+</section>
+</main>
+
+<footer class="pied">
+  <div class="cadre">
+    <div>
+      <p class="nom">La Boîte à Fusibles</p>
+      <p class="devise">toujours sous tension&nbsp;!</p>
+      <p style="margin-top:14px">SASU La Boite à Fusibles, 841&nbsp;415&nbsp;821 R.C.S. Perpignan</p>
+    </div>
+    <div>
+      <h3>Nous joindre</h3>
+      <p><a href="tel:+33624669151">06 24 66 91 51</a><br><a href="mailto:laboiteafusibles66@gmail.com">E-mail</a><br>27 avenue Gilbert Brutus<br>66000 Perpignan</p>
+    </div>
+    <div>
+      <h3>Horaires</h3>
+      <p>Lundi au vendredi<br>8h à 18h<br>Week-end fermé</p>
+    </div>
+    <div>
+      <h3>Nous suivre</h3>
+      <p><a href="https://www.facebook.com/laboiteafusibles/">Facebook</a><br><a href="https://www.instagram.com/la_boite_a_fusibles/">Instagram</a></p>
+    </div>
+    <p class="proposition">Proposition de Nicolas Masset pour La Boîte à Fusibles</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vu')});return}
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

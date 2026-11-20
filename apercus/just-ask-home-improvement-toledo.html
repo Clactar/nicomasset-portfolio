@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Just Ask Home Improvement LLC | Home repair and remodeling, Toledo and Northwest Ohio</title>
+<meta name="description" content="Licensed general contractor based in Maumee, Ohio. Heavy-duty repairs, structural work, water damage and full home remodeling across Northwest Ohio and Southeast Michigan.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F4FC9'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='%23F4F2EE'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --perle:#E7E4DF;
+  --perle-clair:#F3F1ED;
+  --perle-fonce:#D9D5CE;
+  --graphite:#25272B;
+  --graphite-doux:#53565C;
+  --cobalt:#1F4FC9;
+  --cobalt-fonce:#173C9B;
+  --ombre:0 30px 60px -34px rgba(26,28,34,.55);
+  --ombre-courte:0 18px 36px -24px rgba(26,28,34,.45);
+  --sans:"Sora",ui-sans-serif,sans-serif;
+  --serif:"Spectral",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--perle);color:var(--graphite);font-family:var(--serif);font-size:19px;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--cobalt);color:var(--perle-clair)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--sans);font-weight:500;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.cadre{width:min(1200px,100% - 48px);margin-inline:auto}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-family:var(--sans);font-weight:500;font-size:16px;text-decoration:none;padding:15px 26px;border-radius:999px;border:1.5px solid var(--graphite);transition:transform .25s cubic-bezier(.2,.7,.2,1),background-color .25s,color .25s,box-shadow .25s}
+.btn-plein{background:var(--cobalt);border-color:var(--cobalt);color:var(--perle-clair)}
+.btn-plein:hover{background:var(--cobalt-fonce);border-color:var(--cobalt-fonce);transform:translateY(-2px);box-shadow:0 14px 28px -16px rgba(23,60,155,.8)}
+.btn-contour{background:transparent;color:var(--graphite)}
+.btn-contour:hover{background:var(--graphite);color:var(--perle-clair);transform:translateY(-2px)}
+.nowrap{white-space:nowrap}
+
+/* en-tête */
+.entete{padding:22px 0}
+.entete .cadre{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.marque{text-decoration:none;display:flex;flex-direction:column;line-height:1.1}
+.marque b{font-family:var(--sans);font-weight:600;font-size:22px;letter-spacing:-.02em}
+.marque span{font-family:var(--sans);font-size:13px;color:var(--graphite-doux);margin-top:3px}
+.nav{display:flex;align-items:center;gap:28px;font-family:var(--sans);font-size:15px}
+.nav a{text-decoration:none;color:var(--graphite-doux)}
+.nav a:hover{color:var(--graphite)}
+.nav .btn{padding:10px 20px;font-size:15px;color:var(--graphite)}
+.nav .btn:hover{color:var(--perle-clair)}
+
+/* héros */
+.heros{position:relative;padding:40px 0 0}
+.heros-grille{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:start}
+.heros-photo{grid-column:5 / 13;grid-row:1;margin:0;position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--ombre);aspect-ratio:16/11.2}
+.heros-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 78%}
+.etiquette{position:absolute;left:18px;bottom:18px;background:var(--perle-clair);color:var(--graphite);font-family:var(--sans);font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;box-shadow:var(--ombre-courte)}
+.etiquette-droite{left:auto;right:18px}
+.heros-texte{grid-column:1 / 10;grid-row:1;position:relative;z-index:2;padding-top:24px}
+.accroche{font-style:italic;font-size:21px;color:var(--graphite-doux);margin-bottom:18px}
+.heros h1{font-size:clamp(46px,7.2vw,104px);line-height:1.02;letter-spacing:-.035em;font-weight:500}
+.heros h1{position:relative}
+.heros h1 .h1-fond{position:absolute;inset:0;color:transparent;z-index:0}
+.heros h1 .h1-fond em{color:transparent}
+.heros h1 .h1-texte{position:relative;z-index:1}
+.heros h1 .dalle{background:var(--perle);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:.02em .22em .06em 0;border-radius:0 14px 14px 0}
+.heros h1 em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--cobalt);letter-spacing:-.01em}
+.heros-bas{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin-top:-110px;position:relative;z-index:3}
+.heros-carte{grid-column:1 / 6;background:var(--perle-clair);border-radius:20px;padding:30px 32px 32px;box-shadow:var(--ombre)}
+.heros-carte p{font-size:18px}
+.heros-carte .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.heros-carte small{display:block;margin-top:18px;font-size:16px;line-height:1.5;color:var(--graphite-doux)}
+
+/* faits */
+.faits{margin-top:72px;border-top:1px solid var(--perle-fonce);border-bottom:1px solid var(--perle-fonce)}
+.faits ul{list-style:none;margin:0 auto;padding:22px 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+.faits li{font-family:var(--sans);font-size:15px;line-height:1.4;color:var(--graphite-doux)}
+.faits li b{display:block;font-weight:500;font-size:20px;color:var(--graphite);letter-spacing:-.01em;margin-bottom:2px}
+
+/* start here */
+.depart{padding:120px 0 40px}
+.depart-titre{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end;margin-bottom:48px}
+.depart-titre h2{grid-column:1 / 8;font-size:clamp(34px,4.4vw,58px)}
+.depart-titre p{grid-column:8 / 13;color:var(--graphite-doux)}
+.chemins{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
+.chemin{border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.chemin-repare{background:var(--graphite);color:var(--perle-clair)}
+.chemin-renove{background:var(--perle-clair);margin-top:64px;box-shadow:var(--ombre)}
+.chemin figure{margin:0;position:relative;aspect-ratio:16/10;overflow:hidden}
+.chemin figure img{width:100%;height:100%;object-fit:cover}
+.chemin-renove figure{margin:14px 14px 0;border-radius:14px}
+.chemin-renove figure img{object-position:12% 60%}
+.chemin-corps{padding:30px 34px 36px}
+.chemin h3{font-size:30px;margin-bottom:10px}
+.chemin p{font-size:18px;opacity:.92}
+.chemin a.lien{display:inline-block;margin-top:20px;font-family:var(--sans);font-weight:500;font-size:16px;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.chemin-repare a.lien{color:#AFC3FF}
+.chemin-renove a.lien{color:var(--cobalt)}
+
+/* symptômes */
+.symptomes{padding:110px 0}
+.symptomes-tete{max-width:760px;margin-bottom:56px}
+.symptomes-tete h2{font-size:clamp(32px,4vw,52px);margin-bottom:18px}
+.symptomes-tete p{color:var(--graphite-doux)}
+.colonnes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
+.colonnes h3{font-size:19px;font-weight:600;padding-bottom:14px;margin-bottom:14px;border-bottom:2px solid var(--graphite)}
+.colonnes ul{list-style:none;margin:0;padding:0}
+.colonnes li{font-size:17px;line-height:1.45;padding:9px 0;border-bottom:1px solid var(--perle-fonce)}
+.tout-a-la-fois{margin-top:72px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center}
+.tout-a-la-fois blockquote{grid-column:1 / 9;margin:0;font-size:clamp(24px,2.6vw,34px);line-height:1.32;font-style:italic}
+.tout-a-la-fois .actions{grid-column:9 / 13;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+
+/* zone */
+.zone{background:var(--cobalt);color:var(--perle-clair);padding:120px 0;border-radius:36px;margin:0 16px}
+.zone-grille{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.zone-texte{grid-column:1 / 6}
+.zone-texte h2{font-size:clamp(34px,4.2vw,56px);margin-bottom:24px}
+.zone-texte p{font-size:19px;color:#E3E9FB}
+.zone-texte .base{margin-top:28px;font-family:var(--sans);font-size:16px;color:#C9D5F7}
+.zone-liste{grid-column:7 / 13}
+.zone-liste ul{list-style:none;margin:0;padding:0;columns:3;column-gap:24px}
+.zone-liste li{font-family:var(--sans);font-size:19px;font-weight:500;padding:9px 0;border-bottom:1px solid rgba(243,241,237,.22);break-inside:avoid}
+.zone-liste .mi{margin-top:36px;padding:26px 28px;background:rgba(243,241,237,.1);border-radius:18px}
+.zone-liste .mi b{font-family:var(--sans);font-weight:500;display:block;font-size:19px;margin-bottom:6px}
+.zone-liste .mi p{font-size:17px;color:#E3E9FB}
+.zone-appel{margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;gap:18px;font-family:var(--sans);font-size:17px}
+.zone .btn-clair{background:var(--perle-clair);border-color:var(--perle-clair);color:var(--cobalt-fonce)}
+.zone .btn-clair:hover{background:#fff8;border-color:transparent;color:var(--graphite);transform:translateY(-2px)}
+
+/* chantiers */
+.chantiers{padding:130px 0 110px}
+.chantiers-grille{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.chantiers-tete{grid-column:1 / 6}
+.chantiers-tete h2{font-size:clamp(34px,4.2vw,56px);margin-bottom:18px}
+.chantiers-tete p{color:var(--graphite-doux)}
+.grand-bain{grid-column:6 / 13;grid-row:1 / 3;margin:0;position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--ombre)}
+.grand-bain img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.vignettes{grid-column:1 / 6;display:flex;gap:22px;align-items:flex-start;margin-top:36px}
+.polaroid{margin:0;background:var(--perle-clair);padding:10px 10px 14px;border-radius:6px;box-shadow:var(--ombre);width:min(200px,48%);flex:none}
+.polaroid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px}
+.polaroid figcaption{font-family:var(--sans);font-size:14px;line-height:1.35;margin-top:10px;color:var(--graphite-doux)}
+.polaroid.p1{transform:rotate(-2.5deg)}
+.polaroid.p2{transform:rotate(2deg);margin-top:40px}
+.bande-ext{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:40px;align-items:center;margin-top:90px;background:var(--perle-clair);border-radius:24px;padding:28px;box-shadow:var(--ombre-courte)}
+.bande-ext img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.bande-ext h3{font-size:clamp(26px,2.6vw,34px);margin-bottom:12px}
+.bande-ext p{color:var(--graphite-doux);max-width:620px}
+
+/* méthode */
+.methode{background:var(--perle-fonce);padding:120px 0}
+.methode-grille{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.methode-tete{grid-column:1 / 6}
+.methode-tete h2{font-size:clamp(32px,3.8vw,50px);margin-bottom:22px}
+.methode-tete p{color:var(--graphite-doux)}
+.registre{grid-column:7 / 13;background:var(--perle-clair);border-radius:20px;padding:12px 32px;box-shadow:var(--ombre)}
+.registre{list-style:none;margin:0}
+.registre li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--perle-fonce)}
+.registre li:last-child{border-bottom:0}
+.registre b{font-family:var(--sans);font-weight:500;font-size:18px;display:block}
+.registre p{margin:4px 0 0;font-size:17px;color:var(--graphite-doux);line-height:1.5}
+.registre .prix{font-family:var(--sans);font-weight:600;font-size:22px;color:var(--cobalt);white-space:nowrap}
+
+/* contact */
+.contact{padding:120px 0}
+.contact-grille{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end}
+.contact h2{grid-column:1 / 8;font-size:clamp(36px,5vw,68px)}
+.contact .actions{grid-column:8 / 13;display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+.contact-note{grid-column:1 / 8;color:var(--graphite-doux);margin-top:18px}
+
+/* pied */
+.pied{background:var(--graphite);color:#D8D9DC;padding:80px 0 0;font-size:17px}
+.pied-grille{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:40px}
+.pied h3{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--perle-clair);margin-bottom:12px;letter-spacing:0}
+.pied p,.pied li{line-height:1.6}
+.pied ul{list-style:none;margin:0;padding:0}
+.pied a{color:#D8D9DC;text-underline-offset:4px}
+.pied a:hover{color:#fff}
+.pied .nom{font-family:var(--sans);font-size:24px;font-weight:600;color:var(--perle-clair);letter-spacing:-.02em;margin-bottom:10px}
+.pied .licence{margin-top:56px;padding:24px 0;border-top:1px solid rgba(255,255,255,.12);font-size:15px;color:#A7A9AE}
+.proposition{background:#1B1C1F;color:#9C9EA3;font-family:var(--sans);font-size:14px;text-align:center;padding:14px 20px}
+
+/* apparition des photos */
+.js .apparait{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .apparait.vu{opacity:1;transform:none}
+.js .polaroid.p1.apparait.vu{transform:rotate(-2.5deg)}
+.js .polaroid.p2.apparait.vu{transform:rotate(2deg)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .apparait{opacity:1;transform:none;transition:none}
+  .js .polaroid.p1.apparait{transform:rotate(-2.5deg)}
+  .js .polaroid.p2.apparait{transform:rotate(2deg)}
+  .btn{transition:none}
+}
+
+/* tablette */
+@media (max-width:1020px){
+  .nav a:not(.btn){display:none}
+  .heros-texte{grid-column:1 / 12}
+  .heros-carte{grid-column:1 / 8}
+  .faits ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .colonnes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .zone-texte,.zone-liste{grid-column:1 / -1}
+  .zone-liste{margin-top:40px}
+  .chantiers-tete,.grand-bain,.vignettes{grid-column:1 / -1;grid-row:auto}
+  .methode-tete,.registre{grid-column:1 / -1}
+  .registre{margin-top:32px}
+  .pied-grille{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* téléphone */
+@media (max-width:720px){
+  body{font-size:17px}
+  .cadre{width:min(1200px,100% - 40px)}
+  .heros{padding-top:12px}
+  .heros-grille{display:block}
+  .heros-texte{padding-top:8px}
+  .accroche{font-size:18px;margin-bottom:10px}
+  .heros h1{font-size:clamp(40px,12.4vw,60px)}
+  .heros-photo{margin-top:-22px;aspect-ratio:4/3.4;border-radius:20px}
+  .heros-bas{display:block;margin-top:-40px;padding:0 10px}
+  .etiquette-droite{top:14px;bottom:auto;right:14px}
+  .heros-carte{padding:24px 22px}
+  .faits{margin-top:48px}
+  .faits ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .depart{padding:80px 0 20px}
+  .depart-titre{display:block}
+  .depart-titre p{margin-top:14px}
+  .chemins{grid-template-columns:minmax(0,1fr)}
+  .chemin-renove{margin-top:0}
+  .chemin-corps{padding:24px 22px 28px}
+  .chemin h3{font-size:26px}
+  .symptomes{padding:80px 0}
+  .colonnes{grid-template-columns:minmax(0,1fr);gap:36px}
+  .tout-a-la-fois{display:block}
+  .tout-a-la-fois .actions{margin-top:24px}
+  .zone{padding:80px 0;margin:0 8px;border-radius:26px}
+  .zone-liste ul{columns:2}
+  .chantiers{padding:90px 0 80px}
+  .vignettes{gap:14px}
+  .bande-ext{grid-template-columns:minmax(0,1fr);gap:22px;padding:18px;margin-top:64px}
+  .methode{padding:80px 0}
+  .registre{padding:6px 20px}
+  .contact{padding:80px 0}
+  .contact-grille{display:block}
+  .contact .actions{justify-content:flex-start;margin-top:24px}
+  .pied-grille{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:420px){
+  .btn{width:100%}
+  .nav .btn{width:auto}
+  .heros-carte .actions .btn,.contact .actions .btn,.tout-a-la-fois .actions .btn,.zone-appel .btn{width:100%}
+  .faits ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .faits li b{font-size:18px}
+}
+@media (max-width:360px){
+  .marque b{font-size:20px}
+  .nav .btn{padding:9px 14px;font-size:14px}
+  .zone-liste ul{columns:1}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<header class="entete">
+  <div class="cadre">
+    <a class="marque" href="#">
+      <b>Just Ask</b>
+      <span>Home Improvement LLC</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#start">Services</a>
+      <a href="#area">Service area</a>
+      <a href="#how">How we work</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-contour" href="tel:+15674004677"><span class="nowrap">567-400-4677</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="heros">
+  <div class="cadre">
+    <div class="heros-grille">
+      <div class="heros-texte">
+        <p class="accroche">You don't need Toledo's "best voted."</p>
+        <h1><span class="h1-fond" aria-hidden="true"><span class="dalle">You need <span class="nowrap">heavy-duty</span> repairs that <em>last</em>.</span></span><span class="h1-texte">You need <span class="nowrap">heavy-duty</span> repairs that <em>last</em>.</span></h1>
+      </div>
+      <figure class="heros-photo apparait">
+        <img src="assets/just-ask-home-improvement-toledo/piece-ouverte-cuisine-ilot-bleu-nuit-cheminee.webp" alt="Open living area remodeled from end to end: navy kitchen with a white island, painted brick fireplace and new flooring" width="1215" height="911">
+        <span class="etiquette etiquette-droite">Whole home remodeling</span>
+      </figure>
+    </div>
+    <div class="heros-bas">
+      <div class="heros-carte">
+        <p>Some homes need repairs. Others need a complete overhaul. We handle both: structural work, water damage, kitchens, bathrooms and full home remodeling, all managed by one A+ BBB rated local contractor.</p>
+        <div class="actions">
+          <a class="btn btn-plein" href="https://book.housecallpro.com/book/JUST-ASK-HOME-IMPROVEMENT-LLC/c6b0c7b6f7074b67be06e1f9bbce9a80?v2=true">Book an estimate</a>
+          <a class="btn btn-contour" href="tel:+15674004677">Call or text <span class="nowrap">567-400-4677</span></a>
+        </div>
+        <small>Free estimates for qualifying remodels. Paid diagnostics ($350) are prepaid and credited toward your repair.</small>
+      </div>
+    </div>
+  </div>
+  <div class="faits">
+    <ul class="cadre">
+      <li><b>Since 2012</b>Based in Maumee, Ohio</li>
+      <li><b>4.8/5</b>Google reviews</li>
+      <li><b>BBB A+</b>Accredited business</li>
+      <li><b>Licensed and insured</b>Ohio GC license CRT2025-1662</li>
+      <li><b>EPA Lead-Safe</b>Certified firm NAT-F247347-1</li>
+    </ul>
+  </div>
+</section>
+
+<section class="depart" id="start">
+  <div class="cadre">
+    <div class="depart-titre">
+      <h2>What are you trying to get done?</h2>
+      <p>Repairs, remodels, or the rot and the remodel at the same time. The same local crew handles all of it.</p>
+    </div>
+    <div class="chemins">
+      <article class="chemin chemin-repare">
+        <figure class="apparait">
+          <img src="assets/just-ask-home-improvement-toledo/nacelle-pignon-pare-pluie-tyvek.webp" alt="Lift raised against a gable wrapped in house wrap during an exterior repair" width="1215" height="911" loading="lazy">
+        </figure>
+        <div class="chemin-corps">
+          <h3>Need a repair</h3>
+          <p>Something's broken, leaking, sagging or just bugging you. Structural repairs, water damage and wood rot, roof, window and exterior leaks, crawl space repair and encapsulation.</p>
+          <a class="lien" href="#symptoms">Find your problem below</a>
+        </div>
+      </article>
+      <article class="chemin chemin-renove">
+        <figure class="apparait">
+          <img src="assets/just-ask-home-improvement-toledo/cuisine-bleu-nuit-ilot-marbre-plaque-gaz.webp" alt="Navy shaker kitchen with a large white veined island and a gas cooktop" width="1215" height="911" loading="lazy">
+        </figure>
+        <div class="chemin-corps">
+          <h3>Remodeling project</h3>
+          <p>You've got a room you want to change for good. Kitchens, bathrooms, basements, attics, decks and porches, four season rooms and custom additions, commercial build-outs.</p>
+          <a class="lien" href="https://www.justaskhomeimprovement.com/whole-home-remodeling">See whole home remodeling</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="symptomes" id="symptoms">
+  <div class="cadre">
+    <div class="symptomes-tete">
+      <h2>Not sure which trade you need?</h2>
+      <p>Most people just describe what they're seeing. Find your problem below and we'll tell you what's probably causing it.</p>
+    </div>
+    <div class="colonnes">
+      <div>
+        <h3>Water and leaks</h3>
+        <ul>
+          <li>Water leaking through the window when it rains</li>
+          <li>Ceiling stain after rain</li>
+          <li>Recurring roof leak that keeps coming back</li>
+          <li>Wet crawl space, damp basement walls</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Structural</h3>
+        <ul>
+          <li>Why is my floor sagging?</li>
+          <li>Floor bounces or feels soft when walking</li>
+          <li>Rotted wood under the house, rotted sill plate</li>
+          <li>Sagging porch, rotted porch posts</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Exterior</h3>
+        <ul>
+          <li>Rotted siding, wood siding falling apart</li>
+          <li>Rotted fascia boards, damaged soffit</li>
+          <li>Loose deck railing, rotted deck boards</li>
+          <li>Rotted window sill, rotted door jamb</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Interior and space</h3>
+        <ul>
+          <li>Drywall cracking, hole in drywall</li>
+          <li>Uneven flooring, squeaky floor, soft floor</li>
+          <li>Leaking shower wall, soft bathroom floor</li>
+          <li>Unfinished basement you want to actually use</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tout-a-la-fois">
+      <blockquote>Rotted framing, a sagging floor and a remodel all at the same time? That's the kind of job we take. One licensed contractor, one price, one company answerable for how it turns out.</blockquote>
+      <div class="actions">
+        <a class="btn btn-plein" href="sms:+15674004677">Text us some photos</a>
+        <a class="btn btn-contour" href="https://book.housecallpro.com/book/JUST-ASK-HOME-IMPROVEMENT-LLC/c6b0c7b6f7074b67be06e1f9bbce9a80?v2=true">Book an estimate</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="zone" id="area">
+  <div class="cadre zone-grille">
+    <div class="zone-texte">
+      <h2>Northwest Ohio, served by one local crew.</h2>
+      <p>Northwest Ohio is home. From the lake towns to the Toledo suburbs, the same crew handles your repairs, remodels, and second-home projects. No franchise middleman, no call center three states away.</p>
+      <p class="base">Based in Maumee, Ohio. Regional travel available for MI, IN and PA.</p>
+    </div>
+    <div class="zone-liste">
+      <ul>
+        <li>Toledo</li>
+        <li>Maumee</li>
+        <li>Perrysburg</li>
+        <li>Sylvania</li>
+        <li>Holland</li>
+        <li>Ottawa Hills</li>
+        <li>Waterville</li>
+        <li>Whitehouse</li>
+        <li>Monclova</li>
+        <li>Oregon</li>
+        <li>Genoa</li>
+        <li>Rossford</li>
+        <li>Northwood</li>
+        <li>Millbury</li>
+        <li>Woodville</li>
+        <li>Bowling Green</li>
+        <li>Findlay</li>
+        <li>Port Clinton</li>
+        <li>Sandusky</li>
+      </ul>
+      <div class="mi">
+        <b>Southeast Michigan</b>
+        <p>Temperance, Lambertville and Monroe.</p>
+      </div>
+      <div class="zone-appel">
+        <a class="btn btn-clair" href="tel:+15674004677">Call or text <span class="nowrap">567-400-4677</span></a>
+        <span>Same crew, whichever town you're in.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chantiers">
+  <div class="cadre">
+    <div class="chantiers-grille">
+      <div class="chantiers-tete">
+        <h2>Real work, real repairs.</h2>
+        <p>A few of our projects, from walls opened down to the framing to the finished room.</p>
+      </div>
+      <figure class="grand-bain apparait">
+        <img src="assets/just-ask-home-improvement-toledo/salle-de-bain-baignoire-ilot-murs-noirs-dore.webp" alt="Remodeled bathroom with a white freestanding tub, gold floor-mounted faucet and black paneled walls" width="1620" height="911" loading="lazy">
+        <span class="etiquette">Bathroom remodeling</span>
+      </figure>
+      <div class="vignettes">
+        <figure class="polaroid p1 apparait">
+          <img src="assets/just-ask-home-improvement-toledo/ossature-ouverte-reprise-interieure.webp" alt="Interior walls opened to the framing with insulation, during a rebuild" width="810" height="1080" loading="lazy">
+          <figcaption>Drywall and interior rebuild, Toledo area</figcaption>
+        </figure>
+        <figure class="polaroid p2 apparait">
+          <img src="assets/just-ask-home-improvement-toledo/cuisine-blanche-credence-bleue-piano.webp" alt="White kitchen with a navy subway tile backsplash and a stainless range" width="686" height="911" loading="lazy">
+          <figcaption>Kitchen remodeling</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="bande-ext">
+      <img class="apparait" src="assets/just-ask-home-improvement-toledo/terrasse-bois-escalier-parasol-jardin.webp" alt="Brown composite deck with railing and stairs leading down to a wooded yard" width="1080" height="810" loading="lazy">
+      <div>
+        <h3>You enjoy your second home. We'll handle the work.</h3>
+        <p>Don't live here full-time? We can discuss the work over the phone, review photos, keep you updated as the project moves along, and handle approvals and payments online. You don't have to make a trip every time there's a decision to make.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="methode" id="how">
+  <div class="cadre methode-grille">
+    <div class="methode-tete">
+      <h2>We look at the work. We explain the plan. We give you our price.</h2>
+      <p>That's the process. We're not interested in selling you repairs you don't need, or telling you what you want to hear just to get the job. We work for homeowners, not insurance companies.</p>
+    </div>
+    <ul class="registre">
+      <li><div><b>Home diagnostic</b><p>When something is wrong and we have to find out why. Paid upfront and credited toward the repair if you hire us.</p></div><span class="prix">$350</span></li>
+      <li><div><b>Labor only</b><p>You purchase the agreed materials. We handle the installation and construction.</p></div></li>
+      <li><div><b>Full turnkey</b><p>We coordinate the labor, materials and construction included in your approved proposal.</p></div></li>
+      <li><div><b>Written estimate</b><p>Before any work begins, with 14-day price protection, so the number doesn't move on you.</p></div></li>
+      <li><div><b>Workmanship warranty</b><p>90 days on our labor, subject to the written contract, plus manufacturer warranties on materials.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="cadre contact-grille">
+    <h2>Tell us what's going on with your home.</h2>
+    <div class="actions">
+      <a class="btn btn-plein" href="https://book.housecallpro.com/book/JUST-ASK-HOME-IMPROVEMENT-LLC/c6b0c7b6f7074b67be06e1f9bbce9a80?v2=true">Book an estimate</a>
+      <a class="btn btn-contour" href="tel:+15674004677">Call or text <span class="nowrap">567-400-4677</span></a>
+    </div>
+    <p class="contact-note">No call center. No pushy sales pitch. Just a real local contractor who can look at the work, explain what needs to happen, and give you a price for getting it done.</p>
+  </div>
+</section>
+</main>
+
+<footer class="pied">
+  <div class="cadre">
+    <div class="pied-grille">
+      <div>
+        <p class="nom">Just Ask Home Improvement LLC</p>
+        <p>Licensed general contractor. Diagnostic, repair, remodel across Northwest Ohio and Southeast Michigan.</p>
+      </div>
+      <div>
+        <h3>Visit</h3>
+        <p>1715 Indian Wood Circle, Suite 200<br>Maumee, OH 43537</p>
+        <p><a href="https://maps.app.goo.gl/ps1bCnUezqYYqace6">Open in Maps</a></p>
+      </div>
+      <div>
+        <h3>Hours</h3>
+        <ul>
+          <li>Mon to Fri, 8&nbsp;am to 5&nbsp;pm</li>
+          <li>Sat, 8&nbsp;am to 2&nbsp;pm</li>
+          <li>Sun, closed</li>
+          <li>By appointment only (24 hrs notice)</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="tel:+15674004677">(567) 400-4677</a></li>
+          <li><a href="mailto:justaskhomeimprovementllc@gmail.com">Email us</a></li>
+          <li><a href="https://www.facebook.com/justaskhomeimprovement">Facebook</a></li>
+          <li><a href="https://www.instagram.com/justaskhomeimprovement">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="licence">Licensed and insured general contractor. License #CRT2025-1662. EPA Lead-Safe Certified Firm (NAT-F247347-1). BBB Accredited Business, A+ rating. © 2026 Just Ask Home Improvement.</p>
+  </div>
+  <p class="proposition">Proposal by Nicolas Masset for Just Ask Home Improvement LLC</p>
+</footer>
+
+<script>
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.apparait'));
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vu')});return}
+  var io=new IntersectionObserver(function(entrees){entrees.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

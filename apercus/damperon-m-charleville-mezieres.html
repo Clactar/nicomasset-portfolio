@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Damperon.M, plombier chauffagiste à Charleville-Mézières</title>
+<meta name="description" content="Damperon.M, plomberie, chauffage et salle de bain à Charleville-Mézières. 07 67 59 34 51, du lundi au vendredi de 8h à 18h30.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 60V30a24 24 0 0 1 48 0v30z' fill='%231C1A18'/%3E%3Ctext x='32' y='51' font-family='Georgia,serif' font-size='30' fill='%23C9A465' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --marbre:#EEEAE5; --marbre-2:#E5DFD7; --surface:#F8F5F1;
+  --encre:#1C1A18; --encre-douce:#57514A; --laiton:#A6823F; --laiton-fonce:#7E6129; --laiton-clair:#CDAA68;
+  --nuit:#1C1A18; --nuit-2:#2A2724; --filet:#D6CEC3;
+  --ombre:0 30px 60px -34px rgba(28,26,24,.5);
+  --ombre-longue:0 46px 80px -40px rgba(28,26,24,.62);
+  --gouttiere:clamp(20px,5vw,48px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--marbre);color:var(--encre);font-family:"Karla",sans-serif;font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--laiton);color:#fff}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--laiton);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:"Bodoni Moda",serif;font-weight:400;letter-spacing:-.01em;text-wrap:balance;margin:0}
+p{text-wrap:pretty;margin:0}
+.wrap{width:min(1200px,100% - 2*var(--gouttiere));margin-inline:auto}
+
+/* En-tête */
+.entete{position:sticky;top:0;z-index:20;background:rgba(238,234,229,.94);border-bottom:1px solid transparent;transition:border-color .3s}
+.entete.defile{border-bottom-color:var(--filet)}
+.entete .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+.marque{text-decoration:none;display:flex;flex-direction:column;line-height:1.1}
+.marque b{font-family:"Bodoni Moda",serif;font-weight:500;font-size:26px;letter-spacing:.005em}
+.marque span{font-size:16px;color:var(--encre-douce)}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a{text-decoration:none;font-size:16px;color:var(--encre-douce);font-weight:500}
+.nav a:hover{color:var(--encre)}
+.nav a.btn{color:var(--marbre)}
+.nav a.btn:hover{color:#fff}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.3em;flex-wrap:wrap;min-height:52px;padding:0 26px;border-radius:999px;font:700 17px/1.2 "Karla",sans-serif;text-decoration:none;border:1.5px solid var(--encre);transition:transform .25s cubic-bezier(.2,.7,.3,1),background-color .25s,color .25s,box-shadow .25s}
+.btn-plein{background:var(--encre);color:var(--marbre)}
+.btn-plein:hover{background:var(--laiton-fonce);border-color:var(--laiton-fonce);transform:translateY(-2px);box-shadow:0 16px 28px -16px rgba(28,26,24,.6)}
+.btn-contour{background:transparent;color:var(--encre)}
+.btn-contour:hover{background:var(--encre);color:var(--marbre);transform:translateY(-2px)}
+.btn-petit{min-height:44px;padding:0 20px;font-size:16px}
+.tel{white-space:nowrap}
+
+/* Héros */
+.heros{padding:clamp(28px,6vw,72px) 0 clamp(56px,7vw,96px)}
+.heros .wrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(40px,6vw,88px);align-items:center}
+.surtitre{font-size:17px;font-weight:500;color:var(--laiton-fonce);margin-bottom:22px;display:flex;align-items:center;gap:12px}
+.surtitre::before{content:"";width:28px;height:1px;background:var(--laiton)}
+.heros h1{font-size:clamp(2.45rem,1.3rem + 3.9vw,4.6rem);line-height:1.05;font-weight:400}
+.heros h1 em{font-style:italic;color:var(--laiton-fonce)}
+.heros .chapo{margin-top:28px;font-size:19px;max-width:34em;color:var(--encre-douce)}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.horaire-court{margin-top:22px;font-size:16px;color:var(--encre-douce)}
+.horaire-court b{color:var(--encre);font-weight:700}
+
+.arche-zone{position:relative;justify-self:end;width:min(470px,100%);padding:0 0 0 0}
+.arche{position:relative;margin:0;aspect-ratio:4/5;border-radius:50% 50% 5% 5% / 40% 40% 4% 4%;overflow:hidden;box-shadow:var(--ombre-longue);background:var(--marbre-2)}
+.arche img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.arche-filet{position:absolute;inset:-16px -16px 30px 16px;border:1px solid var(--laiton);border-radius:50% 50% 5% 5% / 40% 40% 4% 4%;pointer-events:none;z-index:-1}
+.etiquette{position:absolute;left:16px;bottom:16px;right:16px;width:fit-content;max-width:calc(100% - 32px);background:rgba(248,245,241,.95);color:var(--encre);padding:9px 15px;border-radius:12px;font-size:16px;line-height:1.35;font-weight:500;box-shadow:0 10px 24px -14px rgba(28,26,24,.5)}
+.sceau{position:absolute;left:-44px;top:46%;width:132px;height:132px;border-radius:50%;background:var(--encre);color:var(--marbre);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:var(--ombre);border:1px solid var(--laiton)}
+.sceau b{font-family:"Bodoni Moda",serif;font-weight:400;font-size:42px;line-height:1;color:var(--laiton-clair)}
+.sceau span{font-size:16px;line-height:1.2;margin-top:6px;padding:0 14px}
+
+/* Bandeau de faits */
+.faits{background:var(--marbre-2);border-block:1px solid var(--filet)}
+.faits ul{list-style:none;margin:0 auto;padding:22px 0;display:grid;grid-template-columns:repeat(5,minmax(0,auto));justify-content:space-between;gap:14px 28px}
+.faits li{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:500;color:var(--encre)}
+.faits li::before{content:"";width:7px;height:7px;flex:none;background:var(--laiton);transform:rotate(45deg)}
+
+/* Sections */
+section{padding:clamp(72px,10vw,128px) 0}
+.titre-section{font-size:clamp(2rem,1.2rem + 2.6vw,3.4rem);line-height:1.08}
+.intro{margin-top:20px;font-size:19px;color:var(--encre-douce);max-width:36em}
+
+/* Services */
+.services .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(48px,7vw,104px);align-items:center}
+.compo{position:relative;padding:0 18% 14% 0}
+.passe-partout{margin:0;background:var(--surface);padding:14px;border-radius:20px;box-shadow:var(--ombre-longue)}
+.passe-partout img{border-radius:10px;aspect-ratio:4/5;width:100%;object-fit:cover;object-position:50% 30%}
+.compo .second{position:absolute;right:0;bottom:0;width:44%;margin:0;transform:rotate(2.5deg);border-radius:16px;overflow:hidden;box-shadow:var(--ombre-longue);border:6px solid var(--surface)}
+.compo .second img{aspect-ratio:3/4;width:100%;object-fit:cover;object-position:50% 45%}
+.compo .etiquette{left:30px;bottom:auto;top:30px}
+.liste-services{list-style:none;margin:36px 0 0;padding:0}
+.liste-services li{display:grid;grid-template-columns:minmax(0,10.5rem) minmax(0,1fr);gap:20px;padding:22px 0;border-top:1px solid var(--filet)}
+.liste-services li:last-child{border-bottom:1px solid var(--filet)}
+.liste-services h3{font-size:25px;line-height:1.2}
+.liste-services p{color:var(--encre-douce)}
+
+/* Salle de bain */
+.sdb{background:var(--surface)}
+.sdb .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(40px,6vw,96px);align-items:center}
+.sdb blockquote{margin:36px 0 0;padding:0}
+.sdb blockquote p{font-family:"Bodoni Moda",serif;font-style:italic;font-size:clamp(1.45rem,1rem + 1.3vw,2.05rem);line-height:1.3;color:var(--encre)}
+.sdb cite{display:block;margin-top:16px;font-style:normal;font-size:16px;color:var(--encre-douce)}
+.sdb cite b{color:var(--encre)}
+.polas{position:relative;min-height:480px}
+.pola{position:absolute;margin:0;width:min(270px,62%);background:#FCFAF7;padding:12px 12px 14px;border-radius:6px;box-shadow:var(--ombre-longue)}
+.pola img{aspect-ratio:828/1180;width:100%;object-fit:cover;border-radius:3px}
+.pola figcaption{font-size:16px;line-height:1.3;color:var(--encre-douce);padding:12px 4px 0}
+.pola-a{left:0;top:0;transform:rotate(-4deg)}
+.pola-b{right:0;top:70px;transform:rotate(3.5deg)}
+
+/* Valeurs, fond sombre */
+.valeurs{background:var(--nuit);color:var(--marbre)}
+.valeurs .wrap{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(40px,7vw,104px);align-items:center}
+.portrait{margin:0;position:relative}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:18px;box-shadow:0 40px 70px -36px rgba(0,0,0,.8)}
+.portrait::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--laiton);border-radius:18px;z-index:-1}
+.portrait{z-index:0}
+.portrait .etiquette{background:rgba(28,26,24,.88);color:var(--marbre);border:1px solid rgba(205,170,104,.45)}
+.valeurs .surtitre{color:var(--laiton-clair)}
+.valeurs .surtitre::before{background:var(--laiton-clair)}
+.valeurs .grande-citation{font-family:"Bodoni Moda",serif;font-size:clamp(1.7rem,1rem + 2.2vw,2.9rem);line-height:1.18;font-weight:400}
+.valeurs .grande-citation em{color:var(--laiton-clair)}
+.mots{list-style:none;padding:0;margin:40px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.mots li{border:1px solid rgba(205,170,104,.5);border-radius:999px;padding:8px 18px;font-size:16px;color:#E9E2D6}
+.signature{margin-top:30px;color:#BDB4A8;font-size:17px}
+
+/* Avis */
+.avis .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,96px);align-items:start}
+.note{font-family:"Bodoni Moda",serif;font-size:clamp(5.5rem,3rem + 7vw,9.5rem);line-height:.9;color:var(--encre)}
+.note small{font-size:.32em;color:var(--laiton-fonce);margin-left:.15em}
+.note-legende{margin-top:18px;font-size:19px;color:var(--encre-douce);max-width:22em}
+.cartes-avis{display:grid;gap:20px}
+.carte-avis{margin:0;background:var(--surface);border-radius:20px;padding:28px 32px;box-shadow:0 24px 50px -38px rgba(28,26,24,.55)}
+.carte-avis:nth-child(2){margin-left:clamp(0px,5vw,64px)}
+.carte-avis p{font-size:19px;line-height:1.55}
+.carte-avis footer{margin-top:14px;font-size:16px;color:var(--encre-douce)}
+.carte-avis footer b{color:var(--encre)}
+
+/* Contact */
+.contact{background:var(--marbre-2);border-top:1px solid var(--filet)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(40px,6vw,88px);align-items:center}
+.fiche{background:var(--surface);border-radius:24px;padding:clamp(28px,4vw,48px);box-shadow:var(--ombre-longue);margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 40px}
+.fiche h3{font-family:"Karla",sans-serif;font-weight:700;font-size:16px;color:var(--laiton-fonce);margin-bottom:6px}
+.fiche .grand{font-family:"Bodoni Moda",serif;font-size:clamp(1.6rem,1.2rem + 1vw,2.1rem);line-height:1.2;text-decoration:none}
+.fiche a{text-underline-offset:3px}
+.fiche address{font-style:normal}
+.horaires{width:100%;border-collapse:collapse;font-size:17px}
+.horaires td{padding:3px 0}
+.horaires td+td{text-align:right;white-space:nowrap}
+.horaires .ferme td{color:var(--encre-douce)}
+.camion{margin:0;justify-self:center;width:min(300px,100%);background:#FCFAF7;padding:12px 12px 16px;border-radius:8px;transform:rotate(-2.5deg);box-shadow:var(--ombre-longue)}
+.camion img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:62% 50%;border-radius:4px}
+.camion figcaption{font-size:16px;color:var(--encre-douce);padding:12px 4px 0;line-height:1.35}
+
+/* Pied */
+.pied{background:var(--nuit);color:#D9D2C7;padding:64px 0 28px}
+.pied .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:40px}
+.pied .marque b{color:var(--marbre)}
+.pied .marque span{color:#A9A095}
+.pied h4{margin:0 0 10px;font:700 16px/1.3 "Karla",sans-serif;color:var(--laiton-clair)}
+.pied p,.pied li{font-size:16px;line-height:1.7}
+.pied ul{list-style:none;margin:0;padding:0}
+.pied a{color:#F1ECE4;text-underline-offset:3px}
+.proposition{margin-top:52px;padding-top:22px;border-top:1px solid #3A3631;font-size:16px;color:#9C9388;grid-column:1/-1}
+
+/* Apparition douce des photos */
+.js .apparait{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.3,1)}
+.js .apparait.vu{opacity:1;transform:none}
+.js .pola-a.apparait.vu{transform:rotate(-4deg)}
+.js .pola-b.apparait.vu{transform:rotate(3.5deg)}
+.js .compo .second.apparait.vu{transform:rotate(2.5deg)}
+.js .camion.apparait.vu{transform:rotate(-2.5deg)}
+.js .pola-a.apparait{transform:rotate(-4deg) translateY(22px)}
+.js .pola-b.apparait{transform:rotate(3.5deg) translateY(22px)}
+.js .compo .second.apparait{transform:rotate(2.5deg) translateY(22px)}
+.js .camion.apparait{transform:rotate(-2.5deg) translateY(22px)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js .apparait{opacity:1}
+}
+
+/* Tablette */
+@media (max-width:1020px){
+  .faits ul{grid-template-columns:repeat(3,minmax(0,auto));justify-content:start}
+  .nav a:not(.btn){display:none}
+}
+@media (max-width:900px){
+  .heros .wrap{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .heros-texte{display:contents}
+  .surtitre{order:1}
+  .heros h1{order:2}
+  .arche-zone{order:3;justify-self:auto;align-self:center;margin:44px 0 8px;width:min(400px,100% - 24px)}
+  .chapo{order:4}
+  .actions{order:5}
+  .horaire-court{order:6}
+  .sceau{left:auto;right:-8px;top:30%;bottom:auto;width:112px;height:112px}
+  .sceau b{font-size:34px}
+  .arche-filet{inset:-12px -12px 24px 12px}
+  .services .wrap,.sdb .wrap,.valeurs .wrap,.avis .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .compo{max-width:520px}
+  .portrait{max-width:380px;width:calc(100% - 16px)}
+  .polas{min-height:0;display:flex;flex-wrap:wrap;gap:24px;justify-content:center;padding-top:8px}
+  .pola{position:relative;inset:auto;width:min(260px,100%)}
+  .pied .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .pied .wrap>div:first-child{grid-column:1/-1}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .faits ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 18px}
+  .liste-services li{grid-template-columns:minmax(0,1fr);gap:6px}
+  .fiche{grid-template-columns:minmax(0,1fr)}
+  .carte-avis{padding:24px}
+  .carte-avis:nth-child(2){margin-left:0}
+  .pied .wrap{grid-template-columns:minmax(0,1fr)}
+  .marque span{display:none}
+}
+@media (max-width:420px){
+  .actions{flex-direction:column}
+  .actions .btn{width:100%}
+  .faits ul{grid-template-columns:minmax(0,1fr)}
+  .sceau{width:96px;height:96px;right:-6px}
+  .sceau b{font-size:28px}
+  .sceau span{font-size:16px;padding:0 8px}
+  .compo{padding:0 12% 18% 0}
+}
+.num-court{display:none}
+@media (max-width:400px){.num-long{display:none}.num-court{display:inline}}
+</style>
+</head>
+<body>
+<header class="entete" id="haut">
+  <div class="wrap">
+    <a class="marque" href="#haut"><b>Damperon.M</b><span>Plomberie, chauffage</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#services">Services</a>
+      <a href="#salle-de-bain">Salle de bain</a>
+      <a href="#avis">Avis</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-plein btn-petit" href="tel:+33767593451"><span class="tel num-long">07 67 59 34 51</span><span class="num-court">Appeler</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="heros" aria-labelledby="titre">
+    <div class="wrap">
+      <div class="heros-texte">
+        <p class="surtitre">Plomberie, chauffage et salle de bain à Charleville-Mézières</p>
+        <h1 id="titre">Votre plombier chauffagiste, sans mauvaise <em>surprise</em> sur le prix.</h1>
+        <p class="chapo">Réparations, installations et conseils en plomberie et chauffage, entretien de votre chaudière, rénovation de salle de bain. Avec Damperon.M, on ne part pas de chez vous tant que le travail n'est pas parfaitement finalisé.</p>
+        <div class="actions">
+          <a class="btn btn-plein" href="tel:+33767593451">Appeler le <span class="tel">07 67 59 34 51</span></a>
+          <a class="btn btn-contour" href="mailto:damperonmilan@yahoo.com">Demander un devis par mail</a>
+        </div>
+        <p class="horaire-court">Du lundi au vendredi, <b>de 8h à 18h30</b>.</p>
+      </div>
+      <div class="arche-zone">
+        <span class="arche-filet" aria-hidden="true"></span>
+        <figure class="arche">
+          <img src="assets/damperon-m-charleville-mezieres/douche-angle-miroir-rond-lumineux-marbre.webp" alt="Salle de bain refaite par Damperon.M : douche d'angle vitrée, faïence effet marbre, meuble vasque suspendu et miroir rond lumineux" width="1200" height="1600" fetchpriority="high">
+          <figcaption class="etiquette">Salle de bain refaite</figcaption>
+        </figure>
+        <p class="sceau"><b>5,0</b><span>sur Google, 34 avis</span></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="faits">
+    <ul class="wrap">
+      <li>Charleville-Mézières (08)</li>
+      <li>Plomberie et chauffage</li>
+      <li>Assurance décennale</li>
+      <li>Transparence sur les prix</li>
+      <li>5,0 sur 5 sur Google</li>
+    </ul>
+  </div>
+
+  <section class="services" id="services" aria-labelledby="titre-services">
+    <div class="wrap">
+      <div class="compo">
+        <figure class="passe-partout apparait">
+          <img src="assets/damperon-m-charleville-mezieres/chaudiere-murale-neuve-mur-brique-blanc.webp" alt="Chaudière murale neuve posée par Damperon.M sur un mur de briques peintes en blanc" width="1200" height="1600" loading="lazy">
+        </figure>
+        <figure class="second apparait">
+          <img src="assets/damperon-m-charleville-mezieres/chauffe-eau-neuf-sous-sol.webp" alt="Chauffe-eau neuf raccordé dans un sous-sol" width="1200" height="1600" loading="lazy">
+        </figure>
+        <p class="etiquette">Chaudière murale neuve</p>
+      </div>
+      <div>
+        <p class="surtitre">Ce que fait Damperon.M</p>
+        <h2 class="titre-section" id="titre-services">De la chaudière en panne à la salle de bain neuve.</h2>
+        <p class="intro">Que ce soit pour des réparations, des installations ou des conseils, Damperon.M répond à tous vos besoins en plomberie et chauffage.</p>
+        <ul class="liste-services">
+          <li><h3>Chaudière</h3><p>Installation, remplacement et entretien. Ne laissez pas le froid vous surprendre&nbsp;: l'entretien se prévoit avant l'hiver.</p></li>
+          <li><h3>Plomberie</h3><p>Réparations et installations, du chauffe-eau à la colonne de douche.</p></li>
+          <li><h3>Dépannage</h3><p>Une panne, une fuite&nbsp;: un appel au <a class="tel" href="tel:+33767593451">07 67 59 34 51</a>.</p></li>
+          <li><h3>Salle de bain</h3><p>De l'ancienne salle de bain vieillissante à un espace moderne et fonctionnel, tout est repensé pour plus de confort.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sdb" id="salle-de-bain" aria-labelledby="titre-sdb">
+    <div class="wrap">
+      <div>
+        <p class="surtitre">Rénovation de salle de bain</p>
+        <h2 class="titre-section" id="titre-sdb">Tout repensé pour plus de confort et d'efficacité.</h2>
+        <p class="intro">Besoin d'une nouvelle salle de bain&nbsp;? Douche vitrée, WC suspendu, meuble vasque&nbsp;: contactez Damperon.M pour un devis personnalisé.</p>
+        <blockquote>
+          <p>«&nbsp;Une très belle prestation pour ce résultat magnifique, nous avons la sensation que notre salle de bain a doublé de volume.&nbsp;»</p>
+          <cite><b>Castelain Sebastien</b>, sur la page Facebook de Damperon.M</cite>
+        </blockquote>
+      </div>
+      <div class="polas">
+        <figure class="pola pola-a apparait">
+          <img src="assets/damperon-m-charleville-mezieres/douche-vitree-wc-suspendu.webp" alt="Douche vitrée à bac extra-plat et WC suspendu dans une salle de bain refaite" width="828" height="1470" loading="lazy">
+          <figcaption>Douche vitrée et WC suspendu</figcaption>
+        </figure>
+        <figure class="pola pola-b apparait">
+          <img src="assets/damperon-m-charleville-mezieres/salle-de-bain-meuble-vasque-douche.webp" alt="Meuble vasque en bois clair et douche vitrée, faïence mosaïque beige" width="828" height="1470" loading="lazy">
+          <figcaption>Meuble vasque et douche</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="valeurs" aria-labelledby="titre-valeurs">
+    <div class="wrap">
+      <figure class="portrait apparait">
+        <img src="assets/damperon-m-charleville-mezieres/portrait-milan-damperon.webp" alt="Portrait de l'artisan de Damperon.M en tee-shirt floqué Plomberie Chauffage" width="900" height="1243" loading="lazy">
+        <figcaption class="etiquette">L'artisan derrière Damperon.M</figcaption>
+      </figure>
+      <div>
+        <p class="surtitre">Mes valeurs de travail</p>
+        <h2 class="grande-citation" id="titre-valeurs">«&nbsp;Pas de mauvaise surprise sur le prix annoncé, et on ne part pas de chez vous tant que le travail n'est pas <em>parfaitement</em> finalisé.&nbsp;»</h2>
+        <ul class="mots" aria-label="Valeurs">
+          <li>La communication</li>
+          <li>La rigueur</li>
+          <li>Le travail bien fait</li>
+          <li>Une transparence totale sur les prix</li>
+          <li>La garantie d'une assurance décennale</li>
+        </ul>
+        <p class="signature">Et mon petit plus&nbsp;: je travaille toujours avec le sourire.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="avis" id="avis" aria-labelledby="titre-avis">
+    <div class="wrap">
+      <div>
+        <p class="surtitre">Ce qu'en disent les clients</p>
+        <h2 class="note" id="titre-avis">5,0<small>/ 5</small></h2>
+        <p class="note-legende">sur Google, pour 34 avis. Sur Facebook, 100&nbsp;% des 7 avis le recommandent.</p>
+      </div>
+      <div class="cartes-avis">
+        <blockquote class="carte-avis">
+          <p>«&nbsp;Un grand merci à Monsieur Damperon, […] réactif avec la panne de ma chaudière, je l'ai appelé ce matin et l'après midi même il était sur place.&nbsp;»</p>
+          <footer><b>Kevin</b>, avis Google</footer>
+        </blockquote>
+        <blockquote class="carte-avis">
+          <p>«&nbsp;Artisan très compétent rapide et ponctuel que je recommande.&nbsp;»</p>
+          <footer><b>Valerie Emond</b>, avis Google</footer>
+        </blockquote>
+        <blockquote class="carte-avis">
+          <p>«&nbsp;Réactif, professionnel parfait.&nbsp;»</p>
+          <footer><b>Cecile Blanchemanche</b>, avis Facebook</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="titre-contact">
+    <div class="wrap">
+      <div>
+        <p class="surtitre">Contact</p>
+        <h2 class="titre-section" id="titre-contact">Un devis, une panne, une question&nbsp;? Appelez.</h2>
+        <div class="fiche">
+          <div>
+            <h3>Téléphone</h3>
+            <a class="grand tel" href="tel:+33767593451">07 67 59 34 51</a>
+          </div>
+          <div>
+            <h3>Mail</h3>
+            <a href="mailto:damperonmilan@yahoo.com">damperonmilan@yahoo.com</a>
+          </div>
+          <div>
+            <h3>Adresse</h3>
+            <address>15 rue Champagne<br>08000 Charleville-Mézières</address>
+          </div>
+          <div>
+            <h3>Horaires</h3>
+            <table class="horaires">
+              <tr><td>Lundi au vendredi</td><td>8h à 18h30</td></tr>
+              <tr class="ferme"><td>Samedi, dimanche</td><td>Fermé</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+      <figure class="camion apparait">
+        <img src="assets/damperon-m-charleville-mezieres/camionnette-damperon-m.webp" alt="Fourgon blanc floqué Damperon.M" width="1024" height="989" loading="lazy">
+        <figcaption>Le fourgon Damperon.M, sur Charleville-Mézières. <a href="https://www.facebook.com/profile.php?id=100089566394297">Sa page Facebook</a></figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div>
+      <a class="marque" href="#haut"><b>Damperon.M</b><span>Plombier chauffagiste, Charleville-Mézières</span></a>
+    </div>
+    <div>
+      <h4>Coordonnées</h4>
+      <ul>
+        <li><a class="tel" href="tel:+33767593451">07 67 59 34 51</a></li>
+        <li><a href="mailto:damperonmilan@yahoo.com">damperonmilan@yahoo.com</a></li>
+        <li>15 rue Champagne, 08000 Charleville-Mézières</li>
+        <li><a href="https://www.facebook.com/profile.php?id=100089566394297">Facebook</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Horaires</h4>
+      <ul>
+        <li>Lundi au vendredi, 8h à 18h30</li>
+        <li>Samedi et dimanche, fermé</li>
+      </ul>
+    </div>
+    <p class="proposition">Proposition de Nicolas Masset pour Damperon.M</p>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js')
+const entete=document.querySelector('.entete')
+addEventListener('scroll',()=>entete.classList.toggle('defile',scrollY>8),{passive:true})
+const els=document.querySelectorAll('.apparait')
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'})
+  els.forEach(el=>io.observe(el))
+}else els.forEach(el=>el.classList.add('vu'))
+</script>
+</body>
+</html>

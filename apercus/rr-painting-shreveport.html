@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>R&amp;R Painting and Remodeling, LLC | Interior painting and remodeling in Shreveport/Bossier</title>
+<meta name="description" content="Kitchens, bathrooms, interior painting, faux finishes and insurance restoration in Shreveport/Bossier, Louisiana. Since 1999.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236B1D2C'/%3E%3Crect x='6' y='6' width='52' height='52' rx='9' fill='none' stroke='%23F6F5EF' stroke-opacity='.5' stroke-width='2'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23F6F5EF'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Lexend:wght@300;400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --celadon:#DCE6DE;
+  --celadon-2:#CBD9CE;
+  --creme:#F6F5EF;
+  --creme-2:#EEEDE5;
+  --bordeaux:#6B1D2C;
+  --bordeaux-2:#84293B;
+  --encre:#1D2622;
+  --gris:#4D5A54;
+  --ombre:0 30px 60px -34px rgba(46,22,28,.55);
+  --display:"EB Garamond",Garamond,Georgia,serif;
+  --texte:"Lexend",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--celadon);color:var(--encre);font-family:var(--texte);font-weight:300;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--bordeaux);color:var(--creme)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+strong{font-weight:500}
+:focus-visible{outline:3px solid var(--bordeaux);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.04;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0;text-wrap:pretty}
+section{padding:120px 0}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;font-family:var(--texte);font-weight:400;font-size:16px;text-decoration:none;border:1.5px solid transparent;transition:transform .25s cubic-bezier(.2,.7,.2,1),background-color .25s,color .25s,box-shadow .25s;text-align:center}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-plein{background:var(--bordeaux);color:var(--creme);box-shadow:0 14px 28px -16px rgba(107,29,44,.8)}
+.btn-plein:hover{background:var(--encre);transform:translateY(-2px);box-shadow:0 20px 34px -18px rgba(29,38,34,.7)}
+.btn-contour{border-color:var(--bordeaux);color:var(--bordeaux)}
+.btn-contour:hover{background:var(--bordeaux);color:var(--creme);transform:translateY(-2px)}
+
+/* en-tête */
+.entete{position:sticky;top:0;z-index:20;background:rgba(220,230,222,.95);border-bottom:1px solid rgba(29,38,34,.08)}
+.entete .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:74px}
+.marque{text-decoration:none;font-family:var(--display);font-size:24px;line-height:1.1;color:var(--bordeaux)}
+.marque small{display:block;font-family:var(--texte);font-size:13px;color:var(--gris);font-weight:400;letter-spacing:.01em}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a.lien{text-decoration:none;font-size:15.5px;font-weight:400;color:var(--gris)}
+.nav a.lien:hover{color:var(--bordeaux)}
+.nav .btn{min-height:46px;padding:0 20px}
+.court{display:none}
+
+/* héros inversé */
+.heros{padding:72px 0 0}
+.heros .grille-heros{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:80px;align-items:center}
+.tableau{margin:0;position:relative;background:var(--creme);padding:clamp(18px,3vw,40px);border-radius:6px;box-shadow:0 2px 0 rgba(255,255,255,.6) inset,0 40px 70px -36px rgba(46,22,28,.6)}
+.tableau .vue{position:relative;box-shadow:0 0 0 1px rgba(29,38,34,.12),0 1px 6px rgba(29,38,34,.18) inset}
+.tableau img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:42% 50%;border-radius:2px}
+.cartel{position:absolute;right:-28px;bottom:56px;background:#fff;background:var(--creme);padding:14px 20px 16px;border-radius:10px;box-shadow:0 20px 40px -20px rgba(46,22,28,.55);max-width:min(260px,80%)}
+.cartel strong{display:block;font-family:var(--display);font-style:italic;font-weight:500;font-size:20px;line-height:1.2;color:var(--bordeaux)}
+.cartel span{display:block;font-size:14px;color:var(--gris);margin-top:2px}
+.heros h1{font-size:clamp(46px,6.2vw,92px);color:var(--encre)}
+.heros h1 em{font-style:italic;color:var(--bordeaux)}
+.heros .sous{margin-top:26px;font-size:18.5px;color:var(--gris);max-width:30em}
+.heros .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.distinction{margin-top:30px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;max-width:28em}
+.distinction svg{width:44px;height:44px;color:var(--bordeaux)}
+.distinction p{font-family:var(--display);font-size:20px;line-height:1.3;color:var(--encre)}
+
+/* bandeau de faits */
+.faits{margin-top:96px;background:var(--creme);border-block:1px solid rgba(29,38,34,.08)}
+.faits .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.fait{padding:30px 22px;text-align:center}
+.fait + .fait{border-left:1px solid rgba(29,38,34,.1)}
+.fait strong{display:block;font-family:var(--display);font-weight:500;font-size:30px;line-height:1.1;color:var(--bordeaux)}
+.fait span{display:block;margin-top:6px;font-size:14.5px;line-height:1.45;color:var(--gris)}
+
+/* spécialités */
+.specialites .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:88px;align-items:start}
+.specialites h2{font-size:clamp(40px,5vw,70px)}
+.specialites .intro{margin-top:22px;color:var(--gris);max-width:28em}
+.echantillon{margin:44px 0 0;position:relative}
+.echantillon img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:16px;box-shadow:var(--ombre)}
+.liste-spe{list-style:none;margin:0;padding:0}
+.liste-spe li{padding:30px 0;border-bottom:1px solid rgba(29,38,34,.14)}
+.liste-spe li:first-child{padding-top:6px}
+.liste-spe h3{font-size:34px;color:var(--bordeaux)}
+.liste-spe p{margin-top:8px;color:var(--gris);font-size:16.5px}
+
+/* pièces */
+.pieces{background:var(--creme)}
+.pieces h2{font-size:clamp(40px,5vw,70px);max-width:12em}
+.pieces .tete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
+.pieces .tete p{color:var(--gris);max-width:26em}
+.trio{margin-top:64px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3.4fr);gap:40px;align-items:start}
+.trio figure{margin:0;position:relative}
+.trio h3{margin-top:22px;font-size:32px;color:var(--encre)}
+.trio p{margin-top:8px;color:var(--gris);font-size:16px}
+.trio a.suite{display:inline-block;margin-top:12px;font-size:15.5px;color:var(--bordeaux);text-underline-offset:4px}
+.etiquette{position:absolute;left:14px;bottom:14px;padding:7px 14px;border-radius:999px;background:var(--creme);color:var(--bordeaux);font-weight:400;font-size:14px;line-height:1.2;box-shadow:0 8px 18px -10px rgba(46,22,28,.6)}
+.p-cuisine img{width:100%;aspect-ratio:1374/1410;object-fit:cover;border-radius:18px;box-shadow:var(--ombre)}
+.p-bain{margin-top:96px!important}
+.p-bain .marie{background:#fff;background:var(--creme-2);padding:14px;border-radius:12px;box-shadow:var(--ombre)}
+.p-bain img{width:100%;aspect-ratio:1498/1600;object-fit:cover;border-radius:4px}
+.p-bain .etiquette{left:28px;bottom:28px}
+.p-interieur{margin-top:40px!important}
+.p-interieur img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 70%;border-radius:999px 999px 14px 14px;box-shadow:var(--ombre)}
+
+/* faux finis, sombre */
+.faux{background:var(--bordeaux);color:#F1E3E4}
+.faux .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:88px;align-items:center}
+.faux h2{font-size:clamp(42px,5.4vw,76px);color:var(--creme)}
+.faux .intro{margin-top:22px;color:#E3CDD0;max-width:30em}
+.finis{list-style:none;margin:36px 0 0;padding:0;columns:2;column-gap:40px}
+.finis li{break-inside:avoid;padding:12px 0;border-bottom:1px solid rgba(246,245,239,.16);font-family:var(--display);font-size:25px;line-height:1.2;color:var(--creme)}
+.faux .note{margin-top:28px;font-size:16px;color:#E3CDD0}
+.faux .note strong{color:var(--creme)}
+.faux .visuels{position:relative;padding-bottom:110px}
+.faux .texture img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;box-shadow:0 34px 60px -28px rgba(0,0,0,.7)}
+.faux .texture{margin:0;position:relative}
+.faux .texture .etiquette{top:14px;bottom:auto;left:auto;right:14px}
+.faux .vaisselier{margin:0;position:absolute;left:-40px;bottom:0;width:min(250px,55%);background:var(--creme);padding:9px 9px 36px;border-radius:5px;transform:rotate(-3deg);box-shadow:0 26px 44px -20px rgba(0,0,0,.7)}
+.faux .vaisselier img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:2px}
+.faux .vaisselier figcaption{position:absolute;left:13px;bottom:9px;font-size:14px;color:var(--bordeaux)}
+
+/* mot du propriétaire */
+.proprietaire .citation{max-width:1040px}
+.proprietaire blockquote{margin:0;font-family:var(--display);font-size:clamp(30px,3.6vw,50px);line-height:1.2;color:var(--encre);text-wrap:pretty}
+.proprietaire blockquote::before{content:"\201C";display:block;font-size:120px;line-height:.55;color:var(--bordeaux);margin-bottom:16px}
+.proprietaire cite{display:block;margin-top:26px;font-style:normal;font-size:16px;color:var(--gris)}
+.proprietaire cite strong{color:var(--bordeaux);font-weight:500}
+.histoire{margin-top:88px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:80px;align-items:center}
+.histoire figure{margin:0;position:relative}
+.histoire img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;box-shadow:var(--ombre)}
+.dates{display:grid;gap:30px}
+.dates div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:baseline}
+.dates b{font-family:var(--display);font-weight:500;font-size:44px;line-height:1;color:var(--bordeaux)}
+.dates p{color:var(--gris)}
+
+/* assurances */
+.assurance{background:var(--celadon-2)}
+.assurance .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:80px;align-items:start}
+.assurance h2{font-size:clamp(36px,4.4vw,60px)}
+.assurance .corps p + p{margin-top:18px}
+.assurance .corps p{color:var(--gris)}
+.assurance .corps .fort{font-family:var(--display);font-size:26px;line-height:1.3;color:var(--bordeaux)}
+
+/* avis */
+.avis .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:56px;align-items:center}
+.avis .grand blockquote{margin:0;font-family:var(--display);font-style:italic;font-size:clamp(26px,2.8vw,38px);line-height:1.3;color:var(--encre)}
+.avis cite{display:block;margin-top:20px;font-style:normal;font-size:15.5px;color:var(--bordeaux)}
+.avis .carte{margin:0;background:var(--creme);border-radius:22px;padding:34px;box-shadow:var(--ombre)}
+.avis .carte blockquote{margin:0;font-size:17px}
+.avis .note-g{margin-top:22px;font-size:15px;color:var(--gris)}
+
+/* contact */
+.contact{padding-top:0}
+.contact .boite{background:var(--creme);border-radius:28px;box-shadow:var(--ombre);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);overflow:hidden}
+.contact .gauche{padding:56px}
+.contact h2{font-size:clamp(38px,4.6vw,64px)}
+.contact .gauche > p{margin-top:16px;color:var(--gris)}
+.contact .tel{display:inline-block;margin-top:24px;font-family:var(--display);font-size:52px;line-height:1.05;color:var(--bordeaux);text-decoration:none;white-space:nowrap}
+.contact .actions{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px}
+.contact .droite{background:var(--creme-2);padding:56px 48px;display:grid;gap:22px;align-content:center}
+.contact dt{font-size:14.5px;color:var(--gris)}
+.contact dd{margin:2px 0 0;font-family:var(--display);font-size:22px;line-height:1.3;color:var(--encre)}
+.contact dd a{text-underline-offset:4px;text-decoration-color:rgba(107,29,44,.4)}
+
+/* pied */
+.pied{background:#22171A;color:#D8CCCE;padding:80px 0 0}
+.pied .grille{display:grid;grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,3fr));gap:40px}
+.pied .nom{font-family:var(--display);font-size:32px;line-height:1.1;color:var(--creme)}
+.pied h3{font-family:var(--texte);font-size:15px;font-weight:400;color:#E2A8B3;margin-bottom:12px}
+.pied p,.pied li{font-size:16px;line-height:1.65}
+.pied ul{list-style:none;margin:0;padding:0}
+.pied a{color:var(--creme);text-decoration-color:rgba(246,245,239,.3);text-underline-offset:3px}
+.proposition{margin-top:64px;border-top:1px solid rgba(255,255,255,.1);padding:22px 0 26px;font-size:14px;color:#9E8F92}
+
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none;transition:none}
+  .btn{transition:none}
+}
+
+@media (max-width:1080px){
+  .faits .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fait:nth-child(4){border-left:0}
+  .fait:nth-child(n+4){border-top:1px solid rgba(29,38,34,.1)}
+}
+@media (max-width:900px){
+  section{padding:84px 0}
+  .nav a.lien{display:none}
+  .heros{padding-top:36px}
+  .heros .grille-heros{grid-template-columns:minmax(0,1fr);gap:40px}
+  .heros .grille-heros .texte{order:-1}
+  .cartel{right:12px;bottom:-22px}
+  .specialites .wrap,.faux .wrap,.assurance .wrap,.avis .wrap,.histoire{grid-template-columns:minmax(0,1fr);gap:48px}
+  .trio{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .p-bain{margin-top:0!important}
+  .p-interieur{grid-column:1 / -1;max-width:420px;margin-top:0!important}
+  .faux .vaisselier{left:-6px}
+  .contact .boite{grid-template-columns:minmax(0,1fr)}
+  .pied .grille{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:600px){
+  body{font-size:16.5px}
+  .faits{margin-top:64px}
+  .faits .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .fait{padding:22px 12px}
+  .fait + .fait{border-left:0}
+  .fait:nth-child(even){border-left:1px solid rgba(29,38,34,.1)}
+  .fait:nth-child(n+3){border-top:1px solid rgba(29,38,34,.1)}
+  .fait:last-child{grid-column:1 / -1;border-left:0}
+  .fait strong{font-size:26px}
+  .trio{grid-template-columns:minmax(0,1fr)}
+  .finis{columns:1}
+  .dates div{grid-template-columns:minmax(0,1fr);gap:6px}
+  .contact .gauche{padding:34px 24px}
+  .contact .droite{padding:34px 24px}
+  .contact .tel{font-size:40px}
+  .avis .carte{padding:26px 22px}
+  .pied .grille{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:420px){
+  .long{display:none}
+  .court{display:inline}
+  .marque{font-size:21px}
+  .marque small{font-size:12.5px}
+  .heros .actions{flex-direction:column}
+  .heros .actions .btn,.contact .actions .btn{width:100%}
+  .heros .sous{font-size:17px}
+  .contact .tel{font-size:36px}
+  .cartel{padding:10px 14px 12px}
+  .cartel strong{font-size:18px}
+}
+</style>
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap">
+    <a class="marque" href="#haut">R&amp;R Painting<small>and Remodeling, LLC</small></a>
+    <nav class="nav" aria-label="Main">
+      <a class="lien" href="#work">Our work</a>
+      <a class="lien" href="#faux">Faux finishes</a>
+      <a class="lien" href="#owner">The owner</a>
+      <a class="lien" href="#reviews">Reviews</a>
+      <a class="btn btn-plein" href="tel:+13182881005"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="long">(318) 288-1005</span><span class="court">Call</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="haut">
+  <section class="heros" style="padding-bottom:0">
+    <div class="wrap grille-heros">
+      <figure class="tableau rv">
+        <div class="vue"><img src="assets/rr-painting-shreveport/cuisine-meubles-creme-ilot-lustre.webp" alt="Kitchen with cream glazed cabinets, a dark wood island with black granite and a wrought iron chandelier" width="1600" height="1199"></div>
+        <figcaption class="cartel"><strong>Refurbished cabinets</strong><span>Cream glaze, dark wood island</span></figcaption>
+      </figure>
+      <div class="texte">
+        <h1>High-quality interior <em>transformations</em> since 1999.</h1>
+        <p class="sous">Kitchens, bathrooms, interior painting and faux finishes for homes and businesses in Shreveport and Bossier. Fully licensed, with over 25 years of industry experience.</p>
+        <div class="actions">
+          <a class="btn btn-plein" href="tel:+13182881005">Call (318) 288-1005</a>
+          <a class="btn btn-contour" href="mailto:randrpainting@remodelingllc.org">Email for a free estimate</a>
+        </div>
+        <div class="distinction">
+          <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="22" cy="18" r="12"/><circle cx="22" cy="18" r="8"/><path d="M15 28l-4 12 6-3 3 5 2-12M29 28l4 12-6-3-3 5-2-12"/></svg>
+          <p>Named top three Painting and Remodeling Company in Shreveport/Bossier.</p>
+        </div>
+      </div>
+    </div>
+    <div class="faits">
+      <div class="wrap">
+        <div class="fait"><strong>Since 1999</strong><span>founded by David Rutherford</span></div>
+        <div class="fait"><strong>25+ years</strong><span>of industry experience</span></div>
+        <div class="fait"><strong>Shreveport</strong><span>and Bossier, Louisiana</span></div>
+        <div class="fait"><strong>4.9 on Google</strong><span>from 44 reviews</span></div>
+        <div class="fait"><strong>Mon to Fri</strong><span>8&nbsp;am to 5&nbsp;pm</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="specialites">
+    <div class="wrap">
+      <div>
+        <h2>From concept to completion.</h2>
+        <p class="intro">We focus on large-scale interior projects for your home or business, and we work to make sure each one is done right, on time and to your satisfaction. Skill, attention to detail and integrity on every job.</p>
+        <figure class="echantillon rv"><img src="assets/rr-painting-shreveport/sejour-blanc-ilot-bleu-roi.webp" alt="Living area with white paneled walls and ceiling and a royal blue island" width="1600" height="1170" loading="lazy"><span class="etiquette">White panels, royal blue island</span></figure>
+      </div>
+      <ul class="liste-spe">
+        <li><h3>Bespoke interior design</h3><p>Expert consultations to help you choose layouts, textures and styles that reflect your personality and make the most of your space.</p></li>
+        <li><h3>Premium interior painting</h3><p>Expert color application and high-end finishes to revitalize your living or workspace.</p></li>
+        <li><h3>Kitchen and bathroom remodels</h3><p>Cabinet refinishing, custom color design and full renovations, with a high-end designer finish.</p></li>
+        <li><h3>Detail-oriented prep</h3><p>Holes, cracks and dings in the sheetrock patched seamlessly, surfaces smoothed and protected: a flawless canvas before the first coat of paint.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pieces" id="work">
+    <div class="wrap">
+      <div class="tete">
+        <h2>Choose a room to see our work.</h2>
+        <p>Have you always wanted to turn a boring kitchen into something that will amaze your guests? Here is what that looks like.</p>
+      </div>
+      <div class="trio">
+        <div>
+          <figure class="p-cuisine rv"><img src="assets/rr-painting-shreveport/cuisine-bois-sombre-repeinte-blanc-avant-apres.webp" alt="Before: dark red wood kitchen cabinets. After: the same kitchen with white glazed cabinets and a carved island" width="1374" height="1410" loading="lazy"><span class="etiquette">Kitchen</span></figure>
+          <h3>Kitchen painting and design</h3>
+          <p>From professional cabinet refinishing to custom color design.</p>
+          <a class="suite" href="https://www.randrpaintingandremodelingllc.com/kitchens">See our kitchens</a>
+        </div>
+        <div class="p-bain">
+          <figure class="rv"><div class="marie"><img src="assets/rr-painting-shreveport/salle-de-bain-creme-lustre-avant-apres.webp" alt="Before: an empty pale green bathroom. After: cream cabinetry, glass shower in marble and a crystal chandelier" width="1498" height="1600" loading="lazy"></div><span class="etiquette">Bathroom</span></figure>
+          <h3>Bathroom painting and design</h3>
+          <p>Bathroom renovations, from bare walls to the finished room.</p>
+          <a class="suite" href="https://www.randrpaintingandremodelingllc.com/bathrooms">See our bathrooms</a>
+        </div>
+        <div class="p-interieur">
+          <figure class="rv"><img src="assets/rr-painting-shreveport/cheminee-patine-gris-ceruse.webp" alt="Fireplace and built-in bookcases in an aged gray limed faux finish, with carved pilasters" width="1200" height="1600" loading="lazy"><span class="etiquette">Interior</span></figure>
+          <h3>Interior painting and design</h3>
+          <p>Walls, built-ins and woodwork, in color or in a custom faux finish.</p>
+          <a class="suite" href="https://www.randrpaintingandremodelingllc.com/interior">See our interiors</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faux" id="faux">
+    <div class="wrap">
+      <div>
+        <h2>Interior faux finishes</h2>
+        <p class="intro">We can create multiple faux finishes for multiple clients. Whatever you want, we can create.</p>
+        <ul class="finis">
+          <li>Belagio</li><li>Antique leather</li><li>Gold leaf</li><li>Floating stone</li><li>Skip trowel texture</li><li>Custom texture</li><li>Faux wood</li><li>Faux antique</li>
+        </ul>
+        <p class="note"><strong>Stain over stain cabinet refinish:</strong> a custom faux finish, no sanding required.</p>
+      </div>
+      <div class="visuels">
+        <figure class="texture rv"><img src="assets/rr-painting-shreveport/faux-fini-mur-enduit-patine.webp" alt="Close-up of a troweled faux finish wall in beige and sand tones" width="1600" height="1199" loading="lazy"><span class="etiquette">A faux finish wall, up close</span></figure>
+        <figure class="vaisselier rv"><img src="assets/rr-painting-shreveport/vaisselier-encastre-avant-apres.webp" alt="A built-in china cabinet with uneven wood tones, then stained an even dark brown" width="1399" height="1405" loading="lazy"><figcaption>Built-in, before and after</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="proprietaire" id="owner">
+    <div class="wrap">
+      <figure class="citation" style="margin:0">
+        <blockquote>Our vision is to provide excellent customer service and become a trustworthy dependable household name. We want to provide the best quality supplies and dedicate our service until the job is to your satisfaction.</blockquote>
+        <cite><strong>David Rutherford</strong>, Owner, R&amp;R Painting and Remodeling, LLC</cite>
+      </figure>
+      <div class="histoire">
+        <figure class="rv"><img src="assets/rr-painting-shreveport/salle-de-bain-colonnes-douche-vitree.webp" alt="Bathroom with fluted Corinthian columns, an arch and a glass shower" width="1321" height="1600" loading="lazy"><span class="etiquette">Bathroom painting and design</span></figure>
+        <div class="dates">
+          <div><b>1994</b><p>David makes the permanent move from England to the United States, wanting to build something with a positive and lasting impact on the community he now calls home.</p></div>
+          <div><b>1999</b><p>R&amp;R Painting and Remodeling is founded, with a simple goal: exceptional customer service and a finished product this region can be proud of.</p></div>
+          <div><b>Today</b><p>A company built with the support of family, friends and dedicated co-workers, on relationships of trust, transparency and quality workmanship. “From my family to yours, thank you for welcoming us into your homes and businesses.”</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="assurance">
+    <div class="wrap">
+      <h2>Flood and insurance restoration, with someone on your side.</h2>
+      <div class="corps">
+        <p class="fort">At R&amp;R, we don't just perform the work. We represent you every step of the way.</p>
+        <p>Too often, mitigation and insurance companies miss serious underlying issues, like moisture-trapped subfloors or hidden mildew inside walls, that can grow into much bigger problems if left alone. Black mold in particular can be a serious health hazard.</p>
+        <p>Our experience lets us identify and document these risks early, so they are included in your claim and fully addressed in the scope of repairs. We restore more than interiors: we restore peace of mind.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="avis" id="reviews">
+    <div class="wrap">
+      <figure class="grand" style="margin:0">
+        <blockquote>My husband and I recently hired David's company for the 3rd time for another more complex home renovation, and we continue to be thoroughly impressed. From concept to completion, they exceeded my expectations.</blockquote>
+        <cite>Ingrid Palmieri, LA</cite>
+      </figure>
+      <div>
+        <figure class="carte">
+          <blockquote>David and his crew were wonderful! Very professional and thorough. My bathroom looks amazing. 100% recommend this company!</blockquote>
+          <cite>Timothy Bailey, LA</cite>
+        </figure>
+        <p class="note-g">Rated 4.9 out of 5 from 44 Google reviews.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="boite">
+        <div class="gauche">
+          <h2>Call today for a free estimate.</h2>
+          <p>Message us or call to get a free estimate on your kitchen, bathroom or interior project.</p>
+          <a class="tel" href="tel:+13182881005">(318) 288-1005</a>
+          <div class="actions">
+            <a class="btn btn-plein" href="tel:+13182881005">Call now</a>
+            <a class="btn btn-contour" href="mailto:randrpainting@remodelingllc.org">Send an email</a>
+          </div>
+        </div>
+        <dl class="droite">
+          <div><dt>Email</dt><dd><a href="mailto:randrpainting@remodelingllc.org">randrpainting@<wbr>remodelingllc.org</a></dd></div>
+          <div><dt>Hours</dt><dd>Monday to Friday, 8&nbsp;am to 5&nbsp;pm</dd></div>
+          <div><dt>Area</dt><dd>Shreveport and Bossier, Louisiana</dd></div>
+          <div><dt>Follow us</dt><dd><a href="https://www.instagram.com/rrpaintllc/">Instagram @rrpaintllc</a><br>Facebook: R&amp;R Painting and Remodeling, LLC.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="grille">
+      <div>
+        <p class="nom">R&amp;R Painting and Remodeling, LLC</p>
+        <p style="margin-top:14px">Interior painting and remodeling in Shreveport/Bossier since 1999.</p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="tel:+13182881005">(318) 288-1005</a></li>
+          <li><a href="mailto:randrpainting@remodelingllc.org">randrpainting@<wbr>remodelingllc.org</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Hours</h3>
+        <ul>
+          <li>Monday to Friday</li>
+          <li>8&nbsp;am to 5&nbsp;pm</li>
+          <li>Saturday and Sunday closed</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Elsewhere</h3>
+        <ul>
+          <li><a href="https://www.instagram.com/rrpaintllc/">Instagram</a></li>
+          <li>Twitter @rrpaintingremod</li>
+        </ul>
+      </div>
+    </div>
+    <p class="proposition">Proposal by Nicolas Masset for R&amp;R Painting and Remodeling, LLC</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  var calme=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(calme||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

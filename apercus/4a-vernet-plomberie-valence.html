@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>4A Vernet Plomberie · Plombier chauffagiste à La Roche-de-Glun, autour de Valence</title>
+<meta name="description" content="Plomberie, chauffage, climatisation et locaux techniques de piscine autour de Valence. 4A Vernet Plomberie, La Roche-de-Glun. 06 60 69 40 75.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312343B'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-weight='600' font-size='36' fill='%23E5EDEB'%3EV%3C/text%3E%3Ccircle cx='48' cy='16' r='5' fill='%23B5683C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,400;0,500;0,600;1,500&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E5EDEB; --surface:#F4F8F7; --ink:#12343B; --ink-soft:#40605F; --line:#C8D8D5;
+  --copper:#B5683C; --copper-deep:#93502A; --copper-light:#E3A37A; --petrol-deep:#0C262B;
+  --ombre:0 30px 60px -34px rgba(18,52,59,.55);
+  --titre:"Albert Sans", "Avenir Next", sans-serif; --texte:"Libre Caslon Text", Georgia, serif;
+  --pad:clamp(20px,5vw,48px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--texte);font-size:17px;line-height:1.7}
+::selection{background:var(--copper);color:var(--surface)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--titre);font-weight:500;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.wrap{width:min(1200px,100%);margin-inline:auto;padding-inline:var(--pad)}
+.nowrap{white-space:nowrap}
+:focus-visible{outline:2.5px solid var(--copper);outline-offset:3px;border-radius:6px}
+
+/* En-tête */
+.top{padding-block:22px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;font-family:var(--titre)}
+.logo b{font-weight:600;font-size:22px;letter-spacing:-.02em}
+.logo span{font-size:16px;color:var(--ink-soft)}
+.nav{display:flex;align-items:center;gap:28px;font-family:var(--titre);font-size:16px}
+.nav a{text-decoration:none;color:var(--ink-soft);transition:color .2s}
+.nav a:hover{color:var(--ink)}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 .32em;min-height:52px;padding:12px 26px;border-radius:999px;font-family:var(--titre);font-weight:500;font-size:17px;text-decoration:none;text-align:center;border:1.5px solid var(--ink);transition:background-color .25s,color .25s,transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.btn-plein{background:var(--ink);color:var(--surface)}
+.btn-plein:hover{background:var(--copper-deep);border-color:var(--copper-deep);transform:translateY(-2px);box-shadow:0 18px 30px -18px rgba(147,80,42,.8)}
+.btn-contour{background:transparent;color:var(--ink)}
+.btn-contour:hover{background:var(--ink);color:var(--surface);transform:translateY(-2px)}
+.btn-petit{min-height:44px;padding:8px 20px;font-size:16px}
+
+/* Héros */
+.hero{padding-block:clamp(24px,5vw,64px) clamp(72px,8vw,112px)}
+.hero-grille{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto auto;column-gap:clamp(48px,6vw,96px);row-gap:28px;align-items:start}
+.hero-tete{grid-column:2;grid-row:1;align-self:end;padding-top:24px}
+.hero-media{grid-column:1;grid-row:1 / span 2;position:relative;margin:0 0 56px;align-self:center}
+.hero-corps{grid-column:2;grid-row:2}
+.situ{font-family:var(--titre);font-size:17px;color:var(--copper-deep);font-weight:500;margin-bottom:20px}
+.hero h1{font-size:clamp(40px,4.7vw,66px);font-weight:500}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--copper-deep)}
+.hero-corps p{font-size:19px;max-width:34em;color:var(--ink-soft)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.note-google{display:flex;align-items:center;gap:12px;margin-top:28px;font-family:var(--titre);font-size:16px;color:var(--ink-soft)}
+.note-google strong{font-size:22px;color:var(--ink);font-weight:600}
+.etoiles{color:var(--copper);letter-spacing:2px;font-size:16px}
+.photo-heros{border-radius:24px;overflow:hidden;box-shadow:var(--ombre);aspect-ratio:1/1.02;background:#cfdcd9}
+.photo-heros img{width:100%;height:100%;object-fit:cover;object-position:44% 60%}
+.photo-chevauche{position:absolute;right:-56px;bottom:-56px;width:36%;border-radius:18px;padding:8px;background:var(--surface);box-shadow:var(--ombre);rotate:2.5deg}
+.photo-chevauche img{border-radius:12px;aspect-ratio:3/4;object-fit:cover;width:100%}
+.pastille{position:absolute;left:18px;top:18px;max-width:calc(100% - 36px);background:rgba(244,248,247,.94);color:var(--ink);font-family:var(--titre);font-size:15px;font-weight:500;line-height:1.35;padding:9px 14px;border-radius:12px;box-shadow:0 10px 24px -14px rgba(18,52,59,.6)}
+
+/* Faits */
+.faits{margin-top:-40px;position:relative;z-index:2}
+.faits ul{list-style:none;margin:0;padding:28px clamp(20px,3vw,40px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 40px;background:var(--surface);border-radius:20px;box-shadow:0 24px 50px -36px rgba(18,52,59,.5)}
+.faits li{font-family:var(--titre);font-size:16px;line-height:1.4;color:var(--ink-soft)}
+.faits li strong{display:block;font-size:19px;font-weight:600;color:var(--ink);margin-bottom:4px}
+
+/* Savoir-faire */
+.savoir{padding-block:clamp(96px,11vw,150px) clamp(80px,9vw,120px)}
+.savoir .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(40px,6vw,96px)}
+.savoir-intro{position:sticky;top:32px;align-self:start}
+h2{font-size:clamp(32px,3.6vw,48px)}
+.savoir-intro p{margin-top:20px;color:var(--ink-soft)}
+.metiers{list-style:none;margin:0;padding:0}
+.metier{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;padding-block:32px;border-top:1px solid var(--line)}
+.metier:last-child{border-bottom:1px solid var(--line)}
+.metier h3{font-size:clamp(23px,2.2vw,28px);margin-bottom:10px}
+.metier p{color:var(--ink-soft);max-width:34em}
+.vignette{width:min(184px,30vw);aspect-ratio:1;border-radius:16px;overflow:hidden;box-shadow:0 18px 34px -24px rgba(18,52,59,.6)}
+.vignette img{width:100%;height:100%;object-fit:cover}
+.metier:nth-child(even) .vignette{border-radius:50%}
+
+/* Chauffage, section pétrole */
+.chauffage{background:var(--ink);color:#E7EFED;padding-block:clamp(88px,10vw,140px);border-radius:clamp(0px,3vw,40px) clamp(0px,3vw,40px) 0 0}
+.chauffage .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(48px,7vw,112px);align-items:center}
+.chauffage .situ{color:var(--copper-light)}
+.chauffage h2{color:#F4F8F7}
+.chauffage p{color:#C2D3D1;margin-top:20px}
+.publication{margin:36px 0 0;padding:26px 28px;background:#1A434B;border-radius:18px;font-style:italic;font-size:19px;line-height:1.6;color:#EEF4F3}
+.publication cite{display:block;margin-top:14px;font-style:normal;font-family:var(--titre);font-size:16px;color:var(--copper-light)}
+.duo{position:relative;padding-bottom:72px}
+.duo-a{width:72%;border-radius:22px;overflow:hidden;box-shadow:0 40px 70px -36px rgba(0,0,0,.75);position:relative}
+.duo-a img{aspect-ratio:3/3.7;object-fit:cover;width:100%}
+.duo-b{position:absolute;right:0;bottom:0;width:54%;border-radius:18px;overflow:hidden;border:8px solid var(--ink);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.duo-b img{aspect-ratio:4/3.3;object-fit:cover;object-position:62% 50%;width:100%}
+.pastille-sombre{position:absolute;left:14px;top:14px;background:var(--copper);color:#FFF8F2;font-family:var(--titre);font-size:15px;font-weight:500;padding:7px 13px;border-radius:999px}
+
+/* Salles de bain */
+.bains{padding-block:clamp(96px,11vw,150px)}
+.bains-tete{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:56px}
+.bains-tete p{color:var(--ink-soft);max-width:30em;justify-self:end}
+.mosaique{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.m1{grid-column:1 / span 5;grid-row:1 / span 2;border-radius:22px;overflow:hidden;box-shadow:var(--ombre);position:relative}
+.m1 img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.m2{grid-column:6 / span 3;margin-top:88px;background:var(--surface);padding:10px;border-radius:18px;box-shadow:0 20px 40px -30px rgba(18,52,59,.6)}
+.m2 img{border-radius:10px;aspect-ratio:3/4.2;object-fit:cover;width:100%}
+.m3{grid-column:9 / span 4;margin-top:24px;border-radius:16px;overflow:hidden;box-shadow:var(--ombre)}
+.m3 img{aspect-ratio:3/3.8;object-fit:cover;width:100%}
+.m4{grid-column:6 / span 7;grid-row:2;margin-top:0;border-radius:20px;overflow:hidden;box-shadow:var(--ombre);position:relative}
+.m4 img{aspect-ratio:16/8.6;object-fit:cover;object-position:50% 55%;width:100%}
+figcaption.legende{font-family:var(--titre);font-size:16px;color:var(--ink-soft);margin-top:10px;padding-inline:4px}
+
+/* Avis */
+.avis{padding-block:clamp(80px,9vw,128px);background:#D8E4E1}
+.avis .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(40px,6vw,96px);align-items:center}
+.avis blockquote{margin:0}
+.grande-citation p{font-style:italic;font-size:clamp(23px,2.5vw,32px);line-height:1.45;color:var(--ink)}
+.grande-citation footer,.petite footer{margin-top:20px;font-family:var(--titre);font-size:16px;color:var(--ink-soft)}
+.carte-note{background:var(--surface);border-radius:22px;padding:32px;box-shadow:var(--ombre)}
+.carte-note .chiffre{font-family:var(--titre);font-size:64px;font-weight:500;line-height:1;letter-spacing:-.03em}
+.carte-note .chiffre small{font-size:22px;color:var(--ink-soft);font-weight:400;letter-spacing:0}
+.carte-note .etoiles{display:block;margin:10px 0 6px;font-size:18px}
+.carte-note > p{font-family:var(--titre);font-size:16px;color:var(--ink-soft)}
+.petite{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+.petite p{font-style:italic;font-size:17px;line-height:1.6}
+.petite footer{margin-top:8px}
+
+/* Contact */
+.contact{padding-block:clamp(96px,11vw,150px)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,6vw,96px);align-items:start}
+.contact h2{font-size:clamp(34px,4.2vw,56px)}
+.contact-intro p{margin-top:22px;color:var(--ink-soft);max-width:30em}
+.fiche{background:var(--surface);border-radius:22px;padding:clamp(24px,3vw,40px);box-shadow:var(--ombre);margin:0}
+.fiche div{padding-block:16px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr);gap:16px}
+.mail{overflow-wrap:anywhere}
+.fiche div:first-child{padding-top:0}
+.fiche div:last-child{border-bottom:0;padding-bottom:0}
+.fiche dt{font-family:var(--titre);font-size:16px;color:var(--ink-soft)}
+.fiche dd{margin:0;font-size:17px}
+.fiche a{text-decoration-color:var(--copper);text-underline-offset:4px}
+
+/* Pied */
+.pied{background:var(--petrol-deep);color:#C9D9D6;padding-block:72px 28px;font-size:16px}
+.pied .wrap{display:grid;grid-template-columns:minmax(0,5fr) repeat(2,minmax(0,3fr));gap:40px}
+.pied h3{font-size:16px;font-weight:600;color:#F4F8F7;margin-bottom:12px;letter-spacing:0}
+.pied .marque{font-family:var(--titre);font-size:26px;font-weight:600;color:#F4F8F7;letter-spacing:-.02em}
+.pied p{line-height:1.7}
+.pied a{color:#F4F8F7;text-decoration-color:var(--copper-light);text-underline-offset:4px}
+.proposition{grid-column:1 / -1;margin-top:40px;padding-top:22px;border-top:1px solid #234850;font-family:var(--titre);font-size:15px;color:#8FAAA6}
+
+/* Apparition douce des photos */
+.js .apparait{opacity:0;translate:0 28px;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1)}
+.js .apparait.vu{opacity:1;translate:0 0}
+
+@media (max-width:960px){
+  .nav a:not(.btn){display:none}
+  .hero-grille{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .hero-tete,.hero-media,.hero-corps{grid-column:1;grid-row:auto}
+  .hero-tete{padding-top:0}
+  .hero-media{margin:8px 0 48px}
+  .photo-chevauche{right:14px;bottom:-40px;width:34%}
+  .faits{margin-top:0}
+  .faits ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .savoir .wrap,.chauffage .wrap,.avis .wrap,.contact .wrap,.bains-tete{grid-template-columns:minmax(0,1fr)}
+  .savoir-intro{position:static}
+  .bains-tete p{justify-self:start}
+  .mosaique{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+  .m1{grid-column:1 / span 4;grid-row:auto}
+  .m2{grid-column:4 / span 3;margin-top:-120px;position:relative;z-index:1}
+  .m3{grid-column:1 / span 3;margin-top:0}
+  .m4{grid-column:1 / -1;grid-row:auto;order:5}
+  .pied .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  body{font-size:17px}
+  .top .nav .btn{display:none}
+  .hero-corps p{font-size:18px}
+  .faits ul{grid-template-columns:minmax(0,1fr);gap:18px}
+  .metier{grid-template-columns:minmax(0,1fr);gap:18px}
+  .vignette{width:min(160px,60%)}
+  .duo-a{width:82%}
+  .duo-b{width:52%}
+  .m3{grid-column:1 / span 4}
+  .fiche div{grid-template-columns:minmax(0,1fr);gap:4px}
+  .photo-heros{aspect-ratio:1/0.95}
+}
+@media (max-width:420px){
+  .actions .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .apparait{opacity:1;translate:none;transition:none}
+  .btn{transition:none}
+  .btn:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#haut" aria-label="4A Vernet Plomberie, retour en haut"><b>4A Vernet</b><span>Plomberie</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#savoir-faire">Savoir-faire</a>
+      <a href="#salles-de-bain">Salles de bain</a>
+      <a href="#avis">Avis</a>
+      <a class="btn btn-contour btn-petit" href="tel:0660694075"><span class="nowrap">06 60 69 40 75</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="haut">
+  <section class="hero">
+    <div class="wrap hero-grille">
+      <div class="hero-tete">
+        <div class="situ">Plombier chauffagiste à La Roche-de-Glun</div>
+        <h1>Plomberie, chauffage et climatisation autour de Valence.</h1>
+      </div>
+      <figure class="hero-media">
+        <div class="photo-heros">
+          <img src="assets/4a-vernet-plomberie-valence/salle-de-bain-commode-ancienne-douche-italienne.webp" alt="Salle de bain refaite&nbsp;: douche à l'italienne vitrée à profilés laiton, commode ancienne en noyer transformée en meuble double vasque, deux miroirs ronds" width="1600" height="1200" fetchpriority="high">
+        </div>
+        <span class="pastille">Douche à l'italienne et commode ancienne en meuble vasque</span>
+        <div class="photo-chevauche">
+          <img src="assets/4a-vernet-plomberie-valence/baignoire-pieds-de-lion-sol-carreaux-ciment.webp" alt="Baignoire à pieds de lion posée sur une estrade en carreaux de ciment, sous les poutres" width="1200" height="1600">
+        </div>
+      </figure>
+      <div class="hero-corps">
+        <p>Tous types de travaux de plomberie, salles de bain refaites, pompes à chaleur, planchers chauffants, climatisation et locaux techniques de piscine. Installation et mise en service, de Valence à Romans-sur-Isère.</p>
+        <div class="actions">
+          <a class="btn btn-plein" href="tel:0660694075">Appeler le <span class="nowrap">06 60 69 40 75</span></a>
+          <a class="btn btn-contour" href="mailto:4avernetplomberie@gmail.com">Envoyer un e-mail</a>
+        </div>
+        <p class="note-google"><strong>5,0</strong><span class="etoiles" aria-hidden="true">★★★★★</span><span>sur Google, 22 avis</span></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap faits">
+    <ul>
+      <li><strong>La Roche-de-Glun</strong>Le Village, 26600</li>
+      <li><strong>Autour de Valence</strong>Romans, Tain, Tournon, Bourg-lès-Valence, Montélimar</li>
+      <li><strong>Plombier chauffagiste</strong>Plomberie, chauffage, climatisation, piscine</li>
+      <li><strong>Depuis juillet 2024</strong>Entreprise créée le 2 juillet 2024</li>
+    </ul>
+  </div>
+
+  <section class="savoir" id="savoir-faire">
+    <div class="wrap">
+      <div class="savoir-intro">
+        <p class="situ">Savoir-faire</p>
+        <h2>Ce que 4A Vernet Plomberie installe chez vous.</h2>
+        <p>De la salle de bain au local technique, chaque installation est posée puis mise en service par l'entreprise.</p>
+      </div>
+      <ul class="metiers">
+        <li class="metier">
+          <div>
+            <h3>Plomberie et salles de bain</h3>
+            <p>Tous types de travaux de plomberie&nbsp;: douches à l'italienne, baignoires îlot, meubles vasques, robinetterie, jusqu'à la salle de bain complète.</p>
+          </div>
+          <div class="vignette apparait"><img src="assets/4a-vernet-plomberie-valence/salle-de-bain-faience-terracotta-commode-bois.webp" alt="Salle de bain à faïence terracotta, commode en bois transformée en meuble vasque" width="1200" height="1600" loading="lazy"></div>
+        </li>
+        <li class="metier">
+          <div>
+            <h3>Chauffage</h3>
+            <p>Installation et mise en service de systèmes de chauffage&nbsp;: pompe à chaleur, plancher chauffant, radiateurs et eau chaude sanitaire.</p>
+          </div>
+          <div class="vignette apparait"><img src="assets/4a-vernet-plomberie-valence/plancher-chauffant-tubes-pose-grande-piece.webp" alt="Tubes de plancher chauffant posés en serpentin dans une grande pièce" width="1200" height="1600" loading="lazy"></div>
+        </li>
+        <li class="metier">
+          <div>
+            <h3>Climatisation</h3>
+            <p>Installation et mise en service de systèmes de climatisation.</p>
+          </div>
+        </li>
+        <li class="metier">
+          <div>
+            <h3>Local technique de piscine</h3>
+            <p>Installation et mise en service de locaux techniques de piscine&nbsp;: filtre, pompe, vannes et régulation.</p>
+          </div>
+          <div class="vignette apparait"><img src="assets/4a-vernet-plomberie-valence/local-technique-piscine-filtre-pompe.webp" alt="Local technique de piscine&nbsp;: filtre à sable bleu, pompe, vannes et boîtiers de régulation" width="1600" height="1200" loading="lazy"></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="chauffage" id="chauffage">
+    <div class="wrap">
+      <div>
+        <p class="situ">Chantier de chauffage</p>
+        <h2>Une pompe à chaleur pour le plancher chauffant, les radiateurs et l'eau chaude.</h2>
+        <p>Installation et mise en service, de l'unité posée en façade au module hydraulique, au ballon et à la tuyauterie du local technique.</p>
+        <blockquote class="publication">
+          Installation pompe à chaleur ECODAN, kit 2 zones&nbsp;: plancher chauffant et radiateurs, eau chaude sanitaire.
+          <cite>Publication de 4A Vernet Plomberie, juillet 2026</cite>
+        </blockquote>
+      </div>
+      <div class="duo">
+        <figure class="duo-a apparait" style="margin:0">
+          <img src="assets/4a-vernet-plomberie-valence/pompe-a-chaleur-ecodan-module-hydraulique.webp" alt="Local technique&nbsp;: module hydraulique de pompe à chaleur, ballon, vase d'expansion rouge et tuyauterie cuivre calorifugée" width="1200" height="1600" loading="lazy">
+          <span class="pastille-sombre">Pompe à chaleur ECODAN</span>
+        </figure>
+        <figure class="duo-b apparait" style="margin:0">
+          <img src="assets/4a-vernet-plomberie-valence/pompe-a-chaleur-murale-facade-galets.webp" alt="Unité extérieure de pompe à chaleur fixée en console sur une façade en galets roulés" width="1600" height="1200" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="bains" id="salles-de-bain">
+    <div class="wrap">
+      <div class="bains-tete">
+        <h2>Des salles de bain terminées, du sol à la robinetterie.</h2>
+        <p>Tomettes hexagonales, faïence vert d'eau, murs noirs ou terracotta&nbsp;: quelques salles de bain refaites par 4A Vernet Plomberie.</p>
+      </div>
+      <div class="mosaique">
+        <figure class="m1 apparait" style="margin:0">
+          <img src="assets/4a-vernet-plomberie-valence/baignoire-ilot-carreaux-hexagonaux-mur-pierre.webp" alt="Baignoire îlot devant un muret, sol en tomettes hexagonales bleues et blanches, mur en pierres apparentes" width="1200" height="1600" loading="lazy">
+          <span class="pastille">Baignoire îlot, tomettes hexagonales</span>
+        </figure>
+        <figure class="m2 apparait" style="margin:0">
+          <img src="assets/4a-vernet-plomberie-valence/salle-de-bain-murs-noirs-miroir-rond-baignoire.webp" alt="Salle de bain aux murs noirs, grand miroir rond rétroéclairé, baignoire sous la soupente" width="1200" height="1600" loading="lazy">
+        </figure>
+        <figure class="m3 apparait" style="margin:0">
+          <img src="assets/4a-vernet-plomberie-valence/douche-faience-verte-meuble-bois-sol-parquet.webp" alt="Douche vitrée à faïence verte, meuble vasque en bois foncé" width="1206" height="1600" loading="lazy">
+        </figure>
+        <figure class="m4 apparait" style="margin:0">
+          <img src="assets/4a-vernet-plomberie-valence/douche-italienne-meuble-vasque-vert.webp" alt="Douche à l'italienne à faïence vert d'eau, meuble vasque peint vert sauge, WC suspendu" width="1600" height="1200" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="avis" id="avis">
+    <div class="wrap">
+      <blockquote class="grande-citation">
+        <p>«&nbsp;Très satisfait de l'intervention. Plombier sérieux, ponctuel et professionnel. Le travail a été réalisé proprement, avec de bons conseils et des explications claires.&nbsp;»</p>
+        <footer>Fred victor, avis Google, septembre</footer>
+      </blockquote>
+      <div class="carte-note">
+        <p class="chiffre">5,0 <small>sur 5</small></p>
+        <span class="etoiles" aria-hidden="true">★★★★★</span>
+        <p>22 avis sur Google</p>
+        <blockquote class="petite">
+          <p>«&nbsp;Travail soigné et prix raisonnable. Je recommande vivement cette entreprise.&nbsp;»</p>
+          <footer>Claude, avis Google</footer>
+        </blockquote>
+        <blockquote class="petite">
+          <p>«&nbsp;Antonin fournit un travail sérieux, minutieux et très propre.&nbsp;»</p>
+          <footer>Jean-Christophe Sapet, sur Facebook</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-intro">
+        <h2>Une salle de bain, un chauffage, une piscine à équiper&nbsp;?</h2>
+        <p>Appelez ou écrivez à 4A Vernet Plomberie pour un rendez-vous et un devis, de Valence à Romans-sur-Isère et jusqu'à Montélimar.</p>
+        <div class="actions">
+          <a class="btn btn-plein" href="tel:0660694075">Appeler le <span class="nowrap">06 60 69 40 75</span></a>
+          <a class="btn btn-contour" href="mailto:4avernetplomberie@gmail.com">Envoyer un e-mail</a>
+        </div>
+      </div>
+      <dl class="fiche">
+        <div><dt>Téléphone</dt><dd><a href="tel:0660694075" class="nowrap">06 60 69 40 75</a></dd></div>
+        <div><dt>E-mail</dt><dd><a class="mail" href="mailto:4avernetplomberie@gmail.com">4avernetplomberie@gmail.com</a></dd></div>
+        <div><dt>Adresse</dt><dd>Le Village<br>26600 La Roche-de-Glun</dd></div>
+        <div><dt>Secteur</dt><dd>Valence, Bourg-lès-Valence, Romans-sur-Isère, Tain-l'Hermitage, Tournon-sur-Rhône, Montélimar</dd></div>
+        <div><dt>Horaires</dt><dd>Du lundi au dimanche</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div>
+      <p class="marque">4A Vernet Plomberie</p>
+      <p>Plombier chauffagiste à La Roche-de-Glun.<br>Plomberie, chauffage, climatisation, locaux techniques de piscine.</p>
+    </div>
+    <div>
+      <h3>Coordonnées</h3>
+      <p><a href="tel:0660694075" class="nowrap">06 60 69 40 75</a><br><a class="mail" href="mailto:4avernetplomberie@gmail.com">4avernetplomberie@gmail.com</a><br>Le Village, 26600 La Roche-de-Glun</p>
+    </div>
+    <div>
+      <h3>Horaires et liens</h3>
+      <p>Du lundi au dimanche<br><a href="https://www.facebook.com/profile.php?id=61573330591738" rel="noopener">Page Facebook</a><br><a href="https://maps.google.com/maps?cid=3150989343333547161" rel="noopener">Fiche Google</a></p>
+    </div>
+    <p class="proposition">Proposition de Nicolas Masset pour 4A Vernet Plomberie</p>
+  </div>
+</footer>
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var els=document.querySelectorAll('.apparait');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vu')});return}
+  var io=new IntersectionObserver(function(entrees){entrees.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

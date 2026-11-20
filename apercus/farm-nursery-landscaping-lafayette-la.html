@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>The Farm Nursery &amp; Landscaping | Landscaper and country nursery in Lafayette, LA</title>
+<meta name="description" content="Full landscaping services at an affordable price in Lafayette, Louisiana: design consultation, tree planting, drainage, irrigation, mulching, weeding, stonework and lighting. Plus a country nursery.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%233B4739'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='36' text-anchor='middle' fill='%23F0C2D3'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mousse:#DCE0D3;
+  --mousse-2:#CDD3C3;
+  --creme:#F3F3EE;
+  --sous-bois:#3B4739;
+  --encre:#283126;
+  --encre-douce:#4F5A4C;
+  --azalee:#C2406F;
+  --azalee-fonce:#A3305B;
+  --azalee-pale:#F0C2D3;
+  --ombre:0 30px 60px -34px rgba(32,42,30,.55);
+  --ombre-courte:0 16px 30px -20px rgba(32,42,30,.5);
+  --titre:"Gilda Display",Georgia,serif;
+  --texte:"Nunito Sans",ui-sans-serif,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--mousse);color:var(--encre);font-family:var(--texte);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--azalee);color:var(--creme)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--azalee);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--titre);font-weight:400;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.005em}
+p{margin:0;text-wrap:pretty}
+.cadre{width:min(1200px,100% - 48px);margin-inline:auto}
+.nowrap{white-space:nowrap}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--texte);font-weight:700;font-size:17px;text-decoration:none;padding:15px 28px;border-radius:999px;border:2px solid var(--encre);transition:transform .25s cubic-bezier(.2,.7,.2,1),background-color .25s,color .25s,box-shadow .25s,border-color .25s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-plein{background:var(--azalee);border-color:var(--azalee);color:#fff}
+.btn-plein:hover{background:var(--azalee-fonce);border-color:var(--azalee-fonce);transform:translateY(-2px);box-shadow:0 14px 26px -14px rgba(163,48,91,.75)}
+.btn-contour{color:var(--encre);background:transparent}
+.btn-contour:hover{background:var(--encre);color:var(--creme);transform:translateY(-2px)}
+
+/* en-tête */
+.entete{padding:20px 0}
+.entete .cadre{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.marque{text-decoration:none;display:flex;align-items:center;gap:12px}
+.marque svg{width:40px;height:40px;flex:none}
+.marque span{font-family:var(--titre);font-size:24px;line-height:1.05}
+.marque small{display:block;font-family:var(--texte);font-size:14px;color:var(--encre-douce);margin-top:2px}
+.entete .btn{padding:11px 20px;font-size:16px}
+
+/* héros */
+.heros{padding:36px 0 0}
+.heros-grille{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center}
+.heros-texte{grid-column:1 / 7}
+.lieu{font-size:17px;font-weight:600;color:var(--azalee-fonce);margin-bottom:20px}
+.heros h1{font-size:clamp(44px,5.6vw,80px);line-height:1.03}
+.heros h1 em{font-style:italic;color:var(--azalee-fonce)}
+.heros .intro{margin-top:26px;font-size:19px;color:var(--encre-douce);max-width:520px}
+.heros .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.note{display:flex;align-items:center;gap:12px;margin-top:28px;font-size:16px;color:var(--encre-douce)}
+.note .etoiles{display:flex;gap:2px;color:var(--azalee)}
+.note .etoiles svg{width:17px;height:17px}
+.note b{color:var(--encre)}
+.note a{color:var(--encre-douce);text-underline-offset:3px}
+
+.collage{grid-column:7 / 13;position:relative;aspect-ratio:1 / 1.08;width:100%}
+.collage figure{margin:0;position:absolute}
+.collage img{width:100%;height:100%;object-fit:cover}
+.c-patio{left:0;top:0;width:min(290px,48%);aspect-ratio:4/3;border-radius:22px;overflow:hidden;box-shadow:var(--ombre);z-index:2}
+.c-patio img{object-position:60% 40%}
+.c-hortensias{left:33%;top:9%;width:min(300px,45%);aspect-ratio:3/4;border-radius:200px 200px 18px 18px;overflow:hidden;box-shadow:var(--ombre);z-index:1}
+.c-pierre{right:0;top:55%;width:min(290px,46%);background:var(--creme);padding:10px 10px 12px;border-radius:6px;box-shadow:var(--ombre-courte);transform:rotate(3deg);z-index:3}
+.c-pierre img{aspect-ratio:4/3;border-radius:3px}
+.etiquette{position:absolute;left:14px;bottom:14px;background:var(--creme);color:var(--encre);font-size:14px;font-weight:600;padding:7px 13px;border-radius:999px;box-shadow:var(--ombre-courte)}
+
+/* faits */
+.faits{margin-top:56px}
+.faits ul{list-style:none;margin:0 auto;padding:26px 34px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;background:var(--creme);border-radius:22px;box-shadow:var(--ombre)}
+.faits li{font-size:16px;line-height:1.4;color:var(--encre-douce)}
+.faits li b{display:block;font-family:var(--titre);font-weight:400;font-size:24px;color:var(--encre);margin-bottom:4px}
+
+/* services */
+.services{padding:130px 0 110px}
+.services-grille{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.services-tete{grid-column:1 / 5}
+.services-tete h2{font-size:clamp(34px,3.8vw,52px);margin-bottom:20px}
+.services-tete p{color:var(--encre-douce)}
+.services ul{grid-column:6 / 13;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+.services li{display:flex;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--mousse-2);font-family:var(--titre);font-size:clamp(24px,2.3vw,32px);line-height:1.15}
+.services li svg{width:22px;height:22px;flex:none;color:var(--azalee)}
+
+/* chantier */
+.chantier{padding:20px 0 140px}
+.chantier-grille{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center}
+.chantier-texte{grid-column:1 / 5}
+.chantier-texte h2{font-size:clamp(32px,3.6vw,50px);margin-bottom:20px}
+.chantier-texte p{color:var(--encre-douce)}
+.suite{grid-column:6 / 13;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.suite figure{margin:0;position:relative;width:min(320px,100%)}
+.suite img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.s1{justify-self:end;align-self:start;z-index:1}
+.s1 img{border-radius:18px;box-shadow:var(--ombre)}
+.s2{justify-self:start;margin:110px 0 0 -40px!important;z-index:2;background:var(--creme);padding:10px 10px 46px;border-radius:6px;box-shadow:var(--ombre);transform:rotate(-2.5deg)}
+.s2 img{border-radius:3px}
+.s2 figcaption{position:absolute;left:14px;bottom:12px;font-weight:700;font-size:15px}
+.suite .etiquette{left:12px;bottom:12px}
+
+/* pépinière (fond sombre) */
+.pepiniere{background:var(--sous-bois);color:var(--creme);padding:120px 0;border-radius:40px 40px 0 0}
+.pep-grille{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.pep-photo{grid-column:1 / 4;margin:0;position:relative;width:min(280px,100%)}
+.pep-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 20px 20px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.pep-texte{grid-column:5 / 13}
+.pep-texte h2{font-size:clamp(34px,4vw,56px);margin-bottom:22px}
+.pep-texte > p{font-size:19px;color:#D9DFD5;max-width:640px}
+.avis{margin-top:56px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
+.avis figure{margin:0}
+.avis blockquote{margin:0;font-family:var(--titre);font-size:clamp(22px,2.1vw,28px);line-height:1.35}
+.avis blockquote::before{content:"\201C";display:block;font-size:64px;line-height:.6;color:var(--azalee-pale);margin-bottom:14px}
+.avis figcaption{margin-top:16px;font-size:16px;color:#B9C3B4}
+.avis figcaption b{color:var(--creme);font-weight:700}
+.mots{margin-top:48px;padding-top:28px;border-top:1px solid rgba(243,243,238,.18);font-size:17px;color:#D9DFD5}
+.mots span{display:inline-block;margin:6px 8px 0 0;padding:6px 14px;border-radius:999px;background:rgba(240,194,211,.16);color:var(--azalee-pale);font-weight:600}
+
+/* plus de chantiers */
+.plus{padding:120px 0}
+.plus-grille{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center}
+.plus-photos{grid-column:1 / 8;position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
+.plus-photos figure{margin:0;position:relative}
+.p-bordure{width:min(320px,100%)}
+.p-bordure img{aspect-ratio:4/3;object-fit:cover;border-radius:20px;box-shadow:var(--ombre)}
+.p-palmier{width:min(240px,100%);justify-self:start;margin-bottom:60px!important}
+.p-palmier img{aspect-ratio:1;object-fit:cover;border-radius:50%;border:8px solid var(--creme);box-shadow:var(--ombre)}
+.p-palmier .etiquette{left:50%;transform:translateX(-50%);bottom:-6px;white-space:nowrap}
+.plus-texte{grid-column:9 / 13}
+.plus-texte h2{font-size:clamp(32px,3.4vw,46px);margin-bottom:18px}
+.plus-texte p{color:var(--encre-douce);margin-bottom:26px}
+
+/* visite */
+.visite{padding:0 0 120px}
+.visite-grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:stretch}
+.carte{background:var(--creme);border-radius:24px;padding:40px 44px;box-shadow:var(--ombre)}
+.carte h2{font-size:clamp(30px,3vw,42px);margin-bottom:22px}
+.horaires{list-style:none;margin:0;padding:0}
+.horaires li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--mousse)}
+.horaires li:last-child{border-bottom:0}
+.horaires li span:last-child{font-weight:600}
+.horaires .ferme span:last-child{color:var(--encre-douce);font-weight:400}
+.carte-adresse{background:var(--mousse-2);box-shadow:none}
+.carte-adresse address{font-style:normal;font-size:20px;line-height:1.5;margin-bottom:18px}
+.carte-adresse p{color:var(--encre-douce);margin-bottom:6px}
+.carte-adresse .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* pied */
+.pied{background:var(--encre);color:#D3D9CF;padding:72px 0 0;font-size:17px}
+.pied-grille{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px}
+.pied .nom{font-family:var(--titre);font-size:28px;color:var(--creme);line-height:1.1;margin-bottom:10px}
+.pied h3{font-family:var(--texte);font-weight:700;font-size:16px;color:var(--creme);margin-bottom:10px}
+.pied ul{list-style:none;margin:0;padding:0}
+.pied a{color:#D3D9CF;text-underline-offset:4px}
+.pied a:hover{color:#fff}
+.pied .bas{margin-top:56px;padding:22px 0;border-top:1px solid rgba(255,255,255,.12);font-size:15px;color:#A5AFA1}
+.proposition{background:#1E251D;color:#99A396;font-size:14px;text-align:center;padding:14px 20px}
+
+/* apparition des photos */
+.js .apparait{opacity:0;translate:0 22px;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1)}
+.js .apparait.vu{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .apparait{opacity:1;translate:0 0;transition:none}
+  .btn{transition:none}
+}
+
+@media (max-width:1020px){
+  .heros-texte{grid-column:1 / -1}
+  .collage{grid-column:1 / -1;max-width:620px;margin:24px auto 0}
+  .faits ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .services-tete,.services ul{grid-column:1 / -1}
+  .services ul{margin-top:24px}
+  .chantier-texte,.suite{grid-column:1 / -1}
+  .suite{margin-top:36px}
+  .pep-photo{grid-column:1 / -1}
+  .pep-texte{grid-column:1 / -1;margin-top:40px}
+  .plus-photos,.plus-texte{grid-column:1 / -1}
+  .plus-texte{margin-top:40px}
+  .pied-grille{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  body{font-size:17px}
+  .cadre{width:min(1200px,100% - 40px)}
+  .heros{padding-top:16px}
+  .heros-grille{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .heros-texte{display:contents}
+  .lieu{order:1;margin-bottom:12px;font-size:16px}
+  .heros h1{order:2;font-size:clamp(38px,11vw,54px)}
+  .collage{order:3;margin:26px 0 0;aspect-ratio:1 / 1.02}
+  .collage .etiquette{font-size:13px;padding:5px 11px;left:10px;bottom:10px}
+  .heros .intro{order:4;margin-top:20px;font-size:17px}
+  .heros .actions{order:5;margin-top:24px}
+  .note{order:6;flex-wrap:wrap}
+  .faits{margin-top:40px}
+  .faits ul{padding:22px;gap:20px}
+  .faits li b{font-size:21px}
+  .services{padding:90px 0 70px}
+  .services ul{grid-template-columns:minmax(0,1fr)}
+  .services li{font-size:24px;padding:14px 0}
+  .chantier{padding-bottom:90px}
+  .chantier-grille{display:block}
+  .suite{margin-top:36px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .s2{margin:70px 0 0 -24px!important;padding:6px 6px 36px}
+  .s2 figcaption{font-size:14px;left:10px;bottom:9px}
+  .suite .etiquette{font-size:13px;left:8px;bottom:8px;padding:5px 10px}
+  .pepiniere{padding:80px 0;border-radius:28px 28px 0 0}
+  .pep-photo{width:min(240px,70%)}
+  .avis{grid-template-columns:minmax(0,1fr)}
+  .plus{padding:90px 0}
+  .plus-photos{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
+  .p-palmier{margin-bottom:30px!important}
+  .p-palmier img{border-width:5px}
+  .p-palmier .etiquette{font-size:13px}
+  .visite{padding-bottom:90px}
+  .visite-grille{grid-template-columns:minmax(0,1fr)}
+  .carte{padding:28px 24px}
+  .pied-grille{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:420px){
+  .heros .actions .btn,.carte-adresse .actions .btn,.plus-texte .btn{width:100%}
+  .faits ul{grid-template-columns:minmax(0,1fr)}
+  .entete .btn{padding:10px 16px;font-size:15px}
+  .marque span{font-size:21px}
+  .marque small{font-size:13px}
+  .marque svg{display:none}
+  .entete .cadre{flex-wrap:nowrap}
+}
+@media (max-width:350px){
+  .marque svg{display:none}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="feuille" viewBox="0 0 24 24"><path fill="currentColor" d="M20.5 3.5c-8.6.2-14 3.7-15.3 9.3-.5 2.1-.2 4 .6 5.6L3.3 21l1.4 1.4 2.5-2.5c1.5.8 3.4 1.1 5.4.6 5.6-1.3 9.1-6.7 9.3-15.3l.1-1.7-1.5 0Zm-7.9 15.1c-1.3.3-2.5.2-3.5-.2l6.4-6.4-1.4-1.4-6.4 6.4c-.4-1-.5-2.2-.2-3.5.9-4 4.6-6.8 11-7.4-.6 6.4-3.4 10.1-7.4 11Z"/></symbol>
+  <symbol id="etoile" viewBox="0 0 20 20"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></symbol>
+  <symbol id="tel" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></symbol>
+</svg>
+
+<header class="entete">
+  <div class="cadre">
+    <a class="marque" href="#">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#3B4739"/><use href="#feuille" x="9" y="9" width="22" height="22" style="color:#F0C2D3"/></svg>
+      <span>The Farm<small>Nursery &amp; Landscaping</small></span>
+    </a>
+    <a class="btn btn-plein" href="tel:+13378520511"><svg aria-hidden="true"><use href="#tel"/></svg><span class="nowrap">337-852-0511</span></a>
+  </div>
+</header>
+
+<main>
+<section class="heros">
+  <div class="cadre heros-grille">
+    <div class="heros-texte">
+      <p class="lieu">Landscaper and country nursery in Lafayette, Louisiana</p>
+      <h1>Full landscaping services at an <em>affordable</em> price.</h1>
+      <p class="intro">Design consultation, tree planting, drainage, irrigation, mulching, weeding, stonework and lighting. We also have a country nursery so you can pick out your shrubs and trees!</p>
+      <div class="actions">
+        <a class="btn btn-plein" href="tel:+13378520511">Call <span class="nowrap">337-852-0511</span></a>
+        <a class="btn btn-contour" href="https://maps.google.com/maps?cid=8913081753305944223">Get directions</a>
+      </div>
+      <p class="note">
+        <span class="etoiles" aria-hidden="true"><svg><use href="#etoile"/></svg><svg><use href="#etoile"/></svg><svg><use href="#etoile"/></svg><svg><use href="#etoile"/></svg><svg><use href="#etoile"/></svg></span>
+        <span><b>4.8 out of 5</b> from <a href="https://maps.google.com/maps?cid=8913081753305944223">36 Google reviews</a></span>
+      </p>
+    </div>
+    <div class="collage">
+      <figure class="c-patio apparait">
+        <img src="assets/farm-nursery-landscaping-lafayette-la/patio-dalles-ardoise-fontaine-pelouse.webp" alt="Slate patio laid with pebble joints around a stone fountain, with brick edging and lawn" width="1170" height="881">
+        <span class="etiquette">Slate patio</span>
+      </figure>
+      <figure class="c-hortensias apparait">
+        <img src="assets/farm-nursery-landscaping-lafayette-la/massif-hortensias-roses-paillis.webp" alt="Curved mulched bed with pink hydrangeas in bloom and a stone border" width="1080" height="1440">
+      </figure>
+      <figure class="c-pierre apparait">
+        <img src="assets/farm-nursery-landscaping-lafayette-la/patio-pierre-plate-massifs-cloture.webp" alt="Flagstone patio with new mulched beds of young shrubs along a wood fence" width="960" height="720">
+      </figure>
+    </div>
+  </div>
+  <div class="faits">
+    <ul class="cadre">
+      <li><b>Lafayette, LA</b>2030 N University Ave</li>
+      <li><b>Landscaping</b>and a country nursery</li>
+      <li><b>4.8 out of 5</b>36 Google reviews</li>
+      <li><b>Mon to Sat</b><span class="nowrap">9&nbsp;am</span> to <span class="nowrap">5&nbsp;pm</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="services">
+  <div class="cadre services-grille">
+    <div class="services-tete">
+      <h2>Full landscaping, from design to lighting.</h2>
+      <p>We offer full landscaping services at an affordable price. One call covers the whole yard.</p>
+    </div>
+    <ul>
+      <li><svg aria-hidden="true"><use href="#feuille"/></svg>Design consultation</li>
+      <li><svg aria-hidden="true"><use href="#feuille"/></svg>Tree planting</li>
+      <li><svg aria-hidden="true"><use href="#feuille"/></svg>Drainage</li>
+      <li><svg aria-hidden="true"><use href="#feuille"/></svg>Irrigation</li>
+      <li><svg aria-hidden="true"><use href="#feuille"/></svg>Mulching</li>
+      <li><svg aria-hidden="true"><use href="#feuille"/></svg>Weeding</li>
+      <li><svg aria-hidden="true"><use href="#feuille"/></svg>Stonework</li>
+      <li><svg aria-hidden="true"><use href="#feuille"/></svg>Lighting</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chantier">
+  <div class="cadre chantier-grille">
+    <div class="chantier-texte">
+      <h2>How the slate patio came together.</h2>
+      <p>Landscape fabric first, then slate laid piece by piece around the fountain, with pebble joints and a brick edge. The finished patio is the first photo at the top of this page.</p>
+    </div>
+    <div class="suite">
+      <figure class="s1 apparait">
+        <img src="assets/farm-nursery-landscaping-lafayette-la/feutre-et-dalles-chantier-fontaine.webp" alt="Landscape fabric rolled out around the fountain, slate stacked on the brick edge" width="960" height="720" loading="lazy">
+        <span class="etiquette">Fabric down, slate stacked</span>
+      </figure>
+      <figure class="s2 apparait">
+        <img src="assets/farm-nursery-landscaping-lafayette-la/pose-dalles-autour-fontaine-chantier.webp" alt="Setting the slate pieces around the fountain, wheelbarrow and tools nearby" width="960" height="720" loading="lazy">
+        <figcaption>Setting the slate</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="pepiniere">
+  <div class="cadre pep-grille">
+    <figure class="pep-photo apparait">
+      <img src="assets/farm-nursery-landscaping-lafayette-la/massif-arbustes-fleuris-facade-metal.webp" alt="Flowering shrub with pink blooms and purple plants in fresh mulch" width="720" height="960" loading="lazy">
+    </figure>
+    <div class="pep-texte">
+      <h2>A country nursery where you pick out your own shrubs and trees.</h2>
+      <p>Come by 2030 N University Ave and pick out the shrubs and trees for your yard yourself.</p>
+      <div class="avis">
+        <figure>
+          <blockquote>I actually caused a tree to die by overexposure to fertilizer and the owner gave me another one and educated me on how to maximize growth.</blockquote>
+          <figcaption><b>Jeb</b>, Google review</figcaption>
+        </figure>
+        <figure>
+          <blockquote>They offer a lovely selection of plants and nursery products, and the overall atmosphere is welcoming.</blockquote>
+          <figcaption><b>John S.</b>, Google review</figcaption>
+        </figure>
+      </div>
+      <p class="mots">What reviewers mention most:<br><span>gardening advice</span><span>healthy plants</span><span>kind owner</span><span>quick staff</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="plus">
+  <div class="cadre plus-grille">
+    <div class="plus-photos">
+      <figure class="p-bordure apparait">
+        <img src="assets/farm-nursery-landscaping-lafayette-la/bordure-paillis-arbustes-batiment-commercial.webp" alt="New mulched bed with evenly spaced shrubs along a commercial building" width="960" height="720" loading="lazy">
+        <span class="etiquette">Commercial planting</span>
+      </figure>
+      <figure class="p-palmier apparait">
+        <img src="assets/farm-nursery-landscaping-lafayette-la/grue-plantation-palmier-jardin.webp" alt="A crane lifting a palm tree over a wood fence into a backyard" width="960" height="960" loading="lazy">
+        <span class="etiquette">Palm going in</span>
+      </figure>
+    </div>
+    <div class="plus-texte">
+      <h2>Homes and businesses alike.</h2>
+      <p>From a palm craned over the back fence to a long bed of shrubs along a commercial building. More of our work is on our Facebook page.</p>
+      <a class="btn btn-contour" href="https://www.facebook.com/p/The-Farm-Nursery-Landscaping-100057073347023/">See our Facebook page</a>
+    </div>
+  </div>
+</section>
+
+<section class="visite" id="visit">
+  <div class="cadre visite-grille">
+    <div class="carte">
+      <h2>Hours</h2>
+      <ul class="horaires">
+        <li><span>Monday</span><span><span class="nowrap">9&nbsp;am</span> to <span class="nowrap">5&nbsp;pm</span></span></li>
+        <li><span>Tuesday</span><span><span class="nowrap">9&nbsp;am</span> to <span class="nowrap">5&nbsp;pm</span></span></li>
+        <li><span>Wednesday</span><span><span class="nowrap">9&nbsp;am</span> to <span class="nowrap">5&nbsp;pm</span></span></li>
+        <li><span>Thursday</span><span><span class="nowrap">9&nbsp;am</span> to <span class="nowrap">5&nbsp;pm</span></span></li>
+        <li><span>Friday</span><span><span class="nowrap">9&nbsp;am</span> to <span class="nowrap">5&nbsp;pm</span></span></li>
+        <li><span>Saturday</span><span><span class="nowrap">9&nbsp;am</span> to <span class="nowrap">5&nbsp;pm</span></span></li>
+        <li class="ferme"><span>Sunday</span><span>Closed</span></li>
+      </ul>
+    </div>
+    <div class="carte carte-adresse">
+      <h2>Come see us</h2>
+      <address>2030 N University Ave<br>Lafayette, LA 70507</address>
+      <p>Phone: <a href="tel:+13378520511" class="nowrap">337-852-0511</a></p>
+      <p>Email: <a href="mailto:scohines@gmail.com">scohines@gmail.com</a></p>
+      <div class="actions">
+        <a class="btn btn-plein" href="tel:+13378520511">Call <span class="nowrap">337-852-0511</span></a>
+        <a class="btn btn-contour" href="https://maps.google.com/maps?cid=8913081753305944223">Get directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pied">
+  <div class="cadre">
+    <div class="pied-grille">
+      <div>
+        <p class="nom">The Farm Nursery &amp; Landscaping</p>
+        <p>Full landscaping services and a country nursery in Lafayette, Louisiana.</p>
+      </div>
+      <div>
+        <h3>Address</h3>
+        <p>2030 N University Ave<br>Lafayette, LA 70507</p>
+      </div>
+      <div>
+        <h3>Hours</h3>
+        <p>Monday to Saturday<br><span class="nowrap">9&nbsp;am</span> to <span class="nowrap">5&nbsp;pm</span><br>Sunday closed</p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="tel:+13378520511">337-852-0511</a></li>
+          <li><a href="mailto:scohines@gmail.com">Email us</a></li>
+          <li><a href="https://www.facebook.com/p/The-Farm-Nursery-Landscaping-100057073347023/">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="bas">© 2026 The Farm Nursery &amp; Landscaping, Lafayette, LA.</p>
+  </div>
+  <p class="proposition">Proposal by Nicolas Masset for The Farm Nursery &amp; Landscaping</p>
+</footer>
+
+<script>
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.apparait'));
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vu')});return}
+  var io=new IntersectionObserver(function(entrees){entrees.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Delenne Frères, électricité, chauffage et plomberie à Alès depuis 1970</title>
+<meta name="description" content="Delenne Frères, entreprise familiale à Saint-Hilaire-de-Brethmas près d'Alès depuis 1970 : électricité, climatisation, chauffage, photovoltaïque, plomberie sanitaire, zinguerie.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2336231A'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-weight='700' font-size='34' fill='%23C3CC7A' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --calcaire:#ECE5D6; --calcaire-2:#E3D9C5; --surface:#F7F2E8;
+  --encre:#36231A; --encre-douce:#68513F; --olive:#6B7A2C; --olive-fonce:#56631F; --olive-clair:#C3CC7A;
+  --chataigne:#36231A; --chataigne-2:#2A1A13; --filet:#D3C6AE;
+  --ombre:0 30px 60px -34px rgba(54,35,26,.5);
+  --ombre-longue:0 48px 84px -42px rgba(54,35,26,.62);
+  --gouttiere:clamp(20px,5vw,48px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--calcaire);color:var(--encre);font-family:"Crimson Pro",serif;font-size:20px;line-height:1.55;-webkit-font-smoothing:antialiased}
+::selection{background:var(--olive);color:var(--surface)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--olive);outline-offset:3px;border-radius:4px}
+h1,h2,h3,h4{font-family:"Red Hat Display",sans-serif;font-weight:600;letter-spacing:-.02em;text-wrap:balance;margin:0}
+p{text-wrap:pretty;margin:0}
+.wrap{width:min(1200px,100% - 2*var(--gouttiere));margin-inline:auto}
+
+/* En-tête */
+.entete{position:sticky;top:0;z-index:20;background:rgba(236,229,214,.95);border-bottom:1px solid transparent;transition:border-color .3s}
+.entete.defile{border-bottom-color:var(--filet)}
+.entete .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+.marque{text-decoration:none;display:flex;flex-direction:column;line-height:1.15}
+.marque b{font:700 23px/1.1 "Red Hat Display",sans-serif;letter-spacing:-.02em}
+.marque span{font-size:17px;color:var(--encre-douce)}
+.nav{display:flex;align-items:center;gap:26px}
+.nav a{font:500 16px/1.2 "Red Hat Display",sans-serif;text-decoration:none;color:var(--encre-douce)}
+.nav a:hover{color:var(--encre)}
+.nav a.btn{color:var(--surface)}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.3em;flex-wrap:wrap;min-height:54px;padding:0 28px;border-radius:999px;font:600 17px/1.2 "Red Hat Display",sans-serif;text-decoration:none;border:1.5px solid var(--encre);transition:transform .25s cubic-bezier(.2,.7,.3,1),background-color .25s,color .25s,box-shadow .25s}
+.btn-plein{background:var(--encre);color:var(--surface)}
+.btn-plein:hover{background:var(--olive-fonce);border-color:var(--olive-fonce);transform:translateY(-2px);box-shadow:0 16px 28px -14px rgba(54,35,26,.55)}
+.btn-contour{color:var(--encre);background:transparent}
+.btn-contour:hover{background:var(--encre);color:var(--surface);transform:translateY(-2px)}
+.btn-petit{min-height:44px;padding:0 20px;font-size:16px}
+.tel{white-space:nowrap}
+
+/* Héros */
+.heros{padding:clamp(28px,3.5vw,48px) 0 0}
+.lieu{font-style:italic;font-size:21px;line-height:1.4;color:var(--olive-fonce);margin-bottom:14px}
+.heros h1{font-weight:500;font-size:clamp(2.5rem,1rem + 4.4vw,5.2rem);line-height:1;letter-spacing:-.035em;max-width:20ch}
+.heros h1 em{font-style:normal;color:var(--olive)}
+.heros-bas{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 64px;align-items:end;margin-top:28px}
+.chapo{font-size:21px;color:var(--encre-douce);max-width:36em}
+.actions{display:flex;flex-wrap:wrap;gap:14px}
+.panorama{position:relative;margin:36px 0 0}
+.panorama img{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 52%;border-radius:26px;box-shadow:var(--ombre-longue)}
+.etiquette{position:absolute;left:22px;bottom:22px;max-width:calc(100% - 44px);background:rgba(247,242,232,.95);color:var(--encre);padding:9px 16px;border-radius:12px;font:500 16px/1.35 "Red Hat Display",sans-serif;box-shadow:0 12px 26px -14px rgba(54,35,26,.55)}
+
+/* Bandeau de faits */
+.faits{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 28px}
+.faits li{border-top:1.5px solid var(--encre);padding-top:14px}
+.faits b{display:block;font:600 24px/1.15 "Red Hat Display",sans-serif;letter-spacing:-.02em}
+.faits span{display:block;font-size:17px;line-height:1.35;color:var(--encre-douce);margin-top:4px}
+
+section{padding:clamp(72px,10vw,128px) 0}
+.surtitre{font:600 16px/1.3 "Red Hat Display",sans-serif;color:var(--olive-fonce);margin-bottom:14px}
+.titre-section{font-size:clamp(2rem,1.2rem + 2.5vw,3.4rem);line-height:1.06;font-weight:500;letter-spacing:-.03em}
+.intro{margin-top:18px;font-size:21px;color:var(--encre-douce);max-width:34em}
+
+/* Index des services */
+.index{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px}
+.index a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:24px 4px;border-top:1px solid var(--filet);text-decoration:none;transition:padding .3s cubic-bezier(.2,.7,.3,1),background-color .3s}
+.index li:nth-last-child(-n+2) a{border-bottom:1px solid var(--filet)}
+.index h3{font-size:clamp(1.35rem,1rem + .9vw,1.75rem);line-height:1.15;font-weight:600}
+.index p{color:var(--encre-douce);margin-top:4px;font-size:19px}
+.index .rond{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--olive);display:grid;place-items:center;color:var(--olive);transition:background-color .3s,color .3s,transform .3s}
+.index .rond svg{width:16px;height:16px}
+.index a:hover{padding-left:14px}
+.index a:hover .rond{background:var(--olive);color:var(--surface);transform:translateY(2px)}
+
+/* Électricité */
+.elec{background:var(--surface)}
+.elec .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(44px,6vw,96px);align-items:center}
+.puces{list-style:none;margin:28px 0 0;padding:0}
+.puces li{padding:10px 0 10px 28px;position:relative;border-top:1px solid var(--filet)}
+.puces li::before{content:"";position:absolute;left:2px;top:21px;width:10px;height:10px;border-radius:50%;background:var(--olive)}
+.elec-photos{position:relative;padding-bottom:22%}
+.elec-photos .grande{margin:0;position:relative}
+.elec-photos .grande img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px;box-shadow:var(--ombre-longue)}
+.elec-photos .grande .etiquette{left:auto;right:18px;bottom:auto;top:18px}
+.elec-photos .petite{position:absolute;left:-6%;bottom:0;width:46%;margin:0;border:8px solid var(--surface);border-radius:18px;overflow:hidden;box-shadow:var(--ombre-longue)}
+.elec-photos .petite img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.fiche-chantier{position:absolute;right:0;bottom:0;width:48%;background:var(--calcaire);border-radius:16px;padding:18px 22px;font-size:18px;line-height:1.4;box-shadow:var(--ombre)}
+.fiche-chantier b{display:block;font:600 16px/1.3 "Red Hat Display",sans-serif;margin-bottom:6px}
+
+/* Climatisation et photovoltaïque */
+.duo .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,88px);align-items:start}
+.duo article:nth-child(2){margin-top:clamp(0px,10vw,140px)}
+.duo h2{font-size:clamp(1.8rem,1.2rem + 1.6vw,2.6rem);line-height:1.08;font-weight:500;letter-spacing:-.03em}
+.duo p{margin-top:16px;color:var(--encre-douce)}
+.duo figure{margin:0 0 32px;position:relative}
+.clim img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 40%;border-radius:20px;box-shadow:var(--ombre-longue)}
+.pv{background:var(--surface);padding:14px;border-radius:22px;box-shadow:var(--ombre-longue)}
+.pv img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px}
+.chiffre{display:inline-block;margin-top:18px;font:600 17px/1.3 "Red Hat Display",sans-serif;background:var(--calcaire-2);padding:8px 16px;border-radius:999px}
+
+/* Chauffage, fond châtaigne */
+.chauffage{background:var(--chataigne);color:#EDE4D3}
+.chauffage .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(44px,6vw,96px);align-items:center}
+.chauffage .surtitre{color:var(--olive-clair)}
+.chauffage .titre-section em{font-style:normal;color:var(--olive-clair)}
+.chauffage .intro{color:#D8CBB6}
+.chantiers{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:14px}
+.chantiers li{background:rgba(247,242,232,.06);border:1px solid rgba(195,204,122,.25);border-radius:16px;padding:18px 22px}
+.chantiers b{display:block;font:600 18px/1.3 "Red Hat Display",sans-serif;color:#F5EEE2;margin-bottom:4px}
+.chantiers span{color:#D8CBB6;font-size:19px}
+.qualifs{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.qualifs li{font:500 16px/1.2 "Red Hat Display",sans-serif;border:1px solid rgba(195,204,122,.55);color:#E9E4C8;border-radius:999px;padding:8px 14px}
+.chauffage-photos{position:relative;padding:0 0 18% 14%}
+.chauffage-photos .radiateur{margin:0;position:relative}
+.chauffage-photos .radiateur img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;border-radius:22px;box-shadow:0 44px 80px -40px rgba(0,0,0,.75)}
+.chauffage-photos .pac{position:absolute;left:0;bottom:0;width:58%;margin:0;transform:rotate(-2deg);border-radius:16px;overflow:hidden;border:7px solid #F7F2E8;box-shadow:0 34px 60px -30px rgba(0,0,0,.75)}
+.chauffage-photos .pac img{width:100%;aspect-ratio:3/2;object-fit:cover}
+
+/* Plomberie */
+.plomberie .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(44px,6vw,96px);align-items:center}
+.plomberie-photos{position:relative;padding-right:16%}
+.plomberie-photos .bain{margin:0;position:relative}
+.plomberie-photos .bain img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px;box-shadow:var(--ombre-longue)}
+.plomberie-photos .pola{position:absolute;right:0;top:56%;width:min(250px,44%);margin:0;background:#FBF8F2;padding:10px 10px 14px;border-radius:6px;transform:rotate(3deg);box-shadow:var(--ombre-longue)}
+.plomberie-photos .pola img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:3px}
+.plomberie-photos .pola figcaption{font-size:16px;line-height:1.3;padding:8px 2px 0;color:var(--encre-douce)}
+
+/* Zinguerie */
+.zinguerie{background:var(--calcaire-2)}
+.zinguerie .bloc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center}
+.zinguerie figure{margin:0;position:relative;grid-column:1/2;grid-row:1}
+.zinguerie figure img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 60%;border-radius:24px;box-shadow:var(--ombre-longue)}
+.zinguerie .carte{grid-column:2/3;grid-row:1;margin-left:-22%;position:relative;z-index:2;background:var(--surface);border-radius:24px;padding:clamp(28px,4vw,48px);box-shadow:var(--ombre-longue)}
+.zinguerie .carte p{margin-top:16px;color:var(--encre-douce)}
+
+/* Famille */
+.famille .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(44px,6vw,96px);align-items:start}
+.frise{list-style:none;margin:36px 0 0;padding:0;position:relative}
+.frise li{display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--filet)}
+.frise b{font:600 26px/1.1 "Red Hat Display",sans-serif;color:var(--olive-fonce);letter-spacing:-.02em}
+.equipe{margin:0;position:relative}
+.equipe img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 30%;border-radius:22px;box-shadow:var(--ombre-longue)}
+.equipe blockquote{margin:28px 0 0;font-style:italic;font-size:24px;line-height:1.4}
+.equipe cite{display:block;font:500 16px/1.3 "Red Hat Display",sans-serif;font-style:normal;color:var(--encre-douce);margin-top:10px}
+
+/* Contact */
+.contact{background:var(--surface)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(44px,6vw,96px);align-items:start}
+.villes{margin-top:20px;color:var(--encre-douce)}
+.coord{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 40px;background:var(--calcaire);border-radius:24px;padding:clamp(28px,4vw,44px);box-shadow:var(--ombre)}
+.coord h3{font:600 16px/1.3 "Red Hat Display",sans-serif;color:var(--olive-fonce);margin-bottom:6px}
+.coord .grand{font:500 clamp(1.5rem,1.2rem + .8vw,1.9rem)/1.2 "Red Hat Display",sans-serif;letter-spacing:-.02em;text-decoration:none}
+.coord address{font-style:normal}
+.coord .plein{grid-column:1/-1}
+.coord a{text-underline-offset:3px}
+.horaires{width:100%;border-collapse:collapse}
+.horaires td{padding:2px 0}
+.horaires td+td{text-align:right;white-space:nowrap;padding-left:12px}
+.horaires .ferme td{color:var(--encre-douce)}
+
+/* Pied */
+.pied{background:var(--chataigne-2);color:#DCCFBC;padding:64px 0 28px}
+.pied .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:36px}
+.pied .marque b{color:#F3ECDF}
+.pied .marque span{color:#B9A994}
+.pied h4{margin:0 0 10px;font-size:16px;color:var(--olive-clair)}
+.pied p,.pied li{font-size:17px;line-height:1.6}
+.pied ul{list-style:none;margin:0;padding:0}
+.pied a{color:#F3ECDF;text-underline-offset:3px}
+.proposition{grid-column:1/-1;margin-top:44px;padding-top:22px;border-top:1px solid #4A3428;color:#A8957F}
+
+/* Apparition douce des photos */
+.js .apparait{opacity:0;translate:0 22px;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.3,1)}
+.js .apparait.vu{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js .apparait{opacity:1;translate:none}
+}
+
+@media (max-width:1060px){
+  .nav a:not(.btn){display:none}
+  .faits{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .heros-bas{grid-template-columns:minmax(0,1fr)}
+  .heros .wrap{display:flex;flex-direction:column}
+  .heros .lieu{order:1}
+  .heros h1{order:2}
+  .panorama{order:3;margin-top:28px}
+  .panorama img{aspect-ratio:4/3;object-position:78% 50%;border-radius:22px}
+  .heros-bas{order:4;margin-top:28px}
+  .faits{order:5}
+  .index{grid-template-columns:minmax(0,1fr)}
+  .index li:nth-last-child(2) a{border-bottom:0}
+  .elec .wrap,.duo .wrap,.chauffage .wrap,.plomberie .wrap,.famille .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .duo article:nth-child(2){margin-top:0}
+  .elec-photos{padding-bottom:0}
+  .elec-photos .petite{position:relative;left:auto;width:min(300px,62%);margin:-60px 0 0 14px}
+  .fiche-chantier{position:relative;width:auto;margin-top:20px}
+  .chauffage-photos{max-width:560px}
+  .plomberie-photos{order:2}
+  .zinguerie .bloc{grid-template-columns:minmax(0,1fr)}
+  .zinguerie figure .etiquette,.chauffage-photos .radiateur .etiquette{bottom:auto;top:16px;left:16px}
+  .zinguerie .carte{grid-column:1;grid-row:2;margin:-56px 14px 0}
+  .pied .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .pied .wrap>div:first-child{grid-column:1/-1}
+}
+@media (max-width:640px){
+  body{font-size:19px}
+  .faits{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .coord{grid-template-columns:minmax(0,1fr)}
+  .frise li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .pied .wrap{grid-template-columns:minmax(0,1fr)}
+  .marque span{display:none}
+  .plomberie-photos{padding-right:0;padding-bottom:40%}
+  .plomberie-photos .pola{top:auto;bottom:0;width:min(220px,56%)}
+  .plomberie-photos .bain .etiquette{bottom:auto;top:14px;left:14px}
+}
+@media (max-width:420px){
+  .actions{flex-direction:column}
+  .actions .btn{width:100%}
+  .zinguerie .carte{margin:-40px 8px 0}
+}
+.num-court{display:none}
+@media (max-width:400px){.num-long{display:none}.num-court{display:inline}}
+</style>
+</head>
+<body>
+<header class="entete" id="haut">
+  <div class="wrap">
+    <a class="marque" href="#haut"><b>Delenne Frères</b><span>Électricité, chauffage, plomberie</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#services">Services</a>
+      <a href="#chauffage">Chauffage</a>
+      <a href="#zinguerie">Zinguerie</a>
+      <a href="#famille">La famille</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-plein btn-petit" href="tel:+33466613137"><span class="tel num-long">04 66 61 31 37</span><span class="num-court">Appeler</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="heros" aria-labelledby="titre">
+    <div class="wrap">
+      <p class="lieu">Saint-Hilaire-de-Brethmas, à toute proximité d'Alès</p>
+      <h1 id="titre">Électricité, chauffage et plomberie en Cévennes, depuis <em>1970</em>.</h1>
+      <div class="heros-bas">
+        <p class="chapo">Une entreprise familiale à votre service, en neuf comme en rénovation&nbsp;: électricité, climatisation, chauffage et énergies renouvelables, photovoltaïque, plomberie sanitaire et zinguerie, sur tout le bassin alésien.</p>
+        <div class="actions">
+          <a class="btn btn-plein" href="tel:+33466613137">Appeler le <span class="tel">04 66 61 31 37</span></a>
+          <a class="btn btn-contour" href="#contact">Nous contacter</a>
+        </div>
+      </div>
+      <figure class="panorama">
+        <img src="assets/delenne-freres-ales/eclairage-exterieur-mas-jardin-nuit-ales.webp" alt="Mas provençal éclairé à la tombée de la nuit : façade, fenêtres, jardin et oliviers mis en lumière par Delenne Frères" width="1600" height="1200" fetchpriority="high">
+        <figcaption class="etiquette">Rénovation électrique complète d'un mas provençal, Alès</figcaption>
+      </figure>
+      <ul class="faits">
+        <li><b>Depuis 1970</b><span>entreprise familiale</span></li>
+        <li><b>Trois générations</b><span>d'artisans, en Cévennes</span></li>
+        <li><b>50&nbsp;km</b><span>environ autour d'Alès</span></li>
+        <li><b>Neuf et rénovation</b><span>SAV et dépannage</span></li>
+        <li><b>4,7 sur 5</b><span>43 avis Google</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="services" id="services" aria-labelledby="titre-services">
+    <div class="wrap">
+      <p class="surtitre">Nos services, sur le Gard, en Cévennes</p>
+      <h2 class="titre-section" id="titre-services">Six domaines, une entreprise familiale.</h2>
+      <ul class="index">
+        <li><a href="#electricite"><div><h3>Électricité</h3><p>Électricité générale, en neuf comme en rénovation.</p></div><span class="rond" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v11M3 8.5 8 13.5l5-5"/></svg></span></a></li>
+        <li><a href="#climatisation"><div><h3>Climatisation</h3><p>Climatisation réversible, gainable, murale ou au sol.</p></div><span class="rond" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v11M3 8.5 8 13.5l5-5"/></svg></span></a></li>
+        <li><a href="#chauffage"><div><h3>Chauffage et énergies renouvelables</h3><p>Performances, rendement et autonomie.</p></div><span class="rond" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v11M3 8.5 8 13.5l5-5"/></svg></span></a></li>
+        <li><a href="#photovoltaique"><div><h3>Photovoltaïque</h3><p>Économies d'énergie et autonomie.</p></div><span class="rond" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v11M3 8.5 8 13.5l5-5"/></svg></span></a></li>
+        <li><a href="#plomberie"><div><h3>Plomberie sanitaire</h3><p>Rénovation ou création complète de salles de bains.</p></div><span class="rond" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v11M3 8.5 8 13.5l5-5"/></svg></span></a></li>
+        <li><a href="#zinguerie"><div><h3>Zinguerie</h3><p>Tous vos travaux de zinguerie en neuf et en rénovation.</p></div><span class="rond" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v11M3 8.5 8 13.5l5-5"/></svg></span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="elec" id="electricite" aria-labelledby="titre-elec">
+    <div class="wrap">
+      <div>
+        <p class="surtitre">Électricité</p>
+        <h2 class="titre-section" id="titre-elec">De la remise aux normes d'une bâtisse ancienne aux petits travaux.</h2>
+        <p class="intro">Nous rénovons l'ensemble de l'électricité d'une bâtisse ancienne comme nous intervenons sur de petits travaux électriques complémentaires.</p>
+        <ul class="puces">
+          <li>Domotique, automatismes, interphonie, courants faibles, réseaux informatiques RJ45</li>
+          <li>Automatismes de portails, portiers audio comme vidéo</li>
+          <li>VMC autoréglable, hygroréglable A ou B, double flux</li>
+        </ul>
+      </div>
+      <div class="elec-photos">
+        <figure class="grande apparait">
+          <img src="assets/delenne-freres-ales/veranda-spots-encastres-carreaux-ciment.webp" alt="Grand salon-véranda éclairé par des spots encastrés, bibliothèques intégrées dans des niches éclairées" width="1600" height="1200" loading="lazy">
+          <figcaption class="etiquette">Spots encastrés et niches éclairées</figcaption>
+        </figure>
+        <figure class="petite apparait">
+          <img src="assets/delenne-freres-ales/cave-a-vin-eclairage-baie-vitree.webp" alt="Cave à vin vitrée éclairée en lumière chaude" width="1600" height="1200" loading="lazy">
+        </figure>
+        <p class="fiche-chantier"><b>Le mas provençal d'Alès</b>Domotique KNX, installation totalement encastrée, wifi intérieur et extérieur sur 600&nbsp;m², cave à vin et éclairage extérieur.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="duo" aria-label="Climatisation et photovoltaïque">
+    <div class="wrap">
+      <article id="climatisation">
+        <figure class="clim apparait">
+          <img src="assets/delenne-freres-ales/technicien-pose-climatiseur-mural.webp" alt="Technicien Delenne Frères fixant l'unité intérieure d'un climatiseur mural" width="1600" height="1068" loading="lazy">
+          <figcaption class="etiquette">Pose d'un climatiseur mural</figcaption>
+        </figure>
+        <p class="surtitre">Climatisation</p>
+        <h2>Réversible, gainable, murale ou au sol.</h2>
+        <p>Fourniture, installation et maintenance de votre climatisation, en mono et multi split. Selon votre contexte et vos besoins, nous vous conseillons parmi toutes les options possibles. Notre entreprise dispose de l'attestation de capacité pour la manipulation des fluides frigorigènes.</p>
+      </article>
+      <article id="photovoltaique">
+        <figure class="pv apparait">
+          <img src="assets/delenne-freres-ales/panneaux-photovoltaiques-toit-terrasse.webp" alt="Panneaux photovoltaïques sur châssis lestés posés sur un toit terrasse" width="1600" height="1200" loading="lazy">
+        </figure>
+        <p class="surtitre">Photovoltaïque</p>
+        <h2>Économies d'énergie et autonomie.</h2>
+        <p>Certifiés QualiPV, nous proposons une installation personnalisée selon votre consommation et vos besoins en électricité. Notre équipe prend en main les démarches administratives, déclarations en mairie et auprès d'Enedis, ainsi que la revente du surplus.</p>
+        <span class="chiffre">Toit terrasse&nbsp;: 18 panneaux, 9 micro-onduleurs</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="chauffage" id="chauffage" aria-labelledby="titre-chauffage">
+    <div class="wrap">
+      <div>
+        <p class="surtitre">Chauffage et énergies renouvelables</p>
+        <h2 class="titre-section" id="titre-chauffage">Performances, rendement et <em>autonomie</em>.</h2>
+        <p class="intro">Installation, remplacement, dépannage et suivi de tous vos systèmes de chauffage et d'eau chaude sanitaire, dans les meilleurs délais.</p>
+        <ul class="chantiers">
+          <li><b>Lézan et Laval-Pradel</b><span>Pompes à chaleur haute température en remplacement d'une chaudière fioul, sur réseau de radiateurs.</span></li>
+          <li><b>Un mas des Cévennes</b><span>Radiateurs dans chaque pièce, chaudière gaz à condensation, tuyauteries passées dans les murs anciens, dans le respect du cachet du mas.</span></li>
+        </ul>
+        <ul class="qualifs" aria-label="Qualifications">
+          <li>RGE</li><li>Qualipac</li><li>Qualibat</li><li>QualiPV</li><li>Qualisol</li><li>Maître Artisan</li><li>Professionnel du Gaz</li>
+        </ul>
+      </div>
+      <div class="chauffage-photos">
+        <figure class="radiateur apparait">
+          <img src="assets/delenne-freres-ales/technicien-radiateur-cage-escalier.webp" alt="Technicien Delenne Frères installant un grand radiateur vertical dans une cage d'escalier" width="1068" height="1600" loading="lazy">
+          <figcaption class="etiquette">Pose d'un radiateur vertical</figcaption>
+        </figure>
+        <figure class="pac apparait">
+          <img src="assets/delenne-freres-ales/equipe-pose-pompe-a-chaleur-daikin-toit.webp" alt="Trois techniciens Delenne Frères installant l'unité extérieure d'une pompe à chaleur sur un toit" width="1600" height="1068" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="plomberie" id="plomberie" aria-labelledby="titre-plomberie">
+    <div class="wrap">
+      <div class="plomberie-photos">
+        <figure class="bain apparait">
+          <img src="assets/delenne-freres-ales/salle-de-bain-baignoire-ilot-mur-ardoise.webp" alt="Salle de bain rénovée avec baignoire îlot ovale et robinetterie sur pied, mur gris ardoise" width="1600" height="1200" loading="lazy">
+          <figcaption class="etiquette">Rénovation complète, baignoire îlot</figcaption>
+        </figure>
+        <figure class="pola apparait">
+          <img src="assets/delenne-freres-ales/salle-de-bain-verriere-noire-meuble-bois.webp" alt="Salle de bain avec meuble vasque bois et noir et douche derrière une paroi verrière" width="1600" height="1200" loading="lazy">
+          <figcaption>Salle de bain à Alès</figcaption>
+        </figure>
+      </div>
+      <div>
+        <p class="surtitre">Plomberie sanitaire</p>
+        <h2 class="titre-section" id="titre-plomberie">Du WC à remplacer à la salle de bain complète.</h2>
+        <p class="intro">Notre équipe cévenole est à votre disposition pour toute installation sanitaire, du simple remplacement d'un WC, d'un évier ou d'un meuble vasque jusqu'à la création ou la rénovation complète de votre salle de bain, en style ancien comme contemporain.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="zinguerie" id="zinguerie" aria-labelledby="titre-zinguerie">
+    <div class="wrap bloc">
+      <figure class="apparait">
+        <img src="assets/delenne-freres-ales/maison-gouttieres-cuivre-zinguerie.webp" alt="Maison à enduit rose avec chéneaux et descentes en cuivre neufs le long de la façade et de la tour" width="1427" height="1070" loading="lazy">
+        <figcaption class="etiquette">Chéneaux et descentes en cuivre</figcaption>
+      </figure>
+      <div class="carte">
+        <p class="surtitre">Zinguerie</p>
+        <h2 class="titre-section" id="titre-zinguerie">Un savoir-faire transmis depuis des générations.</h2>
+        <p>Notre région est particulièrement sujette à de très fortes pluies&nbsp;: il est indispensable de pouvoir compter sur une zinguerie optimale, sans défaut. Nous répondons à l'ensemble de vos projets, en neuf et en rénovation, autour du bassin alésien et dans tout le Gard.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="famille" id="famille" aria-labelledby="titre-famille">
+    <div class="wrap">
+      <div>
+        <p class="surtitre">Société</p>
+        <h2 class="titre-section" id="titre-famille">Trois générations d'artisans à Saint-Hilaire-de-Brethmas.</h2>
+        <ol class="frise">
+          <li><b>1970</b><p>Denis Delenne s'installe à Saint-Hilaire-de-Brethmas comme artisan plombier-chauffagiste.</p></li>
+          <li><b>1996</b><p>Ses enfants, Didier et Eric, formés en plomberie, chauffage et électricité, intègrent la société, structurée en SARL.</p></li>
+          <li><b>Aujourd'hui</b><p>Maxime, fils de Didier, et Hugo, fils d'Éric, les ont rejoints.</p></li>
+        </ol>
+      </div>
+      <figure class="equipe apparait">
+        <img src="assets/delenne-freres-ales/equipe-delenne-freres-devant-utilitaire.webp" alt="Quatre hommes de l'équipe Delenne Frères devant leur fourgon floqué, au coucher du soleil" width="1600" height="918" loading="lazy">
+        <blockquote>«&nbsp;L'esprit d'une entreprise familiale, respectueuse de ses clients, de son équipe, et qui a le souci permanent du travail bien fait.&nbsp;»<cite>Notre engagement qualité</cite></blockquote>
+      </figure>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="titre-contact">
+    <div class="wrap">
+      <div>
+        <p class="surtitre">Nous contacter</p>
+        <h2 class="titre-section" id="titre-contact">Une question, une demande de devis&nbsp;?</h2>
+        <p class="intro">Nous intervenons sur l'ensemble du bassin alésien et le sud des Cévennes, environ 50&nbsp;km autour d'Alès.</p>
+        <p class="villes">Et fréquemment vers Uzès, Nîmes, Montpellier, Bagnols-sur-Cèze.</p>
+      </div>
+      <div class="coord">
+        <div>
+          <h3>Téléphone</h3>
+          <a class="grand tel" href="tel:+33466613137">04 66 61 31 37</a>
+        </div>
+        <div>
+          <h3>Mail</h3>
+          <a href="mailto:sarl-delenne@wanadoo.fr">sarl-delenne@wanadoo.fr</a>
+        </div>
+        <div>
+          <h3>Adresse</h3>
+          <address>109 chemin de la Rouvière<br>30560 Saint-Hilaire-de-Brethmas</address>
+        </div>
+        <div class="plein">
+          <h3>Horaires</h3>
+          <table class="horaires">
+            <tr><td>Lundi au vendredi</td><td>7h30 à 19h</td></tr>
+            <tr class="ferme"><td>Samedi, dimanche</td><td>Fermé</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div>
+      <a class="marque" href="#haut"><b>Delenne Frères</b><span>Région d'Alès, Cévennes, Gard</span></a>
+    </div>
+    <div>
+      <h4>Coordonnées</h4>
+      <ul>
+        <li><a class="tel" href="tel:+33466613137">04 66 61 31 37</a></li>
+        <li><a href="mailto:sarl-delenne@wanadoo.fr">sarl-delenne@wanadoo.fr</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61573310507996">Facebook</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Adresse</h4>
+      <p>109 chemin de la Rouvière, 30560 Saint-Hilaire-de-Brethmas</p>
+    </div>
+    <div>
+      <h4>Horaires</h4>
+      <ul>
+        <li>Lundi au vendredi, 7h30 à 19h</li>
+        <li>SARL Delenne Frères, SIRET 434&nbsp;227&nbsp;856&nbsp;00029</li>
+      </ul>
+    </div>
+    <p class="proposition">Proposition de Nicolas Masset pour Delenne Frères</p>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js')
+const entete=document.querySelector('.entete')
+addEventListener('scroll',()=>entete.classList.toggle('defile',scrollY>8),{passive:true})
+const els=document.querySelectorAll('.apparait')
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'})
+  els.forEach(el=>io.observe(el))
+}else els.forEach(el=>el.classList.add('vu'))
+</script>
+</body>
+</html>

@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>LC Rénovation Peinture · Peintre en bâtiment à Chaumont</title>
+<meta name="description" content="LC Rénovation Peinture, peintre en bâtiment à Chaumont : peinture intérieure et extérieure, tapisserie, revêtements muraux et sols, neuf et rénovation. Devis gratuit. 06 52 83 69 96.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232C1C2A'/%3E%3Crect x='0' y='46' width='64' height='18' fill='%231E6A69'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23ECE8EF'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ECE8EF; --surface:#F8F6F9; --papier:#FBFAF6; --ink:#2C1C2A; --ink-soft:#5E4C5B; --line:#D7CEDA;
+  --canard:#1E6A69; --canard-deep:#17504F; --canard-clair:#7FC1BE; --lilas-moyen:#A898AD; --aubergine-deep:#1D111B;
+  --ombre:0 30px 60px -34px rgba(44,28,42,.55);
+  --titre:Gloock, Georgia, serif; --texte:Figtree, "Avenir Next", sans-serif;
+  --pad:clamp(20px,5vw,48px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--texte);font-size:18px;line-height:1.65}
+::selection{background:var(--canard);color:var(--papier)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--titre);font-weight:400;line-height:1.04;letter-spacing:-.01em;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.wrap{width:min(1200px,100%);margin-inline:auto;padding-inline:var(--pad)}
+.nowrap{white-space:nowrap}
+.mail{overflow-wrap:anywhere}
+:focus-visible{outline:2.5px solid var(--canard);outline-offset:3px;border-radius:6px}
+
+/* En-tête */
+.top{padding-block:24px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
+.logo{font-family:var(--titre);font-size:24px;text-decoration:none;line-height:1.1}
+.logo small{display:block;font-family:var(--texte);font-size:15px;color:var(--ink-soft);letter-spacing:0;margin-top:2px}
+.nav{display:flex;align-items:center;gap:28px;font-size:16px;font-weight:500}
+.nav a{text-decoration:none;color:var(--ink-soft)}
+.nav a:hover{color:var(--ink)}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 .32em;min-height:52px;padding:12px 26px;border-radius:999px;font-family:var(--texte);font-weight:600;font-size:17px;text-decoration:none;text-align:center;border:1.5px solid var(--ink);transition:background-color .25s,color .25s,border-color .25s,transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.btn-plein{background:var(--canard);border-color:var(--canard);color:var(--papier)}
+.btn-plein:hover{background:var(--ink);border-color:var(--ink);transform:translateY(-2px);box-shadow:0 18px 30px -18px rgba(44,28,42,.8)}
+.btn-contour{background:transparent;color:var(--ink)}
+.btn-contour:hover{background:var(--ink);color:var(--papier);transform:translateY(-2px)}
+.btn-petit{min-height:44px;padding:8px 20px;font-size:16px}
+
+/* Héros */
+.hero{padding-block:clamp(20px,4vw,56px) clamp(64px,7vw,104px)}
+.hero-grille{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto auto;column-gap:clamp(40px,5vw,80px);row-gap:26px}
+.hero-tete{grid-column:1;grid-row:1;align-self:end;padding-top:40px}
+.hero-corps{grid-column:1;grid-row:2}
+.collage{grid-column:2;grid-row:1 / span 2;position:relative;aspect-ratio:1/0.98;margin:0}
+.situ{font-size:17px;font-weight:600;color:var(--canard);margin-bottom:18px}
+.hero h1{font-size:clamp(44px,5.6vw,80px)}
+.hero-corps p{font-size:19px;color:var(--ink-soft);max-width:31em}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.note{margin-top:26px;font-size:16px;color:var(--ink-soft);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.note strong{font-family:var(--titre);font-weight:400;font-size:26px;color:var(--ink)}
+.etoiles{color:var(--canard);letter-spacing:2px}
+
+.polaroid{position:absolute;margin:0;background:var(--papier);padding:12px 12px 0;border-radius:6px;box-shadow:0 34px 60px -30px rgba(44,28,42,.6),0 2px 6px rgba(44,28,42,.08)}
+.polaroid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px}
+.polaroid figcaption{font-family:var(--titre);font-size:17px;line-height:1.25;color:var(--ink);padding:12px 4px 14px}
+.pol-a{width:66%;left:17%;top:20%;rotate:-2.5deg;z-index:3}
+.pol-a img{object-position:50% 62%}
+.pol-b{width:47%;right:0;top:0;rotate:4deg;z-index:2;padding-bottom:44px}
+.pol-c{width:43%;left:0;bottom:0;rotate:-6deg;z-index:1}
+.pastille{position:absolute;left:24px;top:24px;max-width:calc(100% - 48px);background:rgba(248,246,249,.95);color:var(--ink);font-size:15px;font-weight:600;line-height:1.3;padding:8px 14px;border-radius:999px;box-shadow:0 10px 24px -14px rgba(44,28,42,.6)}
+
+/* Faits : nuancier */
+.nuancier{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.nuance{background:var(--surface);border-radius:14px;overflow:hidden;box-shadow:0 22px 40px -30px rgba(44,28,42,.55)}
+.nuance::before{content:"";display:block;height:56px;background:var(--teinte)}
+.nuance div{padding:16px 20px 20px;font-size:16px;line-height:1.4;color:var(--ink-soft)}
+.nuance strong{display:block;font-family:var(--titre);font-weight:400;font-size:22px;line-height:1.15;color:var(--ink);margin-bottom:4px}
+
+/* Prestations */
+.prestations{padding-block:clamp(96px,11vw,150px)}
+.prestations .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,104px);align-items:start}
+h2{font-size:clamp(34px,4vw,56px)}
+.presta-photo{position:sticky;top:28px;margin:0}
+.presta-photo .cadre{border-radius:22px;overflow:hidden;box-shadow:var(--ombre);position:relative}
+.presta-photo img{aspect-ratio:3/3.7;object-fit:cover;width:100%;object-position:40% 55%}
+.presta-photo figcaption{margin-top:14px;font-size:16px;color:var(--ink-soft)}
+.presta-tete p{margin-top:18px;color:var(--ink-soft);max-width:32em}
+.liste{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 40px}
+.liste h3{font-size:26px;margin-bottom:10px;display:flex;align-items:center;gap:12px}
+.liste h3::before{content:"";flex:none;width:18px;height:18px;border-radius:5px;background:var(--teinte,var(--canard))}
+.liste p{color:var(--ink-soft);font-size:17px}
+
+/* Méthode : aubergine */
+.methode{background:var(--ink);color:#E9E2EA;padding-block:clamp(96px,11vw,150px)}
+.methode-tete{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,6vw,96px);align-items:center;margin-bottom:clamp(56px,7vw,88px)}
+.methode .situ{color:var(--canard-clair)}
+.methode h2{color:var(--papier)}
+.methode-tete p{margin-top:20px;color:#C8BCC8;max-width:32em}
+.methode-photo{margin:0;position:relative;border-radius:22px;overflow:hidden;box-shadow:0 40px 70px -36px rgba(0,0,0,.8);rotate:1.5deg}
+.methode-photo img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.etapes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;counter-reset:etape}
+.etape{counter-increment:etape;padding-top:24px;border-top:1px solid #4A3547}
+.etape::before{content:counter(etape);display:block;font-family:var(--titre);font-size:56px;line-height:1;color:var(--canard-clair);margin-bottom:16px}
+.etape h3{font-size:25px;color:var(--papier);margin-bottom:10px}
+.etape p{color:#C8BCC8;font-size:17px}
+
+/* Chantiers */
+.chantiers{padding-block:clamp(96px,11vw,150px)}
+.chantiers-tete{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:52px}
+.chantiers-tete p{color:var(--ink-soft);max-width:30em;justify-self:end}
+.planche{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px;align-items:start}
+.c1{grid-column:1 / span 7;margin:0;border-radius:22px;overflow:hidden;box-shadow:var(--ombre);position:relative}
+.c1 img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.c2{grid-column:8 / span 5;margin:64px 0 0;background:var(--surface);padding:12px;border-radius:18px;box-shadow:0 22px 44px -30px rgba(44,28,42,.6)}
+.c2 img{border-radius:10px;aspect-ratio:4/3.4;object-fit:cover;width:100%}
+.c2 figcaption{font-size:16px;color:var(--ink-soft);padding:12px 4px 2px}
+.vignettes{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;margin-top:12px}
+.vignettes p{flex:1 1 240px;align-self:center;color:var(--ink-soft);font-size:17px;max-width:26em}
+.vig{margin:0;width:min(280px,100%);background:var(--papier);padding:10px 10px 0;border-radius:6px;box-shadow:0 22px 40px -26px rgba(44,28,42,.55)}
+.vig:nth-of-type(1){rotate:-2deg}
+.vig:nth-of-type(2){rotate:1.5deg;margin-top:22px}
+.vig:nth-of-type(3){rotate:-1deg}
+.vig img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.vig figcaption{font-family:var(--titre);font-size:16px;padding:10px 2px 12px}
+
+/* Avis */
+.avis{padding-block:clamp(80px,9vw,120px);background:#E2DCE6}
+.avis .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(40px,6vw,96px);align-items:start}
+.score{font-family:var(--titre);font-size:clamp(96px,11vw,150px);line-height:.9;color:var(--canard)}
+.score-legende{margin-top:16px;color:var(--ink-soft)}
+.score-legende .etoiles{display:block;font-size:20px;margin-bottom:4px}
+.citations{display:grid;gap:22px}
+.citation{margin:0;background:var(--surface);border-radius:20px;padding:28px 32px;box-shadow:0 24px 48px -34px rgba(44,28,42,.55)}
+.citation:nth-child(2){margin-left:clamp(0px,6vw,80px)}
+.citation p{font-family:var(--titre);font-size:clamp(20px,1.9vw,25px);line-height:1.35}
+.citation footer{margin-top:14px;font-size:16px;color:var(--ink-soft)}
+
+/* Contact */
+.contact{padding-block:clamp(96px,11vw,150px)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,6vw,96px);align-items:center}
+.contact h2{font-size:clamp(36px,4.6vw,64px)}
+.contact-intro p{margin-top:22px;color:var(--ink-soft);max-width:30em}
+.carte{background:var(--surface);border-radius:24px;padding:clamp(26px,3.4vw,44px);box-shadow:var(--ombre)}
+.carte h3{font-size:17px;font-family:var(--texte);font-weight:600;color:var(--canard);margin-bottom:6px;letter-spacing:0}
+.carte > div + div{margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+.carte a{text-decoration-color:var(--canard);text-underline-offset:4px}
+.jours{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 18px;margin:0}
+.jours dd{margin:0}
+
+/* Pied */
+.pied{background:var(--aubergine-deep);color:#C9BDC8;padding-block:72px 28px;font-size:16px}
+.pied .wrap{display:grid;grid-template-columns:minmax(0,5fr) repeat(2,minmax(0,3fr));gap:40px}
+.pied h3{font-family:var(--texte);font-size:16px;font-weight:600;color:var(--papier);margin-bottom:12px;letter-spacing:0}
+.pied .marque{font-family:var(--titre);font-size:28px;color:var(--papier);margin-bottom:10px}
+.pied a{color:var(--papier);text-decoration-color:var(--canard-clair);text-underline-offset:4px}
+.proposition{grid-column:1 / -1;margin-top:36px;padding-top:22px;border-top:1px solid #3A2737;font-size:15px;color:#958594}
+
+.js .apparait{opacity:0;translate:0 28px;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1)}
+.js .apparait.vu{opacity:1;translate:0 0}
+
+@media (max-width:980px){
+  .nav a:not(.btn){display:none}
+  .hero-grille{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .hero-tete,.hero-corps,.collage{grid-column:1;grid-row:auto}
+  .hero-tete{padding-top:0}
+  .collage{aspect-ratio:1/0.86;margin-block:4px 8px}
+  .pol-a{width:80%;left:4%;top:16%}
+  .pol-b{width:52%;right:0;top:0}
+  .pol-c{display:none}
+  .nuancier{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prestations .wrap,.methode-tete,.chantiers-tete,.avis .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .presta-photo{position:static;width:min(480px,100%)}
+  .etapes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chantiers-tete p{justify-self:start}
+  .planche{grid-template-columns:minmax(0,1fr);gap:0}
+  .c1,.vignettes{grid-column:1}
+  .vignettes{margin-top:40px}
+  .c2{grid-column:1;justify-self:end;width:min(440px,76%);margin-top:-56px;position:relative;z-index:1}
+  .pied .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  .top .nav .btn{display:none}
+  .hero-corps p{font-size:18px}
+  .polaroid{padding:8px 8px 0}
+  .polaroid figcaption{font-size:16px;padding:8px 2px 10px}
+  .pastille{left:16px;top:16px;max-width:calc(100% - 32px)}
+  .liste{grid-template-columns:minmax(0,1fr);gap:30px}
+  .etapes{grid-template-columns:minmax(0,1fr)}
+  .c2{margin-top:-32px}
+  .jours{grid-template-columns:minmax(0,1fr)}
+  .jours dd{margin-bottom:8px}
+  .vig{width:min(280px,100%)}
+}
+@media (max-width:440px){
+  .nuancier{grid-template-columns:minmax(0,1fr);gap:12px}
+  .nuance{display:grid;grid-template-columns:44px minmax(0,1fr)}
+  .nuance::before{height:auto}
+}
+@media (max-width:420px){
+  .actions .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .apparait{opacity:1;translate:none;transition:none}
+  .btn{transition:none}
+  .btn:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#haut">LC Rénovation Peinture<small>Peintre en bâtiment à Chaumont</small></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#prestations">Prestations</a>
+      <a href="#methode">Méthode</a>
+      <a href="#chantiers">Chantiers</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-contour btn-petit" href="tel:0652836996"><span class="nowrap">06 52 83 69 96</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="haut">
+  <section class="hero">
+    <div class="wrap hero-grille">
+      <div class="hero-tete">
+        <div class="situ">Neuf et rénovation, à Chaumont</div>
+        <h1>Peinture intérieure et extérieure, murs et sols.</h1>
+      </div>
+      <div class="collage">
+        <figure class="polaroid pol-b">
+          <img src="assets/lc-renovation-peinture-chaumont/entree-maison-facade-blanche-porte-grise.webp" alt="Entrée d'un pavillon&nbsp;: façade blanche, débord de toit en lambris blanc, porte et garde-corps gris anthracite" width="1600" height="1200">
+        </figure>
+        <figure class="polaroid pol-c">
+          <img src="assets/lc-renovation-peinture-chaumont/chambre-papier-peint-fleuri.webp" alt="Chambre tapissée d'un papier peint clair à petites fleurs" width="1600" height="1200">
+          <figcaption>Papier peint fleuri</figcaption>
+        </figure>
+        <figure class="polaroid pol-a">
+          <div style="position:relative">
+            <img src="assets/lc-renovation-peinture-chaumont/sejour-mur-vert-canard-buffet-chene.webp" alt="Séjour repeint&nbsp;: mur du fond vert canard, murs et plafond blancs, buffet en chêne clair et table ronde" width="1600" height="1200" fetchpriority="high">
+            <span class="pastille">Mur vert canard</span>
+          </div>
+          <figcaption>Séjour repeint</figcaption>
+        </figure>
+      </div>
+      <div class="hero-corps">
+        <p>LC Rénovation Peinture, l'entreprise de Leo Calvarin, vous propose ses services en neuf comme en rénovation&nbsp;: peinture intérieure et extérieure, tapisserie, revêtement mural et sol, multi-service. Le devis est gratuit.</p>
+        <div class="actions">
+          <a class="btn btn-plein" href="tel:0652836996">Appeler le <span class="nowrap">06 52 83 69 96</span></a>
+          <a class="btn btn-contour" href="mailto:calvarinleo@gmail.com">Demander un devis</a>
+        </div>
+        <p class="note"><strong>5,0</strong><span class="etoiles" aria-hidden="true">★★★★★</span><span>sur Google, 21 avis</span></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <ul class="nuancier">
+      <li class="nuance" style="--teinte:var(--canard)"><div><strong>Chaumont</strong>30 rue des Chalets, 52000</div></li>
+      <li class="nuance" style="--teinte:var(--ink)"><div><strong>Peintre en bâtiment</strong>Intérieur, extérieur, murs et sols</div></li>
+      <li class="nuance" style="--teinte:var(--lilas-moyen)"><div><strong>Devis gratuit</strong>Neuf comme rénovation</div></li>
+      <li class="nuance" style="--teinte:#C9B9A6"><div><strong>Du lundi au vendredi</strong>De 8h à 18h</div></li>
+    </ul>
+  </div>
+
+  <section class="prestations" id="prestations">
+    <div class="wrap">
+      <figure class="presta-photo apparait">
+        <div class="cadre">
+          <img src="assets/lc-renovation-peinture-chaumont/sejour-mur-vert-canard-portrait.webp" alt="Le même séjour en cadrage vertical&nbsp;: mur vert canard derrière le buffet, porte-fenêtre lumineuse" width="1200" height="1600" loading="lazy">
+        </div>
+        <figcaption>Un mur de couleur, des murs et un plafond blancs nets.</figcaption>
+      </figure>
+      <div>
+        <div class="presta-tete">
+          <p class="situ">Prestations</p>
+          <h2>Du mur au parquet, toute la maison.</h2>
+          <p>Peinture, revêtements, sols&nbsp;: LC Rénovation Peinture prend en charge la préparation comme la finition, à l'intérieur comme à l'extérieur.</p>
+        </div>
+        <ul class="liste">
+          <li style="--teinte:var(--canard)"><h3>Peinture intérieure</h3><p>Ouverture des fissures, ratissage complet des murs, primaire, puis finition en mat velouté. Montées d'escalier comprises.</p></li>
+          <li style="--teinte:var(--ink)"><h3>Façades</h3><p>Grattage, enduit des surfaces endommagées, primaire, puis deux couches de finition hydrofuge. Traitement des façades taguées.</p></li>
+          <li style="--teinte:var(--lilas-moyen)"><h3>Boiseries et grilles</h3><p>Débords de toit, frisette, garde-corps&nbsp;: décapage, remplacement des lames abîmées, ponçage, primaire et finition glycéro en deux couches.</p></li>
+          <li style="--teinte:#C9B9A6"><h3>Tapisserie et fresques</h3><p>Pose de papier peint et de fresques sur mesure, après préparation de tous les supports.</p></li>
+          <li style="--teinte:var(--canard-deep)"><h3>Sols</h3><p>Vitrification de parquet avec un ponçage entre chaque couche, pose de sol PVC à clips en plusieurs coloris.</p></li>
+          <li style="--teinte:#7B5E77"><h3>Multi-service</h3><p>Rénovation complète d'un logement, jusqu'à la remise en état après une infiltration d'eau.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="methode" id="methode">
+    <div class="wrap">
+      <div class="methode-tete">
+        <div>
+          <p class="situ">La méthode</p>
+          <h2>Une finition au top commence par la préparation.</h2>
+          <p>Chantier après chantier, le même ordre&nbsp;: on protège, on reprend les supports, on pose le primaire, puis la finition en deux couches.</p>
+        </div>
+        <figure class="methode-photo apparait">
+          <img src="assets/lc-renovation-peinture-chaumont/garde-corps-escalier-exterieur-repeint.webp" alt="Escalier extérieur et garde-corps en métal repeints en gris anthracite, au-dessus d'un jardin" width="1600" height="1200" loading="lazy">
+          <figcaption class="pastille" style="top:auto;bottom:18px;left:18px">Garde-corps repeints en gris anthracite</figcaption>
+        </figure>
+      </div>
+      <ol class="etapes">
+        <li class="etape"><h3>Protéger et préparer</h3><p>Bâchage, lessivage de tous les supports, grattage ou décapage des zones endommagées.</p></li>
+        <li class="etape"><h3>Reprendre les supports</h3><p>Ouverture des fissures, enduit et ratissage complet, ponçage des surfaces.</p></li>
+        <li class="etape"><h3>Poser le primaire</h3><p>Un primaire adapté au support et à la situation, tags compris.</p></li>
+        <li class="etape"><h3>Finir en deux couches</h3><p>Mat velouté, satiné, glycéro ou hydrofuge pour résister aux intempéries.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="chantiers" id="chantiers">
+    <div class="wrap">
+      <div class="chantiers-tete">
+        <h2>Quelques chantiers, du séjour aux combles.</h2>
+        <p>Des pièces à vivre aux extérieurs, quelques réalisations publiées par LC Rénovation Peinture.</p>
+      </div>
+      <div class="planche">
+        <figure class="c1 apparait">
+          <img src="assets/lc-renovation-peinture-chaumont/sejour-murs-blancs-radiateur-vert.webp" alt="Séjour aux murs blancs frais, radiateur peint en vert, porte-fenêtre sur un jardin fleuri" width="1600" height="1200" loading="lazy">
+          <span class="pastille">Radiateur peint en vert</span>
+        </figure>
+        <figure class="c2 apparait">
+          <img src="assets/lc-renovation-peinture-chaumont/debord-de-toit-lambris-blanc-repeint.webp" alt="Sous-face de toit en lambris blanc repeint, gouttière blanche, vue sur un jardin arboré" width="1600" height="1200" loading="lazy">
+          <figcaption>Débord de toit en lambris, repeint en blanc</figcaption>
+        </figure>
+        <div class="vignettes">
+          <figure class="vig apparait">
+            <img src="assets/lc-renovation-peinture-chaumont/combles-poutres-apparentes-murs-blancs.webp" alt="Combles aménagés&nbsp;: poutres anciennes, murs et rampants repeints en blanc" width="960" height="720" loading="lazy">
+            <figcaption>Combles, murs repeints</figcaption>
+          </figure>
+          <figure class="vig apparait">
+            <img src="assets/lc-renovation-peinture-chaumont/piece-papier-peint-oiseaux-plafond-noir.webp" alt="Pièce tapissée d'un papier peint sombre à grands oiseaux, plafond et poutres peints en noir" width="960" height="720" loading="lazy">
+            <figcaption>Papier peint et plafond noir</figcaption>
+          </figure>
+          <p>Combles, couloirs, chambres&nbsp;: avant de poser la couleur, chaque support est préparé, poncé et apprêté.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="avis" id="avis">
+    <div class="wrap">
+      <div>
+        <p class="score">5,0</p>
+        <p class="score-legende"><span class="etoiles" aria-hidden="true">★★★★★</span>Note Google sur 5, 21 avis</p>
+      </div>
+      <div class="citations">
+        <blockquote class="citation">
+          <p>«&nbsp;Nous avons fait appel à cette entreprise pour la rénovation complète de notre maison, et le résultat est à la hauteur de nos attentes. Les travaux de peinture ont été réalisés avec beaucoup de soin et de professionnalisme.&nbsp;»</p>
+          <footer>Quentin Huyghe, avis Google</footer>
+        </blockquote>
+        <blockquote class="citation">
+          <p>«&nbsp;Vraiment très sérieux. Je le recommande vivement. Et merci à cette équipe.&nbsp;»</p>
+          <footer>Daniel Clément, avis Google</footer>
+        </blockquote>
+        <blockquote class="citation">
+          <p>«&nbsp;Artisan à l'écoute concernant la couleur, papier, etc.&nbsp;»</p>
+          <footer>diba, rénovation salle de bain et cuisine, avis Google</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-intro">
+        <h2>Un mur, une pièce, une façade à reprendre&nbsp;?</h2>
+        <p>Appelez ou écrivez à LC Rénovation Peinture pour un devis gratuit, en neuf comme en rénovation.</p>
+        <div class="actions">
+          <a class="btn btn-plein" href="tel:0652836996">Appeler le <span class="nowrap">06 52 83 69 96</span></a>
+          <a class="btn btn-contour" href="mailto:calvarinleo@gmail.com">Écrire un e-mail</a>
+        </div>
+      </div>
+      <div class="carte">
+        <div><h3>Téléphone et e-mail</h3><p><a href="tel:0652836996" class="nowrap">06 52 83 69 96</a><br><a class="mail" href="mailto:calvarinleo@gmail.com">calvarinleo@gmail.com</a></p></div>
+        <div><h3>Adresse</h3><p>30 rue des Chalets<br>52000 Chaumont</p></div>
+        <div><h3>Horaires</h3>
+          <dl class="jours"><dt>Lundi au vendredi</dt><dd>8h à 18h</dd><dt>Samedi et dimanche</dt><dd>Fermé</dd></dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div>
+      <p class="marque">LC Rénovation Peinture</p>
+      <p>Peintre en bâtiment à Chaumont. Peinture intérieure et extérieure, tapisserie, revêtement mural et sol, multi-service. Devis gratuit.</p>
+    </div>
+    <div>
+      <h3>Coordonnées</h3>
+      <p><a href="tel:0652836996" class="nowrap">06 52 83 69 96</a><br><a class="mail" href="mailto:calvarinleo@gmail.com">calvarinleo@gmail.com</a><br>30 rue des Chalets, 52000 Chaumont</p>
+    </div>
+    <div>
+      <h3>Horaires et liens</h3>
+      <p>Lundi au vendredi, 8h à 18h<br>Samedi et dimanche, fermé<br><a href="https://www.facebook.com/profile.php?id=100064898498919" rel="noopener">Page Facebook</a><br><a href="https://maps.google.com/maps?cid=12726591179844090039" rel="noopener">Fiche Google</a></p>
+    </div>
+    <p class="proposition">Proposition de Nicolas Masset pour LC Rénovation Peinture</p>
+  </div>
+</footer>
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var els=document.querySelectorAll('.apparait');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vu')});return}
+  var io=new IntersectionObserver(function(entrees){entrees.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
