@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Béthune Concept Rénov · Rénovation intérieure et extérieure à Béthune</title>
+<meta name="description" content="Béthune Concept Rénov, entreprise de rénovation intérieur extérieur à Béthune : cuisine, salle de bain, aménagement, isolation, menuiserie, dépannage divers. 07 62 82 97 74.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235B3A26'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Rockwell,Georgia,serif' font-weight='700' font-size='36' fill='%23EFE8DD'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,400;0,500;0,600;1,500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --bois:#EFE8DD; --bois-2:#E5DBCB; --surface:#FAF6EF; --noyer:#5B3A26; --noyer-nuit:#2E1D13; --noyer-3:#74503A;
+  --encre:#2A1C13; --encre-douce:#64554A; --filet:#D8CBB8; --miel:#D6A15E; --clair:#F3ECE2; --clair-doux:#CDBBA8;
+  --ombre:0 30px 60px -34px rgba(46,29,19,.55);
+  --titre:"Zilla Slab", Rockwell, Georgia, serif; --texte:"Nunito Sans", "Avenir Next", sans-serif;
+  --pad:clamp(20px,5vw,48px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bois);color:var(--encre);font-family:var(--texte);font-size:18px;line-height:1.62}
+::selection{background:var(--noyer);color:var(--clair)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--titre);font-weight:500;line-height:1.04;letter-spacing:-.01em;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.wrap{width:min(1220px,100%);margin-inline:auto;padding-inline:var(--pad)}
+.mail{overflow-wrap:anywhere}
+:focus-visible{outline:2.5px solid var(--noyer);outline-offset:3px;border-radius:6px}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 .3em;min-height:54px;padding:12px 28px;border-radius:999px;font-family:var(--texte);font-weight:700;font-size:17px;text-decoration:none;text-align:center;border:1.5px solid var(--noyer);transition:background-color .25s,color .25s,border-color .25s,transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.btn-plein{background:var(--noyer);color:var(--clair)}
+.btn-plein:hover{background:var(--noyer-nuit);border-color:var(--noyer-nuit);transform:translateY(-2px);box-shadow:0 18px 30px -18px rgba(46,29,19,.8)}
+.btn-contour{background:transparent;color:var(--noyer)}
+.btn-contour:hover{background:var(--noyer);color:var(--clair);transform:translateY(-2px)}
+
+/* En-tête */
+.top{padding-block:24px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo .sceau{flex:none;width:44px;height:44px;border-radius:12px;background:var(--noyer);color:var(--clair);display:grid;place-items:center;font-family:var(--titre);font-weight:600;font-size:22px}
+.logo b{display:block;font-family:var(--titre);font-weight:600;font-size:22px;line-height:1.1}
+.logo small{display:block;font-size:16px;color:var(--encre-douce)}
+.nav{display:flex;align-items:center;gap:30px;font-size:16px;font-weight:600}
+.nav a{text-decoration:none;color:var(--encre-douce);transition:color .2s}
+.nav a:hover{color:var(--encre)}
+.nav .btn{min-height:44px;padding:8px 20px;font-size:16px}
+.nav .btn-plein,.nav .btn-plein:hover{color:var(--clair)}
+.nav .court{display:none}
+
+/* Héros en miroir : photo à gauche */
+.hero{padding-block:clamp(16px,3vw,40px) clamp(48px,6vw,80px)}
+.hero-grille{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto auto;column-gap:clamp(40px,6vw,88px)}
+.hero-photo{grid-column:1;grid-row:1 / span 2;margin:0;position:relative;align-self:center}
+.hero-tete{grid-column:2;grid-row:1;align-self:end;padding-top:clamp(32px,5vw,72px)}
+.hero-corps{grid-column:2;grid-row:2}
+.cadre{border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -34px rgba(46,29,19,.6)}
+.cadre img{width:100%;aspect-ratio:4/3.5;object-fit:cover;object-position:50% 50%;transform:scale(1.55);transform-origin:36% 86%}
+.etiquette{position:absolute;left:18px;bottom:18px;max-width:calc(100% - 36px);background:rgba(250,246,239,.95);color:var(--encre);font-size:16px;font-weight:600;line-height:1.3;padding:9px 16px;border-radius:999px;box-shadow:0 12px 26px -14px rgba(46,29,19,.6)}
+.pastille{position:absolute;right:-22px;top:-22px;width:136px;height:136px;border-radius:50%;background:var(--noyer);color:var(--clair);display:grid;place-content:center;text-align:center;text-decoration:none;box-shadow:0 20px 36px -18px rgba(46,29,19,.8);rotate:8deg;transition:rotate .4s cubic-bezier(.2,.7,.2,1)}
+.pastille:hover{rotate:0deg}
+.pastille strong{font-family:var(--titre);font-weight:600;font-size:38px;line-height:1}
+.pastille span{font-size:16px;line-height:1.2;color:var(--clair-doux)}
+.pastille .etoiles{color:var(--miel);letter-spacing:1px;font-size:16px}
+.situ{font-size:17px;font-weight:700;color:var(--noyer);margin-bottom:18px}
+.hero h1{font-size:clamp(44px,6.4vw,84px);font-weight:500}
+.hero h1 em{font-style:italic;color:var(--noyer)}
+.hero-corps p{margin-top:24px;font-size:19px;color:var(--encre-douce)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+/* Faits */
+.faits{padding-bottom:clamp(72px,8vw,112px)}
+.faits ul{list-style:none;margin:0;padding:26px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 40px;border-top:2px solid var(--noyer)}
+.faits li{font-size:16px;line-height:1.4;color:var(--encre-douce)}
+.faits strong{display:block;font-family:var(--titre);font-weight:600;font-size:22px;line-height:1.15;color:var(--encre);margin-bottom:4px}
+
+/* Métiers : panneau */
+.metiers{padding-bottom:clamp(96px,11vw,150px)}
+.panneau{position:relative;background:var(--surface);border-radius:28px;box-shadow:0 34px 70px -46px rgba(46,29,19,.6);padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(32px,5vw,72px)}
+h2{font-size:clamp(34px,4.4vw,58px)}
+.panneau .intro{margin-top:18px;color:var(--encre-douce);max-width:34em}
+.grille-metiers{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px}
+.grille-metiers h3{font-size:26px;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.grille-metiers h3::before{content:"";flex:none;width:22px;height:8px;border-radius:4px;background:var(--miel)}
+.grille-metiers p{font-size:17px;color:var(--encre-douce)}
+.panneau-photo{margin:0 calc(-1 * clamp(28px,5vw,64px)) 0 0;align-self:stretch;position:relative}
+.panneau-photo .cadre{height:100%;border-radius:22px 0 0 22px}
+.panneau-photo img{width:100%;height:100%;min-height:420px;object-fit:cover;object-position:50% 45%;transform:none}
+
+/* Méthode, noyer */
+.methode{background:var(--noyer);color:var(--clair);padding-block:clamp(96px,11vw,150px)}
+.methode-tete{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px;align-items:end;margin-bottom:56px}
+.methode h2{color:#FBF5EC}
+.methode-tete p{color:var(--clair-doux);max-width:30em}
+.etapes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:e}
+.etapes li{counter-increment:e;background:var(--noyer-nuit);border-radius:20px;padding:28px 26px 30px}
+.etapes li:nth-child(even){translate:0 32px}
+.etapes li::before{content:counter(e);display:block;font-family:var(--titre);font-weight:600;font-size:56px;line-height:1;color:var(--miel);margin-bottom:18px}
+.etapes h3{font-size:25px;color:#FBF5EC;margin-bottom:8px}
+.etapes p{font-size:17px;color:var(--clair-doux)}
+.methode .cite{margin-top:clamp(72px,8vw,104px);font-family:var(--titre);font-style:italic;font-weight:500;font-size:clamp(24px,2.6vw,34px);line-height:1.25;max-width:30em;color:#FBF5EC}
+
+/* Réalisations */
+.reals{padding-block:clamp(96px,11vw,150px)}
+.reals-tete{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:52px}
+.reals-tete p{color:var(--encre-douce);max-width:30em;justify-self:end}
+.planche{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px;align-items:start}
+.planche figure{margin:0;position:relative}
+.r1{grid-column:1 / span 5;grid-row:1 / span 2;border-radius:22px;overflow:hidden;box-shadow:var(--ombre)}
+.r1 img{width:100%;aspect-ratio:3/4.1;object-fit:cover;object-position:50% 40%}
+.r2{grid-column:6 / span 4;background:var(--surface);padding:12px;border-radius:18px;box-shadow:0 24px 44px -30px rgba(46,29,19,.6)}
+.r2 img{width:100%;aspect-ratio:4/3.3;object-fit:cover;object-position:50% 40%;border-radius:10px}
+.planche figcaption.dessous{font-size:16px;color:var(--encre-douce);padding:12px 6px 4px}
+.r3{grid-column:10 / span 3;margin-top:48px !important}
+.r3 img{width:100%;aspect-ratio:3/4.4;object-fit:cover;border-radius:16px;box-shadow:var(--ombre)}
+.r4{grid-column:6 / span 3;background:var(--surface);padding:10px 10px 0;border-radius:6px;rotate:-2.5deg;box-shadow:0 26px 46px -26px rgba(46,29,19,.6)}
+.r4 img{width:100%;aspect-ratio:3/3.8;object-fit:cover;border-radius:2px}
+.r4 figcaption{font-family:var(--titre);font-weight:500;font-size:18px;padding:10px 4px 12px}
+.r5{grid-column:9 / span 4;border-radius:20px;overflow:hidden;box-shadow:var(--ombre)}
+.r5 img{width:100%;aspect-ratio:4/3.4;object-fit:cover;object-position:50% 55%}
+
+/* Note Google + zone */
+.avis{background:var(--bois-2);padding-block:clamp(80px,9vw,120px)}
+.avis .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(40px,6vw,96px);align-items:center}
+.score{font-family:var(--titre);font-weight:600;font-size:clamp(110px,13vw,180px);line-height:.85;color:var(--noyer)}
+.score-legende{margin-top:16px;color:var(--encre-douce)}
+.score-legende .etoiles{display:block;color:var(--miel);font-size:22px;letter-spacing:3px;margin-bottom:4px}
+.score-legende a{text-decoration-color:var(--noyer);text-underline-offset:4px}
+.zone h2{font-size:clamp(30px,3.6vw,46px)}
+.zone p{margin-top:18px;color:var(--encre-douce);max-width:34em}
+.villes{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.villes li{font-family:var(--titre);font-weight:500;font-size:20px;line-height:1;padding:12px 20px;border-radius:999px;background:var(--surface);box-shadow:0 10px 20px -16px rgba(46,29,19,.6)}
+
+/* Contact */
+.contact{padding-block:clamp(96px,11vw,150px)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,6vw,96px);align-items:center}
+.contact-photo{margin:0;position:relative}
+.contact-photo .cadre img{aspect-ratio:3/3.6;object-position:50% 50%;transform:none}
+.contact-texte p.intro{margin-top:20px;color:var(--encre-douce);max-width:32em}
+.coord{margin:36px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 36px}
+.coord .large{grid-column:1 / -1}
+.coord h3{font-family:var(--texte);font-size:16px;font-weight:700;color:var(--noyer);margin-bottom:4px}
+.coord a{text-decoration-color:var(--noyer);text-underline-offset:4px}
+.coord .gros{font-family:var(--titre);font-weight:600;font-size:28px;line-height:1.1}
+.jours{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 16px;margin:0}
+.jours dt{color:var(--encre-douce)}
+.jours dd{margin:0}
+
+/* Pied */
+.pied{background:var(--noyer-nuit);color:var(--clair-doux);padding-block:72px 32px;font-size:16px}
+.pied .wrap{display:grid;grid-template-columns:minmax(0,5fr) repeat(2,minmax(0,3fr));gap:40px}
+.pied .marque{font-family:var(--titre);font-weight:600;font-size:28px;line-height:1.1;color:var(--clair);margin-bottom:10px}
+.pied h3{font-family:var(--texte);font-size:16px;font-weight:700;color:var(--clair);margin-bottom:12px}
+.pied a{color:var(--clair);text-decoration-color:var(--miel);text-underline-offset:4px}
+.pied p + p{margin-top:6px}
+.proposition{grid-column:1 / -1;margin-top:36px;padding-top:22px;border-top:1px solid #4A3324;font-size:16px;color:#A08B78}
+
+.js .apparait{opacity:0;translate:0 28px;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1)}
+.js .apparait.vu{opacity:1;translate:0 0}
+
+@media (max-width:980px){
+  .nav a:not(.btn){display:none}
+  .hero-grille{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .hero-tete,.hero-corps,.hero-photo{grid-column:1;grid-row:auto}
+  .hero-tete{padding-top:8px}
+  .hero-photo{margin-top:28px;margin-right:22px}
+  .faits ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .panneau{grid-template-columns:minmax(0,1fr)}
+  .panneau-photo{margin:0}
+  .panneau-photo .cadre{border-radius:20px}
+  .panneau-photo img{min-height:0;height:auto;aspect-ratio:4/3}
+  .methode-tete,.reals-tete,.avis .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .reals-tete p{justify-self:start}
+  .etapes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .planche{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .r1{grid-column:1 / -1;grid-row:auto}
+  .r1 img{aspect-ratio:4/3.4}
+  .r2,.r3,.r4,.r5{grid-column:auto}
+  .r3{margin-top:0 !important}
+  .contact-photo{width:min(460px,100%)}
+  .pied .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  .nav .long{display:none}
+  .nav .court{display:inline}
+  .logo small,.logo .sceau{display:none}
+  .logo b{font-size:20px}
+  .top .wrap{gap:12px 16px}
+  .pastille{width:104px;height:104px;right:-16px;top:-16px}
+  .pastille strong{font-size:30px}
+  .pastille span:not(.etoiles){display:none}
+  .hero-photo{margin-right:14px}
+  .hero-corps p{font-size:18px}
+  .grille-metiers{grid-template-columns:minmax(0,1fr)}
+  .etapes{grid-template-columns:minmax(0,1fr)}
+  .etapes li:nth-child(even){translate:none}
+  .planche{grid-template-columns:minmax(0,1fr)}
+  .r4{width:min(300px,86%)}
+  .coord{grid-template-columns:minmax(0,1fr)}
+  .etiquette{left:12px;bottom:12px;max-width:calc(100% - 24px)}
+}
+@media (max-width:460px){
+  .faits ul{grid-template-columns:minmax(0,1fr);gap:16px}
+}
+@media (max-width:420px){
+  .actions .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .apparait{opacity:1;translate:none;transition:none}
+  .btn,.pastille{transition:none}
+  .btn:hover{transform:none}
+}
+</style>
+</head>
+<body id="haut">
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#haut"><span class="sceau" aria-hidden="true">B</span><span><b>Béthune Concept Rénov</b><small>Rénovation intérieur extérieur</small></span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#metiers">Métiers</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-plein" href="tel:+33762829774"><span class="long">07 62 82 97 74</span><span class="court">Appeler</span></a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grille">
+    <div class="hero-tete">
+      <p class="situ">Entreprise de rénovation à Béthune</p>
+      <h1>Donnez vie à vos <em>envies</em>.</h1>
+    </div>
+    <figure class="hero-photo">
+      <div class="cadre">
+        <img src="assets/bethune-concept-renov-bethune/facade-renovee-parement-pierre-bardage-bois.webp" width="1600" height="1200" alt="Maison de plain-pied rénovée : façade en parement pierre claire, panneau de bardage bois autour d'une fenêtre, baie coulissante, pelouse au premier plan">
+      </div>
+      <figcaption class="etiquette">Parement pierre et bardage bois</figcaption>
+      <a class="pastille" href="https://www.google.com/maps/place/B%C3%A9thune+Concept+R%C3%A9nov/@50.5240182,2.6567905,17z/data=!3m1!4b1!4m6!3m5!1s0x8fa41ae2d5aaf377:0xf6da2c71cf5c914c!8m2!3d50.5240182!4d2.6567905!16s%2Fg%2F11sjdxbcmb" target="_blank" rel="noopener" aria-label="Note Google : 5,0 sur 5, 20 avis"><strong>5,0</strong><span class="etoiles" aria-hidden="true">★★★★★</span><span>20 avis Google</span></a>
+    </figure>
+    <div class="hero-corps">
+      <p>Cuisine, salle de bain, aménagement, isolation, menuiserie, dépannage divers : Béthune Concept Rénov rénove l'intérieur comme l'extérieur, chez les particuliers et dans les locaux professionnels.</p>
+      <div class="actions">
+        <a class="btn btn-plein" href="tel:+33762829774">Appeler le 07 62 82 97 74</a>
+        <a class="btn btn-contour" href="mailto:concept.renov.bethune@gmail.com?subject=Mon%20projet%20de%20r%C3%A9novation">Décrire mon projet par mail</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faits" aria-label="En bref">
+  <div class="wrap">
+    <ul>
+      <li><strong>Rénovation</strong>Intérieur et extérieur</li>
+      <li><strong>Béthune</strong>et le secteur béthunois</li>
+      <li><strong>Particuliers et pros</strong>Maisons, locaux, hangars</li>
+      <li><strong>Lundi au vendredi</strong>8h00 à 18h00</li>
+    </ul>
+  </div>
+</section>
+
+<section class="metiers" id="metiers">
+  <div class="wrap">
+    <div class="panneau">
+      <div>
+        <h2>Ce que l'équipe rénove.</h2>
+        <p class="intro">Du sol au plafond, de la salle de bain aux combles, et jusqu'à la façade.</p>
+        <ul class="grille-metiers">
+          <li><h3>Cuisine</h3><p>Meubles, îlot, plans de travail et crédences.</p></li>
+          <li><h3>Salle de bain</h3><p>Dépose de l'ancienne salle de bain, réfection du sol, nouveaux équipements sanitaires, peinture et finitions.</p></li>
+          <li><h3>Isolation</h3><p>Murs, plafonds et combles : tout ce qui laisse filer la chaleur.</p></li>
+          <li><h3>Aménagement</h3><p>Pose de placo, enduits, mise en peinture, aménagement de combles, cages d'escalier remises à neuf.</p></li>
+          <li><h3>Menuiserie</h3><p>Habillages en tasseaux de bois, bardage, portes et entrées.</p></li>
+          <li><h3>Dépannage divers</h3><p>Les petits travaux aussi, à Béthune et autour.</p></li>
+        </ul>
+      </div>
+      <figure class="panneau-photo apparait">
+        <div class="cadre">
+          <img src="assets/bethune-concept-renov-bethune/cuisine-ilot-noir-plan-bois.webp" width="1200" height="1600" loading="lazy" alt="Cuisine ouverte aux meubles noirs, îlot noir avec plan de travail en bois et plaque de cuisson">
+        </div>
+        <figcaption class="etiquette">Cuisine, îlot noir et plan bois</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="methode">
+  <div class="wrap">
+    <div class="methode-tete">
+      <h2>Un chantier, ça se prépare.</h2>
+      <p>Une rénovation réussie commence bien avant le premier coup de marteau. Avant chaque chantier, l'équipe prend le temps de :</p>
+    </div>
+    <ol class="etapes">
+      <li><h3>Échanger</h3><p>avec vous pour comprendre vos envies et vos besoins.</p></li>
+      <li><h3>Étudier</h3><p>les contraintes techniques de votre habitation.</p></li>
+      <li><h3>Conseiller</h3><p>sur les matériaux les plus adaptés à votre projet et à votre budget.</p></li>
+      <li><h3>Planifier</h3><p>chaque étape, pour un chantier organisé, dans le respect des délais.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="reals" id="realisations">
+  <div class="wrap">
+    <div class="reals-tete">
+      <h2>Des pièces transformées.</h2>
+      <p>Chambres, cuisines, salles de bain, entrées : des réalisations publiées par l'entreprise sur sa fiche Google.</p>
+    </div>
+    <div class="planche">
+      <figure class="r1 apparait">
+        <img src="assets/bethune-concept-renov-bethune/chambre-tete-de-lit-tasseaux-bois.webp" width="1200" height="1600" loading="lazy" alt="Chambre avec une grande tête de lit en tasseaux de bois verticaux jusqu'au plafond, mur vert d'eau">
+        <figcaption class="etiquette">Tête de lit en tasseaux de bois</figcaption>
+      </figure>
+      <figure class="r2 apparait">
+        <img src="assets/bethune-concept-renov-bethune/salle-de-bain-verriere-carreaux-ciment.webp" width="1200" height="1600" loading="lazy" alt="Salle de bain avec baignoire fermée par une verrière noire et sol en carreaux de ciment noir et blanc">
+        <figcaption class="dessous">Salle de bain : verrière noire et carreaux de ciment.</figcaption>
+      </figure>
+      <figure class="r3 apparait">
+        <img src="assets/bethune-concept-renov-bethune/douche-italienne-carrelage-anthracite.webp" width="1200" height="1600" loading="lazy" alt="Douche en niche avec colonne inox, carrelage effet pierre et sol anthracite">
+        <figcaption class="dessous">Douche en niche, carrelage effet pierre.</figcaption>
+      </figure>
+      <figure class="r4 apparait">
+        <img src="assets/bethune-concept-renov-bethune/entree-bardage-bois-porte-chene.webp" width="1200" height="1600" loading="lazy" alt="Sas d'entrée en bardage bois clair avec porte en chêne à petits carreaux">
+        <figcaption>Sas d'entrée en bardage bois</figcaption>
+      </figure>
+      <figure class="r5 apparait">
+        <img src="assets/bethune-concept-renov-bethune/chambre-mur-bleu-nuit-porte-fenetre.webp" width="1600" height="1200" loading="lazy" alt="Pièce lumineuse avec un mur bleu nuit autour d'une porte-fenêtre blanche et porte coulissante en bois clair">
+        <figcaption class="etiquette">Mur bleu nuit, porte coulissante bois</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="avis">
+  <div class="wrap">
+    <div>
+      <p class="score">5,0</p>
+      <p class="score-legende"><span class="etoiles" aria-hidden="true">★★★★★</span>sur 5, d'après <a href="https://www.google.com/maps/place/B%C3%A9thune+Concept+R%C3%A9nov/@50.5240182,2.6567905,17z/data=!3m1!4b1!4m6!3m5!1s0x8fa41ae2d5aaf377:0xf6da2c71cf5c914c!8m2!3d50.5240182!4d2.6567905!16s%2Fg%2F11sjdxbcmb" target="_blank" rel="noopener">20 avis sur Google</a></p>
+    </div>
+    <div class="zone">
+      <h2>À Béthune et dans le secteur béthunois.</h2>
+      <p>Des chantiers chez les particuliers comme chez les professionnels, par exemple la rénovation intérieure d'un hangar : isolation des murs et du plafond, enduits.</p>
+      <ul class="villes">
+        <li>Béthune</li><li>Gonnehem</li><li>Fouquières-lès-Béthune</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <figure class="contact-photo apparait">
+      <div class="cadre">
+        <img src="assets/bethune-concept-renov-bethune/entree-angle-tasseaux-bois-mur-gris.webp" width="1200" height="1600" loading="lazy" alt="Angle d'entrée habillé de tasseaux de bois, murs gris anthracite et taupe, grand yucca en pot">
+      </div>
+    </figure>
+    <div class="contact-texte">
+      <h2>Parlez-nous de votre projet.</h2>
+      <p class="intro">Un appel ou un mail pour échanger sur vos envies, du lundi au vendredi de 8h00 à 18h00.</p>
+      <div class="actions">
+        <a class="btn btn-plein" href="tel:+33762829774">Appeler le 07 62 82 97 74</a>
+        <a class="btn btn-contour" href="mailto:concept.renov.bethune@gmail.com?subject=Mon%20projet%20de%20r%C3%A9novation">Écrire un mail</a>
+      </div>
+      <div class="coord">
+        <div><h3>Téléphone</h3><a class="gros" href="tel:+33762829774">07 62 82 97 74</a></div>
+        <div><h3>Horaires</h3><dl class="jours"><dt>Lundi au vendredi</dt><dd>8h00 à 18h00</dd><dt>Samedi, dimanche</dt><dd>Fermé</dd></dl></div>
+        <div><h3>Où</h3><p>Béthune et secteur béthunois</p></div>
+        <div><h3>Ailleurs</h3><p><a href="https://www.facebook.com/conceptrenovbethune/" target="_blank" rel="noopener">Page Facebook</a>, <a href="https://www.google.com/maps/place/B%C3%A9thune+Concept+R%C3%A9nov/@50.5240182,2.6567905,17z/data=!3m1!4b1!4m6!3m5!1s0x8fa41ae2d5aaf377:0xf6da2c71cf5c914c!8m2!3d50.5240182!4d2.6567905!16s%2Fg%2F11sjdxbcmb" target="_blank" rel="noopener">fiche Google</a></p></div>
+        <div class="large"><h3>Mail</h3><a class="mail" href="mailto:concept.renov.bethune@gmail.com">concept.renov.bethune@gmail.com</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="pied">
+  <div class="wrap">
+    <div>
+      <p class="marque">Béthune Concept Rénov</p>
+      <p>Entreprise de rénovation intérieur extérieur. Cuisine, salle de bain, aménagement, isolation, menuiserie, dépannage divers.</p>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <p><a href="tel:+33762829774">07 62 82 97 74</a></p>
+      <p><a class="mail" href="mailto:concept.renov.bethune@gmail.com">concept.renov.bethune@gmail.com</a></p>
+      <p>Béthune</p>
+    </div>
+    <div>
+      <h3>Horaires</h3>
+      <p>Lundi au vendredi, 8h00 à 18h00</p>
+      <p>Samedi et dimanche, fermé</p>
+    </div>
+    <p class="proposition">Proposition de Nicolas Masset pour Béthune Concept Rénov</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.apparait');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vu')});return}
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

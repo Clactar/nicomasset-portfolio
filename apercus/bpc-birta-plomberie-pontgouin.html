@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>BPC, Birta Plomberie Chauffage à Pontgouin</title>
+<meta name="description" content="BPC Plomberie Chauffage, 1 avenue de la Gare à Pontgouin : chaudières, pompes à chaleur, climatisation, salles de bain, dépannage. 02 37 37 49 71.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23172338'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='36' fill='%2378C0DA'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fond:#E5E9EE; --fond-2:#DAE0E7; --carte:#F4F6F8; --encre:#172338; --doux:#4A5668; --filet:#C6CFDA;
+  --marine:#172338; --marine-2:#22324C; --cyan:#2B7A99; --cyan-pro:#21627C; --cyan-clair:#8CC8DD; --sur-marine:#C8D3E0;
+  --titre:'Red Hat Display', 'Trebuchet MS', sans-serif; --texte:'Spectral', Georgia, serif;
+  --ombre:0 30px 60px -34px rgba(23,35,56,.55);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--fond);color:var(--encre);font-family:var(--texte);font-size:19px;line-height:1.65}
+::selection{background:var(--cyan);color:#F4F6F8}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.cadre{width:min(1200px, 100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:var(--titre);font-weight:600;line-height:1.04;letter-spacing:-.022em;text-wrap:balance}
+p{text-wrap:pretty}
+
+/* En-tête */
+.entete{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0 26px}
+.marque{display:flex;align-items:center;gap:14px;text-decoration:none;font-family:var(--titre)}
+.marque i{display:grid;place-items:center;height:44px;padding:0 12px;border-radius:12px;background:var(--marine);color:var(--cyan-clair);font-style:normal;font-weight:700;font-size:19px;letter-spacing:.04em}
+.marque b{font-weight:600;font-size:18px;line-height:1.15;letter-spacing:-.01em}
+.nav{display:flex;align-items:center;gap:30px;font-family:var(--titre)}
+.nav .lien{text-decoration:none;color:var(--doux);font-weight:500;font-size:17px;transition:color .2s}
+.nav .lien:hover{color:var(--cyan)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 28px;border-radius:999px;font-family:var(--titre);font-weight:600;font-size:17px;text-decoration:none;border:1.5px solid var(--cyan);transition:transform .25s cubic-bezier(.2,.7,.2,1), background-color .25s, color .25s, box-shadow .25s, border-color .25s;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-plein{background:var(--cyan);color:#F4F6F8}
+.btn-plein:hover{background:var(--cyan-pro);border-color:var(--cyan-pro);transform:translateY(-2px);box-shadow:0 18px 30px -16px rgba(33,98,124,.9)}
+.btn-contour{color:var(--cyan);background:transparent}
+.btn-contour:hover{background:var(--cyan);color:#F4F6F8;transform:translateY(-2px)}
+.sur-marine .btn-contour{color:#E7EEF5;border-color:rgba(231,238,245,.55)}
+.sur-marine .btn-contour:hover{background:#E7EEF5;color:var(--marine);border-color:#E7EEF5}
+.nav .btn{min-height:46px;padding:10px 22px;font-size:16px}
+
+/* Héros : carte marine posée, photo à droite dans la carte */
+.heros-carte{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:24px;background:var(--marine);color:var(--sur-marine);border-radius:32px;padding:22px;box-shadow:0 50px 90px -50px rgba(23,35,56,.85)}
+.heros-texte{padding:62px 24px 64px 50px;display:flex;flex-direction:column;justify-content:center}
+.lieu{font-family:var(--texte);font-style:italic;font-weight:400;font-size:19px;color:var(--cyan-clair);letter-spacing:.005em}
+h1{margin-top:18px;font-size:clamp(40px, 4.7vw, 68px);color:#F2F5F9;font-weight:600}
+h1 span{color:var(--cyan-clair)}
+.heros-texte > p:not(.lieu){margin-top:24px;font-size:20px;color:var(--sur-marine);max-width:30em}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.heros-photo{position:relative;min-height:100%}
+.heros-photo img{width:100%;height:100%;min-height:560px;object-fit:cover;object-position:50% 52%;border-radius:20px}
+.etiquette{position:absolute;left:18px;bottom:18px;max-width:calc(100% - 36px);background:rgba(244,246,248,.96);color:var(--encre);font-family:var(--titre);font-size:16px;font-weight:500;line-height:1.35;padding:9px 16px;border-radius:999px;box-shadow:0 12px 26px -16px rgba(23,35,56,.7)}
+
+/* Bandeau de faits, carte claire qui chevauche la carte marine */
+.faits{position:relative;z-index:2;list-style:none;display:grid;grid-template-columns:repeat(4, minmax(0,1fr));background:var(--carte);border-radius:22px;margin:-40px 44px 0;box-shadow:var(--ombre)}
+.faits li{padding:24px 26px}
+.faits li + li{border-left:1px solid var(--filet)}
+.faits b{display:block;font-family:var(--titre);font-weight:600;font-size:20px;line-height:1.2;letter-spacing:-.01em}
+.faits span{font-size:17px;color:var(--doux)}
+.faits a{text-decoration:none}
+.faits a:hover b{color:var(--cyan)}
+
+/* Prestations */
+.prestations{padding:130px 0 120px;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:88px;align-items:center}
+.duo{position:relative;padding:0 64px 80px 0}
+.duo .grande img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;border-radius:22px;box-shadow:var(--ombre)}
+.duo .petite{position:absolute;right:0;bottom:0;width:min(230px, 44%);border:8px solid var(--carte);border-radius:18px;box-shadow:0 30px 50px -26px rgba(23,35,56,.7);overflow:clip}
+.duo .petite img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 45%}
+.prestations h2{font-size:clamp(36px, 4.2vw, 58px)}
+.prestations .chapo{margin-top:20px;color:var(--doux);max-width:32em}
+.liste{list-style:none;margin-top:36px}
+.liste li{display:grid;grid-template-columns:minmax(0,34px) minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--filet);font-size:20px;line-height:1.45}
+.liste li:last-child{border-bottom:1px solid var(--filet)}
+.liste svg{width:24px;height:24px;margin-top:3px;color:var(--cyan)}
+.labels{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.labels span{font-family:var(--titre);font-weight:500;font-size:16px;background:var(--carte);border-radius:999px;padding:8px 16px;box-shadow:0 10px 24px -18px rgba(23,35,56,.6)}
+
+/* Section marine : installations */
+.installations{background:var(--marine);color:var(--sur-marine);padding:120px 0 130px}
+.inst-tete{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:end}
+.installations h2{font-size:clamp(36px, 4.6vw, 64px);color:#F2F5F9}
+.inst-tete p{max-width:32em}
+.frise{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr) minmax(0,1.05fr) minmax(0,.9fr);gap:28px;align-items:start;margin-top:64px}
+.frise figure{position:relative}
+.frise img{width:100%;object-fit:cover;box-shadow:0 40px 60px -34px rgba(0,0,0,.8)}
+.f1 img{aspect-ratio:4/5;border-radius:22px;object-position:50% 60%}
+.f2{margin-top:72px}
+.f2 img{aspect-ratio:3/4;border-radius:16px;object-position:50% 45%}
+.f3{margin-top:24px}
+.f3 img{aspect-ratio:4/5;border-radius:120px 120px 18px 18px;object-position:50% 35%}
+.f4{margin-top:110px}
+.f4 img{aspect-ratio:3/4;border-radius:14px;object-position:50% 60%}
+.frise .etiquette{left:12px;bottom:12px;max-width:calc(100% - 24px)}
+.reference{margin-top:80px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:56px;align-items:start;border-top:1px solid rgba(200,211,224,.18);padding-top:40px}
+.reference h3{font-size:26px;color:#F2F5F9}
+.reference p{font-size:21px;font-style:italic;color:#DCE4EE;max-width:36em}
+
+/* Note Google */
+.avis{padding:110px 0 0}
+.avis-grille{display:grid;grid-template-columns:auto minmax(0,1fr);gap:48px;align-items:center}
+.avis .chiffre{font-family:var(--titre);font-weight:600;font-size:clamp(88px, 12vw, 168px);line-height:.9;letter-spacing:-.04em;color:var(--cyan)}
+.avis .chiffre small{font-size:.3em;color:var(--doux);letter-spacing:-.01em;margin-left:6px}
+.avis p{font-size:22px;max-width:30em}
+.avis a{font-family:var(--titre);font-weight:600;font-size:17px;color:var(--cyan);text-underline-offset:4px;display:inline-block;margin-top:12px}
+
+/* Nous trouver */
+.trouver{padding:110px 0 130px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:0;align-items:center}
+.locaux{position:relative}
+.locaux img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 60%;border-radius:24px;box-shadow:var(--ombre);filter:brightness(1.12) contrast(1.02)}
+.horaires{position:relative;z-index:2;background:var(--carte);border-radius:24px;padding:44px 44px 40px;margin-left:-72px;box-shadow:0 40px 70px -36px rgba(23,35,56,.6)}
+.horaires h2{font-size:clamp(30px, 3vw, 40px)}
+.adresse{margin-top:10px;color:var(--doux)}
+.jours{list-style:none;margin-top:24px}
+.jours li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--filet);font-size:18px}
+.jours li b{font-family:var(--titre);font-weight:600;font-size:17px}
+.jours li.ferme span{color:var(--doux);font-style:italic}
+.horaires .acces{margin-top:16px;font-size:17px;color:var(--doux)}
+.horaires .actions{margin-top:24px}
+
+/* Pied */
+.pied{background:var(--marine);color:var(--sur-marine);padding:72px 0 0}
+.pied-grille{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:48px;padding-bottom:56px}
+.pied b{font-family:var(--titre);font-weight:600;font-size:24px;color:#F2F5F9}
+.pied p{margin-top:12px;max-width:26em}
+.pied h4{font-family:var(--titre);font-size:16px;font-weight:600;color:#F2F5F9;margin-bottom:12px}
+.pied ul{list-style:none}
+.pied li{padding:3px 0}
+.pied a{color:#E7EEF5;text-decoration-color:rgba(231,238,245,.35);text-underline-offset:3px}
+.pied a:hover{color:#fff}
+.pied .proposition{max-width:none;margin-top:0;border-top:1px solid rgba(200,211,224,.14);padding:18px 0;text-align:center;font-size:16px;color:#8D9AAD}
+
+/* Apparition douce des photos */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.vu{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .js .rv{opacity:1;transform:none;transition:none}
+  .btn{transition:none}
+}
+
+/* Tablette */
+@media (max-width:1080px){
+  .heros-carte{grid-template-columns:minmax(0,1fr)}
+  .heros-texte{padding:40px 24px 16px}
+  .heros-photo img{min-height:0;aspect-ratio:4/3;height:auto}
+  .faits{grid-template-columns:repeat(2, minmax(0,1fr));margin:-32px 20px 0}
+  .faits li:nth-child(3){border-left:0}
+  .faits li:nth-child(n+3){border-top:1px solid var(--filet)}
+  .prestations{grid-template-columns:minmax(0,1fr);gap:56px}
+  .duo{max-width:600px}
+  .inst-tete{grid-template-columns:minmax(0,1fr);gap:20px}
+  .frise{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .f2,.f3,.f4{margin-top:0}
+  .f2,.f4{margin-top:48px}
+  .reference{grid-template-columns:minmax(0,1fr);gap:16px}
+  .trouver{grid-template-columns:minmax(0,1fr)}
+  .horaires{margin:-56px 20px 0}
+}
+/* Téléphone */
+@media (max-width:760px){
+  body{font-size:18px}
+  .cadre{width:min(1200px, 100% - 32px)}
+  .nav .lien{display:none}
+  .entete{padding:14px 0 18px}
+  .marque b{display:none}
+  .heros-carte{padding:12px;border-radius:24px}
+  .heros-texte{padding:28px 14px 8px}
+  .heros-texte > p:not(.lieu){font-size:18px}
+  .heros-photo img{aspect-ratio:4/5;border-radius:16px;object-position:50% 55%}
+  .etiquette{left:12px;bottom:12px;max-width:calc(100% - 24px);border-radius:14px;padding:8px 12px}
+  .faits{grid-template-columns:minmax(0,1fr);margin:-24px 12px 0}
+  .faits li,.faits li + li{border-left:0}
+  .faits li + li{border-top:1px solid var(--filet)}
+  .faits li{padding:16px 20px}
+  .prestations{padding:88px 0 80px}
+  .duo{padding:0 28px 60px 0}
+  .liste li{font-size:18px}
+  .installations{padding:88px 0 96px}
+  .frise{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:40px}
+  .f2,.f4{margin-top:0}
+  .f1 img,.f2 img,.f3 img,.f4 img{aspect-ratio:4/5}
+  .f2{width:84%;margin-left:auto}
+  .f4{width:84%}
+  .reference{margin-top:56px}
+  .reference p{font-size:19px}
+  .avis{padding:88px 0 0}
+  .avis-grille{grid-template-columns:minmax(0,1fr);gap:12px}
+  .avis p{font-size:19px}
+  .trouver{padding:80px 0 96px}
+  .horaires{margin:-40px 10px 0;padding:30px 22px 28px}
+  .pied-grille{grid-template-columns:minmax(0,1fr);gap:32px}
+}
+@media (max-width:420px){
+  .actions .btn{width:100%;white-space:normal}
+  .nav .btn{padding:10px 16px}
+}
+@media (max-width:359px){
+  .nav .btn span{display:none}
+  .nav .btn{width:46px;padding:0}
+}
+</style>
+</head>
+<body>
+
+<div class="cadre">
+  <header class="entete">
+    <a class="marque" href="#haut" aria-label="BPC, Birta Plomberie Chauffage, retour en haut"><i aria-hidden="true">BPC</i><b>Birta Plomberie<br>Chauffage</b></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="lien" href="#prestations">Prestations</a>
+      <a class="lien" href="#installations">Installations</a>
+      <a class="lien" href="#trouver">Horaires</a>
+      <a class="btn btn-plein" href="tel:0237374971" aria-label="Appeler le 02 37 37 49 71"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>02 37 37 49 71</span></a>
+    </nav>
+  </header>
+</div>
+
+<main id="haut">
+  <section class="cadre heros">
+    <div class="heros-carte sur-marine">
+      <div class="heros-texte">
+        <p class="lieu">BPC, Birta Plomberie Chauffage</p>
+        <h1>Chauffage, plomberie et climatisation à <span>Pontgouin</span></h1>
+        <p>Située à Pontgouin, notre entreprise est à votre entière disposition pour l'installation et le dépannage de vos chauffages et climatisations.</p>
+        <div class="actions">
+          <a class="btn btn-plein" href="tel:0237374971">Appeler le 02 37 37 49 71</a>
+          <a class="btn btn-contour" href="#trouver">Voir les horaires</a>
+        </div>
+      </div>
+      <figure class="heros-photo">
+        <img src="assets/bpc-birta-plomberie-pontgouin/pac-mitsubishi-ecodan-module-interieur-ballon.webp" alt="Module intérieur de pompe à chaleur Mitsubishi Ecodan, ballon Thermador bleu et raccords cuivre" width="1200" height="1600" fetchpriority="high">
+        <figcaption class="etiquette">Pompe à chaleur air/eau à la place d'une chaudière gaz</figcaption>
+      </figure>
+    </div>
+    <ul class="faits">
+      <li><b>Pontgouin</b><span>1 avenue de la Gare, 28190</span></li>
+      <li><b>RGE et Qualigaz</b><span>Entreprise reconnue</span></li>
+      <li><b>Particuliers</b><span>Industries et collectivités</span></li>
+      <li><a href="https://www.google.com/maps?ftid=0x47e3efdcdc3d664d:0x74b667b519af03f8" target="_blank" rel="noopener"><b>4,8 sur 5</b><span>18 avis sur Google</span></a></li>
+    </ul>
+  </section>
+
+  <section class="cadre prestations" id="prestations">
+    <div class="duo">
+      <figure class="grande rv">
+        <img src="assets/bpc-birta-plomberie-pontgouin/chaudiere-murale-gaz-raccordement-cuivre.webp" alt="Chaudière murale à écran noir, raccordements cuivre neufs et vase d'expansion rouge" width="1200" height="1600" loading="lazy">
+      </figure>
+      <figure class="petite rv">
+        <img src="assets/bpc-birta-plomberie-pontgouin/chauffe-eau-thermodynamique-pose.webp" alt="Chauffe-eau thermodynamique blanc et noir posé dans l'angle d'une pièce" width="1200" height="1600" loading="lazy">
+      </figure>
+    </div>
+    <div>
+      <h2>Une entreprise du bâtiment, de la chaudière à la salle de bain</h2>
+      <p class="chapo">BPC Plomberie Chauffage réalise&nbsp;:</p>
+      <ul class="liste">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>La création de salles de bain clé en main</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Le remplacement de chaudières gaz, fioul et électriques</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>La création d'un chauffage central, avec plancher chauffant ou radiateurs</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Le remplacement de ballons d'eau chaude sanitaire</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Le dépannage de plomberie et de chauffage</span></li>
+      </ul>
+      <div class="labels"><span>Pour les particuliers, industries et collectivités</span><span>Entreprise reconnue RGE et Qualigaz</span></div>
+    </div>
+  </section>
+
+  <section class="installations sur-marine" id="installations">
+    <div class="cadre">
+      <div class="inst-tete">
+        <h2>Pompes à chaleur, chaudières, climatisation</h2>
+        <p>Pompes à chaleur air/eau en remplacement de chaudières gaz ou fioul, chaudières à condensation, climatiseurs muraux, chauffe-eau et adoucisseurs. Marques posées&nbsp;: Mitsubishi Ecodan, Panasonic, Viessmann, Thermador.</p>
+      </div>
+      <div class="frise">
+        <figure class="f1 rv">
+          <img src="assets/bpc-birta-plomberie-pontgouin/pac-unite-exterieure-remplacement-chaudiere-gaz.webp" alt="Unité extérieure de pompe à chaleur posée sur plots contre un mur crépi" width="1200" height="1600" loading="lazy">
+          <figcaption class="etiquette">Unité extérieure de pompe à chaleur</figcaption>
+        </figure>
+        <figure class="f2 rv">
+          <img src="assets/bpc-birta-plomberie-pontgouin/chaudiere-sol-condensation-sous-sol.webp" alt="Chaudière au sol blanche à bandeau noir dans un sous-sol en parpaings" width="1197" height="1600" loading="lazy">
+          <figcaption class="etiquette">Chaudière au sol</figcaption>
+        </figure>
+        <figure class="f3 rv">
+          <img src="assets/bpc-birta-plomberie-pontgouin/pac-panasonic-module-hydraulique-sol-bois.webp" alt="Module hydraulique de pompe à chaleur Panasonic et ballon tampon, tuyaux isolés au mur" width="1197" height="1600" loading="lazy">
+          <figcaption class="etiquette">Module Panasonic</figcaption>
+        </figure>
+        <figure class="f4 rv">
+          <img src="assets/bpc-birta-plomberie-pontgouin/climatiseur-mural-au-dessus-porte.webp" alt="Climatiseur mural blanc posé au-dessus d'une porte grise" width="1200" height="1600" loading="lazy">
+          <figcaption class="etiquette">Climatisation</figcaption>
+        </figure>
+      </div>
+      <div class="reference">
+        <h3>Jusqu'à quinze unités intérieures</h3>
+        <p>Climatisation d'une maison médicalisée pour ses résidents&nbsp;: un mini DRV Panasonic de 10 CV et quinze unités intérieures.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cadre avis">
+    <div class="avis-grille">
+      <p class="chiffre">4,8<small>/5</small></p>
+      <div>
+        <p>La note de BPC, Birta Plomberie Chauffage sur sa fiche Google, sur 18 avis de clients.</p>
+        <a href="https://www.google.com/maps?ftid=0x47e3efdcdc3d664d:0x74b667b519af03f8" target="_blank" rel="noopener">Lire les avis sur Google</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cadre trouver" id="trouver">
+    <figure class="locaux rv">
+      <img src="assets/bpc-birta-plomberie-pontgouin/locaux-bpc-avenue-de-la-gare-pontgouin.webp" alt="Le bâtiment de BPC, avenue de la Gare à Pontgouin&nbsp;: bardage brun, logo BPC et porte sectionnelle" width="1600" height="1063" loading="lazy">
+      <figcaption class="etiquette">Les locaux, avenue de la Gare</figcaption>
+    </figure>
+    <div class="horaires">
+      <h2>Nous trouver</h2>
+      <p class="adresse">1 avenue de la Gare, 28190 Pontgouin</p>
+      <ul class="jours">
+        <li><b>Lundi</b><span>8h15 à 17h00</span></li>
+        <li><b>Mardi</b><span>8h15 à 17h00</span></li>
+        <li><b>Mercredi</b><span>8h00 à 12h00</span></li>
+        <li><b>Jeudi</b><span>8h15 à 17h00</span></li>
+        <li><b>Vendredi</b><span>8h15 à 16h00</span></li>
+        <li class="ferme"><b>Samedi, dimanche</b><span>fermé</span></li>
+      </ul>
+      <p class="acces">Parking accessible en fauteuil roulant.</p>
+      <div class="actions">
+        <a class="btn btn-plein" href="tel:0237374971">Appeler</a>
+        <a class="btn btn-contour" href="mailto:bpc.sarl@gmail.com">Écrire un mail</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="cadre pied-grille">
+    <div>
+      <b>BPC, Birta Plomberie Chauffage</b>
+      <p>Plomberie, chauffage et climatisation à Pontgouin, pour les particuliers, industries et collectivités.</p>
+    </div>
+    <div>
+      <h4>Coordonnées</h4>
+      <ul>
+        <li><a href="tel:0237374971">02 37 37 49 71</a></li>
+        <li><a href="mailto:bpc.sarl@gmail.com">bpc.sarl@gmail.com</a></li>
+        <li>1 avenue de la Gare, 28190 Pontgouin</li>
+        <li><a href="https://www.facebook.com/BirtaPlomberieChauffage" target="_blank" rel="noopener">Page Facebook</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Horaires</h4>
+      <ul>
+        <li>Lundi, mardi, jeudi&nbsp;: 8h15 à 17h00</li>
+        <li>Mercredi&nbsp;: 8h00 à 12h00</li>
+        <li>Vendredi&nbsp;: 8h15 à 16h00</li>
+        <li>Samedi et dimanche&nbsp;: fermé</li>
+      </ul>
+    </div>
+  </div>
+  <p class="proposition">Proposition de Nicolas Masset pour BPC, Birta Plomberie Chauffage</p>
+</footer>
+
+<script>
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>

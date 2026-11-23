@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ambiance Création, rénovation et décoration à Vierzon</title>
+<meta name="description" content="Ambiance Création à Vierzon : isolation, plaque de plâtre, peinture, revêtement des sols et murs, ravalement. 06 31 72 64 19.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%236E2B2B'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='38' fill='%23F3EDE6'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --creme:#F3EDE6; --creme-fonce:#EAE1D7; --papier:#FBF8F4; --bordeaux:#6E2B2B; --bordeaux-pro:#4F1E1F; --nuit:#2A1A1A;
+  --encre:#2B2222; --doux:#625654; --filet:#DCCFC3;
+  --titre:'Cormorant Garamond', Georgia, serif; --texte:'Work Sans', 'Trebuchet MS', sans-serif;
+  --ombre:0 30px 60px -34px rgba(58,22,22,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--creme);color:var(--encre);font-family:var(--texte);font-size:17px;line-height:1.65}
+::selection{background:var(--bordeaux);color:var(--creme)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--bordeaux);outline-offset:3px;border-radius:6px}
+.cadre{width:min(1200px, 100% - 48px);margin-inline:auto}
+h1,h2,h3,.faits b,.tel,.marque,.pied b{font-variant-numeric:lining-nums}
+h1,h2,h3{font-family:var(--titre);font-weight:600;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+p{text-wrap:pretty}
+
+.entete{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 0}
+.marque{text-decoration:none;font-family:var(--titre);font-weight:600;font-size:30px;line-height:1;color:var(--bordeaux)}
+.marque small{display:block;font-family:var(--texte);font-weight:400;font-size:16px;color:var(--doux);margin-top:6px}
+.nav{display:flex;align-items:center;gap:30px}
+.nav a.lien{text-decoration:none;color:var(--doux);font-weight:500;transition:color .2s}
+.nav a.lien:hover{color:var(--bordeaux)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid var(--bordeaux);transition:transform .25s cubic-bezier(.2,.7,.2,1), background-color .25s, color .25s, box-shadow .25s}
+.btn-plein{background:var(--bordeaux);color:var(--creme)}
+.btn-plein:hover{transform:translateY(-2px);box-shadow:0 16px 30px -16px rgba(110,43,43,.75)}
+.btn-contour{color:var(--bordeaux);background:transparent}
+.btn-contour:hover{background:var(--bordeaux);color:var(--creme);transform:translateY(-2px)}
+.btn svg{width:18px;height:18px;flex:none}
+.nav .btn{min-height:46px;padding:10px 22px}
+
+/* Héros */
+.heros{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"titre photo" "texte photo";column-gap:72px;padding:48px 0 96px;align-items:center}
+.heros-titre{grid-area:titre;align-self:end}
+.heros-texte{grid-area:texte;align-self:start}
+.chapeau{color:var(--bordeaux);font-weight:500;margin-bottom:20px}
+h1{font-size:clamp(44px, 6.6vw, 92px)}
+h1 em{font-style:italic;color:var(--bordeaux);font-weight:500}
+.heros-texte p{margin-top:28px;max-width:31em;color:var(--doux);font-size:18px}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.heros-photo{grid-area:photo;display:flex;justify-content:center;padding:24px 0}
+.polaroid{position:relative;background:var(--papier);padding:18px 18px 22px;border-radius:4px;transform:rotate(2deg);box-shadow:0 40px 70px -40px rgba(58,22,22,.55), 0 2px 6px rgba(58,22,22,.06);width:min(560px, 100%)}
+.polaroid .vue{position:relative;border-radius:2px;overflow:hidden}
+.polaroid img{width:100%;aspect-ratio:4/3.1;object-fit:cover;object-position:28% 50%}
+.polaroid figcaption{font-family:var(--titre);font-style:italic;font-weight:500;font-size:22px;color:var(--doux);padding-top:16px;line-height:1.25}
+.pastille{position:absolute;left:14px;top:14px;background:rgba(251,248,244,.95);color:var(--bordeaux);font-weight:500;font-size:16px;padding:7px 14px;border-radius:999px;box-shadow:0 8px 20px -12px rgba(58,22,22,.6)}
+
+/* Faits */
+.faits{background:var(--creme-fonce)}
+.faits ul{list-style:none;display:grid;grid-template-columns:repeat(4, minmax(0,1fr))}
+.faits li{padding:34px 28px;border-left:1px solid var(--filet)}
+.faits li:first-child{border-left:0;padding-left:0}
+.faits b{display:block;font-family:var(--titre);font-weight:600;font-size:30px;line-height:1.1;color:var(--bordeaux)}
+.faits span{font-size:16px;color:var(--doux)}
+
+/* Métiers */
+.metiers{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:80px;padding:130px 0;align-items:center}
+.metiers h2{font-size:clamp(34px, 4.4vw, 60px);max-width:11em}
+.metiers .intro{margin-top:20px;color:var(--doux);max-width:32em}
+.liste{list-style:none;margin-top:44px;border-top:1px solid var(--filet)}
+.liste li{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:18px 0;border-bottom:1px solid var(--filet)}
+.liste b{font-family:var(--titre);font-weight:500;font-size:clamp(26px, 2.8vw, 38px);line-height:1.15}
+.liste span{color:var(--doux);font-size:16px;text-align:right}
+.metiers-photo{position:relative}
+.metiers-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:200px 200px 18px 18px;box-shadow:var(--ombre)}
+.metiers-photo .pastille{top:auto;bottom:18px;left:18px}
+
+/* Réalisations : planche */
+.planche{background:var(--bordeaux);color:var(--creme);padding:120px 0 130px;border-radius:36px}
+.planche-tete{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:64px}
+.planche h2{font-size:clamp(34px, 4.6vw, 64px);color:#FBF3EC}
+.planche-tete p{color:#E6CFC8;max-width:30em}
+.tirages{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:40px 30px}
+.tirage{background:var(--papier);padding:12px 12px 14px;border-radius:3px;width:min(258px, 100%);box-shadow:0 30px 50px -28px rgba(20,6,6,.75)}
+.tirage img{width:100%;object-fit:cover;border-radius:2px}
+.tirage figcaption{font-family:var(--titre);font-style:italic;font-weight:500;font-size:20px;line-height:1.2;color:var(--doux);padding-top:12px}
+.t1{transform:rotate(-3deg);margin-top:18px}
+.t1 img{aspect-ratio:3/4}
+.t2{transform:rotate(2deg);width:min(300px, 100%)}
+.t2 img{aspect-ratio:4/3}
+.t3{transform:rotate(-1.5deg);margin-top:48px}
+.t3 img{aspect-ratio:3/4}
+.t4{transform:rotate(2.5deg);margin-top:6px}
+.t4 img{aspect-ratio:3/4}
+.t5{transform:rotate(1.5deg);width:min(300px, 100%);margin-top:-10px}
+.t5 img{aspect-ratio:4/3}
+.t6{transform:rotate(-2deg);margin-top:30px}
+.t6 img{aspect-ratio:3/4}
+.t7{transform:rotate(2deg);width:min(300px, 100%);margin-top:4px}
+.t7 img{aspect-ratio:4/3}
+
+/* L'entreprise */
+.entreprise{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:72px;align-items:center;padding:130px 0}
+.entreprise figure{position:relative}
+.entreprise img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 42%;border-radius:20px;box-shadow:var(--ombre)}
+.entreprise .pastille{top:auto;bottom:18px;left:18px}
+.entreprise h2{font-size:clamp(32px, 4vw, 54px)}
+.entreprise p{margin-top:20px;color:var(--doux)}
+.citation{margin-top:28px;font-family:var(--titre);font-style:italic;font-weight:500;font-size:clamp(24px, 2.4vw, 30px);line-height:1.25;color:var(--bordeaux)}
+
+/* Contact */
+.contact{padding:0 0 130px}
+.contact-carte{background:var(--papier);border-radius:28px;padding:64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;box-shadow:0 40px 80px -50px rgba(58,22,22,.45)}
+.contact h2{font-size:clamp(32px, 4vw, 54px)}
+.contact .intro{margin-top:16px;color:var(--doux)}
+.tel{display:inline-block;margin-top:30px;font-family:var(--titre);font-weight:600;font-size:clamp(36px, 4.4vw, 56px);color:var(--bordeaux);text-decoration:none;white-space:nowrap;border-bottom:2px solid rgba(110,43,43,.25);transition:border-color .25s}
+.tel:hover{border-color:var(--bordeaux)}
+.coord{list-style:none;margin-top:28px;display:grid;gap:12px}
+.coord li{display:grid;grid-template-columns:100px minmax(0,1fr);gap:16px}
+.coord span{color:var(--doux);font-size:16px}
+.coord a{overflow-wrap:anywhere;text-underline-offset:4px;text-decoration-color:rgba(110,43,43,.35)}
+.horaires h3{font-size:34px;margin-bottom:14px}
+.horaires table{width:100%;border-collapse:collapse}
+.horaires td{padding:12px 0;border-bottom:1px solid var(--filet)}
+.horaires td:last-child{text-align:right;white-space:nowrap}
+.horaires .ferme td{color:var(--doux)}
+.horaires .note{margin-top:22px;font-size:16px;color:var(--doux)}
+.horaires .note a{color:var(--bordeaux);text-underline-offset:4px}
+
+.pied{background:var(--nuit);color:#C9B9B4;padding:68px 0 0}
+.pied-grille{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:48px;padding-bottom:56px}
+.pied b{display:block;font-family:var(--titre);font-weight:600;color:#F6EDE6;font-size:30px;margin-bottom:8px}
+.pied h4{font-weight:600;font-size:16px;color:#F6EDE6;margin-bottom:12px}
+.pied p,.pied li{font-size:16px;line-height:1.7}
+.pied ul{list-style:none}
+.pied a{text-underline-offset:4px;text-decoration-color:rgba(201,185,180,.4)}
+.proposition{border-top:1px solid rgba(201,185,180,.16);padding:18px 0;text-align:center;font-size:16px;color:#94817C}
+
+.js .rv{opacity:0;translate:0 22px;transition:opacity .9s ease, translate .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.vu{opacity:1;translate:0 0}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;translate:none;transition:none}
+  .btn{transition:none}
+}
+
+@media (max-width: 1000px){
+  .faits ul{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .faits li:nth-child(3){border-left:0;padding-left:0}
+  .faits li{padding:24px 20px}
+  .planche-tete{grid-template-columns:minmax(0,1fr);gap:16px}
+}
+@media (max-width: 900px){
+  .nav a.lien{display:none}
+  .heros{grid-template-columns:minmax(0,1fr);grid-template-areas:"titre" "photo" "texte";padding:20px 0 72px}
+  .heros-photo{padding:28px 10px 6px}
+  .polaroid{width:min(560px, 94%)}
+  .metiers,.entreprise{grid-template-columns:minmax(0,1fr);gap:48px;padding:90px 0}
+  .metiers-photo{width:min(420px, 100%);justify-self:center}
+  .contact-carte{grid-template-columns:minmax(0,1fr);padding:40px 28px;gap:44px}
+  .pied-grille{grid-template-columns:minmax(0,1fr);gap:30px}
+  .planche{padding:84px 0 96px;border-radius:24px}
+  .tirages{gap:26px 18px}
+}
+@media (max-width: 560px){
+  .cadre{width:min(1200px, 100% - 36px)}
+  .marque{font-size:26px}
+  .marque small{display:none}
+  .faits li{padding:20px 12px 20px 16px}
+  .faits b{font-size:26px}
+  .tirage{width:calc(50% - 10px);padding:8px 8px 10px}
+  .t2,.t5,.t7{width:calc(50% - 10px)}
+  .tirage figcaption{font-size:17px;padding-top:8px}
+  .t1,.t3,.t4,.t5,.t6,.t7{margin-top:0}
+  .liste li{flex-direction:column;gap:2px}
+  .liste span{text-align:left}
+  .coord li{grid-template-columns:minmax(0,1fr);gap:0}
+  .contact-carte{padding:32px 20px}
+}
+@media (max-width: 420px){
+  .actions .btn{width:100%}
+  .nav .btn{padding:10px 16px}
+  .tel{font-size:32px}
+  .faits b{font-size:22px}
+}
+@media (max-width: 360px){
+  .nav .btn .num{display:none}
+}
+</style>
+</head>
+<body>
+<header class="cadre entete">
+  <a class="marque" href="#haut">Ambiance Création<small>Conseils et conception de votre intérieur</small></a>
+  <nav class="nav" aria-label="Sections">
+    <a class="lien" href="#metiers">Métiers</a>
+    <a class="lien" href="#realisations">Réalisations</a>
+    <a class="lien" href="#contact">Horaires</a>
+    <a class="btn btn-plein" href="tel:0631726419"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="num">Appeler</span></a>
+  </nav>
+</header>
+
+<main id="haut">
+  <section class="cadre heros">
+    <div class="heros-titre">
+      <p class="chapeau">Rénovation et décoration à Vierzon</p>
+      <h1>Conseils et conception de votre <em>intérieur</em>.</h1>
+    </div>
+    <div class="heros-photo">
+      <figure class="polaroid rv">
+        <div class="vue">
+          <img src="assets/ambiance-creation-vierzon/porte-coulissante-decor-arabesques-poutre.webp" alt="Chambre sous combles, porte coulissante habillée d’un papier peint à arabesques" width="960" height="720" fetchpriority="high">
+          <span class="pastille">Chambre sous combles</span>
+        </div>
+        <figcaption>Porte coulissante habillée de papier peint.</figcaption>
+      </figure>
+    </div>
+    <div class="heros-texte">
+      <p>Isolation, plaque de plâtre, peinture, revêtement des sols et murs, ravalement&nbsp;: Ambiance Création rénove et décore votre maison, de la cloison au papier peint.</p>
+      <div class="actions">
+        <a class="btn btn-plein" href="tel:0631726419"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>06 31 72 64 19</a>
+        <a class="btn btn-contour" href="#realisations">Voir nos réalisations</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="faits">
+    <ul class="cadre">
+      <li><b>Vierzon</b><span>30 rue Jules Louis Breton</span></li>
+      <li><b>Rénovation</b><span>et décoration intérieure</span></li>
+      <li><b>4,8 sur 5</b><span>sur Google, 22 avis</span></li>
+      <li><b>9h00 à 18h00</b><span>du lundi au vendredi</span></li>
+    </ul>
+  </div>
+
+  <section class="cadre metiers" id="metiers">
+    <div>
+      <h2>De la cloison jusqu’au décor.</h2>
+      <p class="intro">Forte d’une expérience de plusieurs années, Ambiance Création réunit la rénovation et la décoration sous un même nom.</p>
+      <ul class="liste">
+        <li><b>Isolation</b><span>rénovation</span></li>
+        <li><b>Plaque de plâtre</b><span>rénovation</span></li>
+        <li><b>Peinture</b><span>décoration</span></li>
+        <li><b>Revêtement des sols et murs</b><span>décoration</span></li>
+        <li><b>Ravalement</b><span>extérieur</span></li>
+      </ul>
+    </div>
+    <figure class="metiers-photo rv">
+      <img src="assets/ambiance-creation-vierzon/papier-peint-fleurs-chambre-enfant.webp" alt="Chambre avec un mur tapissé d’un panoramique de grandes fleurs blanches et grises" width="1200" height="1600" loading="lazy">
+      <figcaption class="pastille">Panoramique à grandes fleurs</figcaption>
+    </figure>
+  </section>
+
+  <section class="planche" id="realisations">
+    <div class="cadre">
+      <div class="planche-tete">
+        <h2>Des pièces qui ont changé d’ambiance.</h2>
+        <p>Salles de bain tapissées, murs en couleur, séjour et salle à manger&nbsp;: quelques réalisations publiées sur notre page.</p>
+      </div>
+      <div class="tirages">
+        <figure class="tirage t1 rv"><img src="assets/ambiance-creation-vierzon/salle-de-bain-papier-peint-jungle-vasque.webp" alt="Salle de bain tapissée d’un panoramique jungle noir et blanc, meuble vasque bois sombre" width="508" height="677" loading="lazy"><figcaption>Panoramique jungle en salle de bain</figcaption></figure>
+        <figure class="tirage t2 rv"><img src="assets/ambiance-creation-vierzon/salle-de-bain-panoramique-jungle-baignoire.webp" alt="Baignoire et vasque devant un panoramique jungle noir et blanc" width="677" height="508" loading="lazy"><figcaption>Jusqu’au tablier de la baignoire</figcaption></figure>
+        <figure class="tirage t3 rv"><img src="assets/ambiance-creation-vierzon/douche-papier-peint-ecailles.webp" alt="Espace douche tapissé d’un motif d’écailles colorées" width="720" height="960" loading="lazy"><figcaption>Une douche en écailles</figcaption></figure>
+        <figure class="tirage t4 rv"><img src="assets/ambiance-creation-vierzon/mur-geometrique-bleu-sejour.webp" alt="Mur peint en motif géométrique bleu, bleu clair et taupe" width="720" height="960" loading="lazy" style="object-position:50% 30%"><figcaption>Un mur géométrique</figcaption></figure>
+        <figure class="tirage t5 rv"><img src="assets/ambiance-creation-vierzon/sejour-mur-bleu-cheminee.webp" alt="Séjour repeint en blanc avec un mur du fond bleu" width="960" height="720" loading="lazy"><figcaption>Séjour, mur du fond en bleu</figcaption></figure>
+        <figure class="tirage t6 rv"><img src="assets/ambiance-creation-vierzon/salle-a-manger-mur-pierre-escalier.webp" alt="Salle à manger avec mur gris foncé et escalier bois" width="768" height="1024" loading="lazy"><figcaption>Salle à manger et escalier</figcaption></figure>
+        <figure class="tirage t7 rv"><img src="assets/ambiance-creation-vierzon/ravalement-hangar-nacelle.webp" alt="Ravalement d’un bâtiment en bardage, en cours" width="960" height="720" loading="lazy"><figcaption>Ravalement d’un bâtiment</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cadre entreprise">
+    <figure class="rv">
+      <img src="assets/ambiance-creation-vierzon/camionnettes-ambiance-creation.webp" alt="Deux camionnettes blanches floquées Ambiance Création" width="1600" height="1200" loading="lazy">
+      <figcaption class="pastille">Les camionnettes d’Ambiance Création</figcaption>
+    </figure>
+    <div>
+      <h2>Une entreprise de Vierzon.</h2>
+      <p>Vous reconnaîtrez ses deux camionnettes floquées à son nom. L’entreprise est installée 30 rue Jules Louis Breton, à Vierzon, et ouverte du lundi au vendredi, de 9h00 à 18h00.</p>
+      <p class="citation">«&nbsp;Conseils et conception de votre intérieur&nbsp;», c’est écrit sur chaque camion.</p>
+      <div class="actions"><a class="btn btn-contour" href="https://www.facebook.com/profile.php?id=100063630008339" rel="noopener" target="_blank">Suivre notre page Facebook</a></div>
+    </div>
+  </section>
+
+  <section class="cadre contact" id="contact">
+    <div class="contact-carte">
+      <div>
+        <h2>Parlons de votre projet.</h2>
+        <p class="intro">Appelez-nous, ou écrivez-nous en quelques lignes ce que vous aimeriez changer chez vous.</p>
+        <a class="tel" href="tel:0631726419">06 31 72 64 19</a>
+        <ul class="coord">
+          <li><span>Mail</span><a href="mailto:ambiance.creation18@gmail.com">ambiance.creation18@gmail.com</a></li>
+          <li><span>Adresse</span><p>30 rue Jules Louis Breton, 18100 Vierzon</p></li>
+          <li><span>Facebook</span><a href="https://www.facebook.com/profile.php?id=100063630008339" rel="noopener" target="_blank">Ambiance Création</a></li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-plein" href="tel:0631726419">Appeler</a>
+          <a class="btn btn-contour" href="mailto:ambiance.creation18@gmail.com">Écrire un mail</a>
+        </div>
+      </div>
+      <div class="horaires">
+        <h3>Horaires</h3>
+        <table>
+          <tr><td>Lundi</td><td>9h00 à 18h00</td></tr>
+          <tr><td>Mardi</td><td>9h00 à 18h00</td></tr>
+          <tr><td>Mercredi</td><td>9h00 à 18h00</td></tr>
+          <tr><td>Jeudi</td><td>9h00 à 18h00</td></tr>
+          <tr><td>Vendredi</td><td>9h00 à 18h00</td></tr>
+          <tr class="ferme"><td>Samedi</td><td>Fermé</td></tr>
+          <tr class="ferme"><td>Dimanche</td><td>Fermé</td></tr>
+        </table>
+        <p class="note">Note Google&nbsp;: 4,8 sur 5, 22 avis. <a href="https://www.google.com/maps/place/Ambiance+Cr%C3%A9ation/data=!4m7!3m6!1s0x47fada38e25e926b:0x744c5956bc354038!8m2!3d47.1923056!4d2.2265234!16s%2Fg%2F11h2dtwq0b!19sChIJa5Je4jja-kcROEA1vFZZTHQ" rel="noopener" target="_blank">Voir la fiche Google</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="cadre pied-grille">
+    <div>
+      <b>Ambiance Création</b>
+      <p>Rénovation et décoration à Vierzon. Isolation, plaque de plâtre, peinture, revêtement des sols et murs, ravalement.</p>
+    </div>
+    <div>
+      <h4>Coordonnées</h4>
+      <ul>
+        <li><a href="tel:0631726419">06 31 72 64 19</a></li>
+        <li><a href="mailto:ambiance.creation18@gmail.com">ambiance.creation18@gmail.com</a></li>
+        <li>30 rue Jules Louis Breton, 18100 Vierzon</li>
+        <li><a href="https://www.facebook.com/profile.php?id=100063630008339" rel="noopener" target="_blank">Page Facebook</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Horaires</h4>
+      <ul>
+        <li>Lundi au vendredi&nbsp;: 9h00 à 18h00</li>
+        <li>Samedi et dimanche&nbsp;: fermé</li>
+      </ul>
+    </div>
+  </div>
+  <p class="proposition">Proposition de Nicolas Masset pour Ambiance Création</p>
+</footer>
+<script>
+(function(){
+  var d=document.documentElement;
+  if(!('IntersectionObserver' in window)) return;
+  d.classList.add('js');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>

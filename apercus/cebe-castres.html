@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sarl CEBE · plomberie et chauffage à Payrin-Augmontel, Mazamet et Castres</title>
+<meta name="description" content="Sarl CEBE, plombier chauffagiste depuis plus de 10 ans à Payrin-Augmontel : plomberie, sanitaire, chauffage, pompe à chaleur, climatisation, dépannage fioul et gaz, entretien et ramonage, zinguerie. Mazamet, Castres, vallée du Thoré. 06 16 56 01 73.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C0602A'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Arial Narrow, Arial' font-weight='700' font-size='40' fill='%23F2F2EE'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --beton:#E7E7E2; --beton-2:#DADAD3; --surface:#F4F4F0; --charbon:#262521; --charbon-2:#34332E;
+  --texte-2:#55544D; --cuivre:#C0602A; --cuivre-fonce:#A44E1C; --filet:#C9C9C1;
+  --ombre:0 30px 60px -34px rgba(38,37,33,.55);
+  --titre:'Barlow Condensed', 'Arial Narrow', sans-serif; --texte:'IBM Plex Serif', Georgia, serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--beton);color:var(--charbon);font-family:var(--texte);font-size:18px;line-height:1.62}
+::selection{background:var(--cuivre);color:#FFF8F1}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cuivre);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--titre);font-weight:500;line-height:1;letter-spacing:-.005em;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.wrap{max-width:1264px;margin-inline:auto;padding-inline:clamp(20px,4vw,42px)}
+.nowrap{white-space:nowrap}
+.court{display:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:14px 30px;border-radius:999px;font-family:var(--titre);font-weight:600;font-size:21px;letter-spacing:.01em;text-decoration:none;border:2px solid transparent;transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .25s,color .25s,border-color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-plein{background:var(--cuivre-fonce);color:#FFF8F1;box-shadow:0 16px 30px -18px rgba(164,78,28,.9)}
+.btn-plein:hover{background:#8E4317}
+.btn-contour{border-color:var(--charbon);color:var(--charbon)}
+.btn-contour:hover{background:var(--charbon);color:var(--beton)}
+
+/* en-tête */
+.tete .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px}
+.marque{display:flex;align-items:baseline;gap:12px;text-decoration:none}
+.marque b{font-family:var(--titre);font-weight:600;font-size:32px;letter-spacing:.06em;line-height:1}
+.marque span{font-family:var(--titre);font-weight:500;font-size:19px;color:var(--texte-2)}
+.tete nav{display:flex;align-items:center;gap:30px;font-family:var(--titre);font-size:20px;font-weight:500}
+.tete nav a{text-decoration:none;color:var(--texte-2);transition:color .2s}
+.tete nav a:hover{color:var(--charbon)}
+.tete nav .pill{color:var(--charbon);border:2px solid var(--charbon);padding:7px 20px;border-radius:999px;font-weight:600;transition:background-color .25s,color .25s}
+.tete nav .pill:hover{background:var(--charbon);color:var(--beton)}
+
+/* héros */
+.heros{padding:28px 0 0}
+.heros .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,7fr);grid-template-areas:"photo titre" "photo texte";column-gap:72px;align-items:end}
+.heros h1{grid-area:titre;font-size:clamp(50px,7vw,104px);font-weight:500;line-height:.94;align-self:end}
+.heros .suite{grid-area:texte;align-self:start;padding-top:32px;padding-bottom:20px}
+.heros .chapo{font-size:20px;max-width:30em;color:var(--charbon-2)}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.adresse-heros{margin-top:26px;font-size:16px;color:var(--texte-2)}
+.adresse-heros a{color:var(--charbon);text-decoration:none;border-bottom:1.5px solid var(--cuivre)}
+.photo-heros{grid-area:photo;position:relative;margin:0;align-self:start;margin-top:12px}
+.cadre{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;box-shadow:var(--ombre)}
+/* le filigrane CEBE occupe le quart haut de chaque photo : on agrandit depuis le bas pour le sortir du cadre */
+.cadre img{width:100%;height:100%;object-fit:cover;transform:scale(1.33);transform-origin:62% 100%}
+.etiquette{position:absolute;left:14px;bottom:14px;z-index:2;background:rgba(244,244,240,.95);color:var(--charbon);font-family:var(--titre);font-weight:500;font-size:18px;line-height:1.2;padding:8px 14px;border-radius:999px;max-width:calc(100% - 28px)}
+.note-volante{position:absolute;right:-36px;bottom:96px;z-index:3;background:var(--charbon);color:var(--beton);border-radius:16px;padding:16px 20px;box-shadow:0 24px 50px -24px rgba(38,37,33,.7);font-family:var(--titre);text-align:left}
+.note-volante b{display:block;font-size:44px;font-weight:600;line-height:1;color:#E9A57C}
+.note-volante span{font-size:18px}
+
+/* faits */
+.faits{margin-top:72px;background:var(--beton-2)}
+.faits ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.faits li{padding:34px 26px 32px 0;display:flex;flex-direction:column;gap:6px}
+.faits li+li{padding-left:26px;border-left:1.5px solid var(--cuivre)}
+.faits b{font-family:var(--titre);font-weight:600;font-size:38px;line-height:1}
+.faits span{font-size:16px;color:var(--texte-2);line-height:1.4}
+
+/* métiers */
+.metiers{background:var(--charbon);color:var(--beton);padding:112px 0 104px}
+.metiers .haut{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:end}
+.metiers h2{font-size:clamp(40px,5vw,68px)}
+.metiers .haut p{font-size:19px;color:#C9C8C0;max-width:28em}
+.grille-metiers{list-style:none;margin:64px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.grille-metiers li{font-family:var(--titre);font-weight:500;font-size:clamp(26px,2.6vw,36px);line-height:1.1;padding:26px 20px 30px 0;border-top:1px solid rgba(231,231,226,.2)}
+.grille-metiers li::before{content:"";display:block;width:10px;height:10px;border-radius:50%;background:var(--cuivre);margin-bottom:16px}
+.citation{margin-top:56px;font-style:italic;font-size:22px;color:#E9E8E2;max-width:34em}
+
+/* pompe à chaleur */
+.pac{padding:128px 0 96px}
+.pac .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:80px;align-items:center}
+.pac h2,.sdb h2{font-size:clamp(38px,4.4vw,60px)}
+.pac .texte>p{margin-top:22px;color:var(--charbon-2);max-width:30em}
+.etapes{list-style:none;margin:34px 0 0;padding:0;counter-reset:e}
+.etapes li{counter-increment:e;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:baseline;padding:14px 0;border-top:1px solid var(--filet);font-size:19px}
+.etapes li::before{content:counter(e);font-family:var(--titre);font-weight:600;font-size:30px;color:var(--cuivre)}
+.signe{margin-top:26px;font-style:italic;color:var(--texte-2)}
+.duo{position:relative;padding-bottom:90px}
+.duo .grand{margin:0;position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--ombre);width:82%;margin-left:auto}
+.duo .grand img{width:100%;aspect-ratio:1.1;object-fit:cover;object-position:50% 88%}
+.duo .petit{position:absolute;left:0;bottom:0;width:42%;margin:0;background:var(--surface);padding:10px;border-radius:16px;box-shadow:0 30px 60px -30px rgba(38,37,33,.6)}
+.duo .petit img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:50% 100%;border-radius:10px}
+.duo .grand .etiquette{left:auto;right:14px}
+
+/* salle de bain */
+.sdb{background:var(--surface);padding:112px 0}
+.sdb .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:88px;align-items:center}
+.sdb .photos{position:relative;padding:0 0 70px 0}
+.sdb .douche{margin:0;position:relative;border-radius:14px;overflow:hidden;width:78%;box-shadow:var(--ombre)}
+.sdb .douche img{width:100%;aspect-ratio:1.05;object-fit:cover;object-position:50% 100%}
+.polaroid{position:absolute;right:0;bottom:0;width:min(290px,46%);margin:0;background:#FBFBF8;padding:10px 10px 14px;border-radius:6px;box-shadow:0 30px 60px -28px rgba(38,37,33,.6);transform:rotate(3deg)}
+.polaroid .vue{overflow:hidden;border-radius:3px;aspect-ratio:4/3}
+.polaroid img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;transform:scale(1.1);transform-origin:50% 100%}
+.polaroid figcaption{font-family:var(--titre);font-size:18px;padding-top:8px;color:var(--charbon-2)}
+.travaux{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px}
+.travaux li{padding:12px 0;border-top:1px solid var(--filet);font-size:17px;line-height:1.4}
+.travaux b{display:block;font-family:var(--titre);font-weight:600;font-size:21px;letter-spacing:.01em}
+.sdb .appel{margin-top:30px;color:var(--charbon-2)}
+
+/* chauffage, clim */
+.aussi{padding:112px 0 120px}
+.aussi .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:28px;align-items:end}
+.aussi h2{font-size:clamp(36px,4vw,54px)}
+.aussi .texte p{margin-top:18px;color:var(--texte-2)}
+.aussi figure{margin:0;position:relative;border-radius:18px;overflow:hidden;box-shadow:var(--ombre)}
+.aussi .fonte img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 72%}
+.aussi .clim{max-width:300px;border-radius:12px;margin-bottom:40px}
+.aussi .clim img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 100%;transform:scale(1.08);transform-origin:50% 100%}
+
+/* contact */
+.contact{padding:0 0 128px}
+.contact .boite{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--surface);border-radius:24px;overflow:hidden;box-shadow:var(--ombre)}
+.contact .gauche{padding:56px 56px 52px}
+.contact h2{font-size:clamp(40px,4.6vw,64px)}
+.gros-tel{display:inline-block;margin-top:26px;font-family:var(--titre);font-weight:600;font-size:clamp(40px,5vw,68px);line-height:1;color:var(--cuivre-fonce);text-decoration:none;transition:color .2s}
+.gros-tel:hover{color:var(--charbon)}
+.coord{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px}
+.coord li{padding:12px 0;border-top:1px solid var(--filet);font-size:17px;overflow-wrap:anywhere}
+.coord li span{display:block;font-family:var(--titre);font-size:18px;color:var(--texte-2)}
+.coord a{text-decoration:none;border-bottom:1.5px solid var(--cuivre)}
+.contact .droite{background:var(--charbon);color:var(--beton);padding:56px 48px 52px;display:flex;flex-direction:column;gap:40px}
+.contact h3{font-size:30px;font-weight:600;margin-bottom:14px}
+.horaires{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px}
+.horaires dt,.horaires dd{padding:9px 0;border-top:1px solid rgba(231,231,226,.18);font-size:17px}
+.horaires dt{font-family:var(--titre);font-size:19px}
+.horaires dd{margin:0;text-align:right;color:#C9C8C0}
+.avis b{font-family:var(--titre);font-weight:600;font-size:76px;line-height:.9;color:#E9A57C}
+.avis b small{font-size:28px;color:#C9C8C0}
+.avis p{font-size:17px;color:#C9C8C0;margin-top:10px}
+.avis a{display:inline-block;margin-top:14px;font-family:var(--titre);font-weight:600;font-size:20px;color:var(--beton);text-decoration:none;border-bottom:1.5px solid var(--cuivre)}
+
+/* pied */
+.pied{background:var(--charbon);color:#C9C8C0;padding:72px 0 28px}
+.pied .grille{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr);gap:40px}
+.pied .nom{font-family:var(--titre);font-weight:600;font-size:34px;color:var(--beton);letter-spacing:.06em;line-height:1}
+.pied p,.pied li{font-size:16px;line-height:1.7}
+.pied p{margin-top:12px}
+.pied ul{list-style:none;margin:0;padding:0}
+.pied h3{font-size:22px;font-weight:600;color:var(--beton);margin-bottom:10px}
+.pied a{color:var(--beton);text-decoration:none;border-bottom:1px solid rgba(192,96,42,.8)}
+.proposition{margin-top:56px;padding-top:18px;border-top:1px solid rgba(231,231,226,.14);font-size:14px;color:#8C8B83}
+
+/* apparition */
+.js .apparait{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .apparait.vu{opacity:1;transform:none}
+.js .polaroid.apparait.vu{transform:rotate(3deg)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .apparait{opacity:1;transform:none;transition:none}
+  .js .polaroid.apparait{transform:rotate(3deg)}
+  .btn,.tete nav .pill,.gros-tel{transition:none}
+  .btn:hover{transform:none}
+}
+
+@media (max-width:1080px){
+  .heros .wrap{column-gap:48px}
+  .note-volante{right:-20px}
+  .pac .wrap,.sdb .wrap{grid-template-columns:minmax(0,1fr);gap:56px}
+  .sdb .photos{order:-1}
+  .aussi .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .aussi .texte{grid-column:1/-1}
+  .grille-metiers{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metiers .haut{grid-template-columns:minmax(0,1fr);gap:22px}
+  .contact .boite{grid-template-columns:minmax(0,1fr)}
+  .faits ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .faits li:nth-child(3){padding-left:0;border-left:0}
+  .pied .grille{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:760px){
+  body{font-size:17px}
+  .tete nav a:not(.pill){display:none}
+  .tete nav .pill .long{display:none}
+  .tete nav .pill .court{display:inline}
+  .marque span{display:none}
+  .heros{padding-top:8px}
+  .heros .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"titre" "texte" "photo"}
+  .heros h1{font-size:clamp(46px,13vw,64px)}
+  .heros .suite{padding-top:18px;padding-bottom:32px}
+  .heros .chapo{font-size:17px}
+  .actions{margin-top:24px}
+  .adresse-heros{display:none}
+  .photo-heros{margin-right:16px}
+  .cadre{aspect-ratio:1/1}
+  .cadre img{object-position:50% 100%;transform:scale(1.32);transform-origin:56% 100%}
+  .note-volante{right:-16px;top:auto;bottom:-26px;padding:12px 16px}
+  .note-volante b{font-size:34px}
+  .faits{margin-top:60px}
+  .metiers,.sdb{padding:80px 0}
+  .pac{padding:88px 0 72px}
+  .aussi{padding:80px 0 88px}
+  .aussi .wrap{grid-template-columns:minmax(0,1fr)}
+  .aussi .clim{margin-bottom:0}
+  .duo{padding-bottom:70px}
+  .duo .grand{width:88%}
+  .duo .petit{width:52%}
+  .sdb .douche{width:86%}
+  .polaroid{width:min(230px,54%)}
+  .travaux{grid-template-columns:minmax(0,1fr)}
+  .contact .gauche{padding:36px 22px}
+  .contact .droite{padding:36px 22px}
+  .coord{grid-template-columns:minmax(0,1fr)}
+  .pied .grille{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:420px){
+  .actions .btn{width:100%}
+  .faits ul{grid-template-columns:minmax(0,1fr)}
+  .faits li,.faits li+li{padding:22px 0;border-left:0;padding-left:0}
+  .faits li+li{border-top:1.5px solid var(--cuivre)}
+  .grille-metiers{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .grille-metiers li{font-size:24px;padding-right:12px}
+  .gros-tel{font-size:40px}
+}
+</style>
+</head>
+<body>
+<header class="tete">
+  <div class="wrap">
+    <a class="marque" href="#haut" id="haut"><b>CEBE</b><span>Plomberie &amp; Chauffage</span></a>
+    <nav aria-label="Navigation principale">
+      <a href="#metiers">Métiers</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#contact">Contact</a>
+      <a class="pill" href="tel:0616560173"><span class="long">06 16 56 01 73</span><span class="court">Appeler</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="heros">
+  <div class="wrap">
+    <h1>Plombier chauffagiste depuis plus de 10&nbsp;ans.</h1>
+    <figure class="photo-heros">
+      <div class="cadre">
+        <img src="assets/cebe-castres/chaufferie-pac-ballon-thermodynamique.webp" width="1080" height="1350" alt="Chaufferie refaite dans un garage : module hydraulique de pompe à chaleur, ballon tampon bleu, vase d'expansion rouge, tuyauterie calorifugée et ballon thermodynamique">
+        <figcaption class="etiquette">Pompe à chaleur et ballon thermodynamique</figcaption>
+      </div>
+      <div class="note-volante"><b>4,9 sur 5</b><span>16 avis Google</span></div>
+    </figure>
+    <div class="suite">
+      <p class="chapo">Expert en installations, réparations et entretiens. Depuis Payrin-Augmontel, Sarl CEBE intervient à Mazamet, à Castres et dans la vallée du Thoré, de la salle de bain à la pompe à chaleur.</p>
+      <div class="actions">
+        <a class="btn btn-plein" href="tel:0616560173"><span>Appeler le <span class="nowrap">06 16 56 01 73</span></span></a>
+        <a class="btn btn-contour" href="mailto:sarlcebe@gmail.com">Demander un devis</a>
+      </div>
+      <p class="adresse-heros">Du lundi au vendredi, de 8h à 18h. <a href="https://www.google.com/maps/search/Sarl+CEBE+Thomas+Plomberie+Chauffage+Payrin-Augmontel" rel="noopener">10 avenue de Payrin, Payrin-Augmontel</a></p>
+    </div>
+  </div>
+</section>
+
+<div class="faits">
+  <div class="wrap">
+    <ul>
+      <li><b>+ de 10 ans</b><span>d'expérience</span></li>
+      <li><b>Payrin-Augmontel</b><span>81660, 10 avenue de Payrin</span></li>
+      <li><b>Mazamet, Castres</b><span>et la vallée du Thoré</span></li>
+      <li><b>8h à 18h</b><span>du lundi au vendredi</span></li>
+    </ul>
+  </div>
+</div>
+
+<section class="metiers" id="metiers">
+  <div class="wrap">
+    <div class="haut">
+      <h2>Ce que fait l'équipe de Sarl CEBE</h2>
+      <p>Une entreprise de plomberie et de chauffage menée par Thomas Cebe&nbsp;: l'installation, la réparation et l'entretien, au même numéro.</p>
+    </div>
+    <ul class="grille-metiers">
+      <li>Plomberie</li>
+      <li>Sanitaire</li>
+      <li>Chauffage</li>
+      <li>Pompe à chaleur</li>
+      <li>Climatisation</li>
+      <li>Dépannage fioul et gaz</li>
+      <li>Entretien et ramonage</li>
+      <li>Zinguerie</li>
+    </ul>
+    <p class="citation">«&nbsp;SARL CEBE vous conseille selon votre logement et vos besoins.&nbsp;»</p>
+  </div>
+</section>
+
+<section class="pac" id="realisations">
+  <div class="wrap">
+    <div class="texte">
+      <h2>Une chaudière gaz remplacée par une pompe à chaleur</h2>
+      <p>Une pompe à chaleur et un ballon thermodynamique à la place de la chaudière. Pour chaque pompe à chaleur, toujours les mêmes étapes maîtrisées&nbsp;:</p>
+      <ol class="etapes">
+        <li>Préparation</li>
+        <li>Pose de l'unité extérieure</li>
+        <li>Raccordements</li>
+        <li>Mise en service</li>
+      </ol>
+      <p class="signe">Un chantier propre, rapide et soigné, comme toujours chez SARL CEBE.</p>
+    </div>
+    <div class="duo">
+      <figure class="grand apparait"><img src="assets/cebe-castres/pompe-a-chaleur-exterieure-noire.webp" width="1080" height="1350" loading="lazy" alt="Unité extérieure de pompe à chaleur à façade noire posée sur plots au pied d'un mur crépi"><figcaption class="etiquette">L'unité extérieure</figcaption></figure>
+      <figure class="petit apparait"><img src="assets/cebe-castres/chaudiere-gaz-murale-ballon-blanc.webp" width="1080" height="1350" loading="lazy" alt="Ballon thermodynamique et module intérieur dans la chaufferie, raccords et vanne rouge"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sdb">
+  <div class="wrap">
+    <div class="photos">
+      <figure class="douche apparait"><img src="assets/cebe-castres/douche-paroi-vitree-mitigeur-thermostatique.webp" width="1080" height="1350" loading="lazy" alt="Cabine de douche d'angle à parois vitrées coulissantes et colonne de douche chromée"><figcaption class="etiquette">Une salle de douche</figcaption></figure>
+      <figure class="polaroid apparait"><div class="vue"><img src="assets/cebe-castres/salle-de-bain-double-vasque-mur-orange.webp" width="1080" height="1080" loading="lazy" alt="Salle de bain refaite : meuble double vasque en bois clair, robinets noirs, mur orange brique"></div><figcaption>Double vasque, mur orange</figcaption></figure>
+    </div>
+    <div>
+      <h2>La pose complète d'une salle de bain</h2>
+      <ul class="travaux">
+        <li><b>Réseau de vidange</b>pour une évacuation efficace</li>
+        <li><b>Réseau d'alimentation</b>eau froide et eau chaude</li>
+        <li><b>Bac à douche</b>moderne et fonctionnel</li>
+        <li><b>Paroi de douche</b>pour une pièce lumineuse</li>
+        <li><b>Robinetterie</b>et colonne de douche</li>
+        <li><b>Meuble vasque</b>et colonne de rangement</li>
+      </ul>
+      <p class="appel">Vous avez un projet de rénovation de salle de bain&nbsp;? Contactez-nous pour un service de qualité et personnalisé.</p>
+    </div>
+  </div>
+</section>
+
+<section class="aussi">
+  <div class="wrap">
+    <div class="texte">
+      <h2>Radiateurs et climatisation</h2>
+      <p>La rénovation de radiateurs en fonte comme la climatisation d'une pharmacie&nbsp;: le chauffage et le froid, chez les particuliers comme chez les professionnels.</p>
+    </div>
+    <figure class="fonte apparait"><img src="assets/cebe-castres/radiateur-fonte-sous-fenetre-parquet.webp" width="1080" height="1350" loading="lazy" alt="Radiateur en fonte à colonnes repeint en blanc sous une fenêtre à petits bois, parquet en point de Hongrie"><figcaption class="etiquette">Radiateur en fonte</figcaption></figure>
+    <figure class="clim apparait"><img src="assets/cebe-castres/groupe-exterieur-daikin-jardin.webp" width="1080" height="1080" loading="lazy" alt="Groupe extérieur de climatisation posé contre un mur crépi, à côté d'une porte-fenêtre"><figcaption class="etiquette">Climatisation</figcaption></figure>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="boite">
+      <div class="gauche">
+        <h2>Un projet&nbsp;? Contactez-nous.</h2>
+        <a class="gros-tel nowrap" href="tel:0616560173">06 16 56 01 73</a>
+        <ul class="coord">
+          <li><span>Mail, pour un devis ou une étude</span><a href="mailto:sarlcebe@gmail.com">sarlcebe@gmail.com</a></li>
+          <li><span>Adresse</span><a href="https://www.google.com/maps/search/Sarl+CEBE+Thomas+Plomberie+Chauffage+Payrin-Augmontel" rel="noopener">10 avenue de Payrin, 81660 Payrin-Augmontel</a></li>
+          <li><span>Secteur</span>Mazamet, Castres, vallée du Thoré</li>
+          <li><span>Facebook</span><a href="https://www.facebook.com/sarlCEBE" rel="noopener">Sarl CEBE, Plomberie &amp; Chauffage</a></li>
+        </ul>
+      </div>
+      <div class="droite">
+        <div>
+          <h3>Horaires</h3>
+          <dl class="horaires">
+            <dt>Lundi au vendredi</dt><dd>8h à 18h</dd>
+            <dt>Samedi</dt><dd>Fermé</dd>
+            <dt>Dimanche</dt><dd>Fermé</dd>
+          </dl>
+        </div>
+        <div class="avis">
+          <b>4,9 <small>sur 5</small></b>
+          <p>La note de Sarl CEBE sur Google, sur 16 avis.</p>
+          <a href="https://www.google.com/maps/search/Sarl+CEBE+Thomas+Plomberie+Chauffage+Payrin-Augmontel" rel="noopener">Lire les avis sur Google</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="grille">
+      <div>
+        <div class="nom">CEBE</div>
+        <p>Sarl CEBE, plomberie et chauffage. Plombier chauffagiste depuis plus de 10 ans, à Payrin-Augmontel, pour Mazamet, Castres et la vallée du Thoré.</p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="tel:0616560173" class="nowrap">06 16 56 01 73</a></li>
+          <li><a href="mailto:sarlcebe@gmail.com">sarlcebe@gmail.com</a></li>
+          <li>10 avenue de Payrin, 81660 Payrin-Augmontel</li>
+          <li><a href="https://www.facebook.com/sarlCEBE" rel="noopener">Page Facebook</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Horaires</h3>
+        <ul>
+          <li>Lundi au vendredi&nbsp;: 8h à 18h</li>
+          <li>Samedi et dimanche&nbsp;: fermé</li>
+        </ul>
+      </div>
+    </div>
+    <p class="proposition">Proposition de Nicolas Masset pour Sarl CEBE</p>
+  </div>
+</footer>
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var els=document.querySelectorAll('.apparait');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vu')});return}
+  var io=new IntersectionObserver(function(entrees){entrees.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

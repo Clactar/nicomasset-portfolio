@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bardet Ludovic, artisan peintre à Épinal</title>
+<meta name="description" content="Bardet Ludovic, artisan peintre à Épinal : peinture, papier peint, toile, bandes à joints. 06 45 11 56 63.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F2A44'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23ECE8E1'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lin:#ECE8E1; --lin-fonce:#E3DDD3; --carte:#F7F5F0; --nuit:#1F2A44; --nuit-pro:#151C2F;
+  --encre:#22252B; --doux:#555A63; --filet:#D6CFC3;
+  --titre:'Fraunces', Georgia, serif; --texte:'Karla', 'Trebuchet MS', sans-serif;
+  --ombre:0 30px 60px -34px rgba(21,28,47,.55);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--lin);color:var(--encre);font-family:var(--texte);font-size:18px;line-height:1.6}
+::selection{background:var(--nuit);color:var(--lin)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--nuit);outline-offset:3px;border-radius:6px}
+.cadre{width:min(1200px, 100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:var(--titre);font-weight:500;line-height:1.06;letter-spacing:-.015em;text-wrap:balance;font-variation-settings:'opsz' 120}
+p{text-wrap:pretty}
+
+/* En-tête */
+.entete{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 0}
+.marque{text-decoration:none;display:flex;flex-direction:column;line-height:1.15}
+.marque b{font-family:var(--titre);font-weight:500;font-size:24px;letter-spacing:-.01em}
+.marque span{font-size:16px;color:var(--doux)}
+.nav{display:flex;align-items:center;gap:30px}
+.nav a.lien{text-decoration:none;font-weight:500;color:var(--doux);transition:color .2s}
+.nav a.lien:hover{color:var(--nuit)}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;border:1.5px solid var(--nuit);transition:transform .25s cubic-bezier(.2,.7,.2,1), background-color .25s, color .25s, box-shadow .25s}
+.btn-plein{background:var(--nuit);color:var(--lin)}
+.btn-plein:hover{transform:translateY(-2px);box-shadow:0 16px 30px -18px rgba(21,28,47,.8)}
+.btn-contour{background:transparent;color:var(--nuit)}
+.btn-contour:hover{background:var(--nuit);color:var(--lin);transform:translateY(-2px)}
+.btn svg{width:18px;height:18px;flex:none}
+.nav .btn{min-height:46px;padding:10px 22px;font-size:16px}
+
+/* Héros */
+.heros{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);grid-template-areas:"titre photo" "texte photo";column-gap:64px;align-items:start;padding-top:56px;position:relative;z-index:2}
+.heros-titre{grid-area:titre;padding-top:28px}
+.chapeau{font-size:17px;color:var(--doux);margin-bottom:22px}
+.chapeau strong{color:var(--nuit);font-weight:600}
+h1{font-size:clamp(42px, 6.1vw, 86px);font-weight:450}
+h1 em{font-style:italic;color:var(--nuit);font-weight:400}
+.heros-texte{grid-area:texte;padding-top:30px}
+.heros-texte p{max-width:30em;color:var(--doux)}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.horaire-court{margin-top:22px;font-size:16px;color:var(--doux)}
+.heros-photo{grid-area:photo;position:relative;margin-bottom:-200px;transform:translateY(130px)}
+.heros-photo figure{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1.02/1;box-shadow:var(--ombre), 0 2px 0 rgba(255,255,255,.4) inset;background:var(--lin-fonce)}
+.heros-photo img{width:100%;height:100%;object-fit:cover;object-position:40% 0;transform:scale(1.22);transform-origin:30% 0}
+.etiquette{position:absolute;left:18px;bottom:18px;background:rgba(247,245,240,.96);color:var(--encre);font-size:16px;font-weight:500;padding:9px 16px;border-radius:12px;box-shadow:0 10px 24px -14px rgba(21,28,47,.6);max-width:calc(100% - 36px)}
+.etiquette i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--nuit);margin-right:9px;vertical-align:0}
+
+/* Bandeau de faits */
+.faits{position:relative;z-index:1;margin-top:40px;background:var(--carte);border-radius:22px;padding:40px 44px;box-shadow:0 24px 50px -40px rgba(21,28,47,.5)}
+.faits ul{list-style:none;display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:28px;width:56%}
+.faits li{display:flex;flex-direction:column;gap:4px}
+.faits b{font-family:var(--titre);font-weight:500;font-size:30px;line-height:1.1;color:var(--nuit)}
+.faits span{font-size:16px;color:var(--doux);line-height:1.35}
+
+/* Savoir-faire */
+.savoir{padding:140px 0 120px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:72px;align-items:start}
+.savoir-tete{position:sticky;top:40px}
+.savoir-tete h2{font-size:clamp(34px, 4.2vw, 56px)}
+.savoir-tete p{margin-top:22px;color:var(--doux);max-width:24em}
+.gestes{list-style:none;border-top:1px solid var(--filet)}
+.geste{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:32px;align-items:center;padding:34px 0;border-bottom:1px solid var(--filet)}
+.geste h3{font-size:clamp(26px, 2.6vw, 34px);margin-bottom:10px}
+.geste p{color:var(--doux)}
+.geste img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;box-shadow:0 18px 34px -22px rgba(21,28,47,.6)}
+
+/* Réalisations */
+.realisations{background:var(--lin-fonce);padding:120px 0 140px;border-radius:40px 40px 0 0}
+.real-tete{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px}
+.real-tete h2{font-size:clamp(34px, 4.2vw, 56px);max-width:12em}
+.real-tete p{max-width:26em;color:var(--doux)}
+.mosaique{display:grid;grid-template-columns:repeat(12, minmax(0,1fr));gap:28px;align-items:start}
+.m-a{grid-column:1/6;grid-row:1/3}
+.m-b{grid-column:6/9;margin-top:56px}
+.m-c{grid-column:9/13;grid-row:1/3;margin-top:-20px}
+.m-d{grid-column:6/9}
+.m-e{grid-column:2/7;margin-top:40px}
+.m-f{grid-column:7/12;margin-top:130px;align-self:start}
+.photo{position:relative}
+.photo img{width:100%;height:100%;object-fit:cover}
+.m-a img{aspect-ratio:3/4;border-radius:20px;box-shadow:var(--ombre)}
+.polaroid{background:#FBFAF7;padding:12px 12px 16px;border-radius:6px;transform:rotate(-2.2deg);box-shadow:0 26px 44px -30px rgba(21,28,47,.6)}
+.polaroid img{aspect-ratio:4/5;border-radius:3px}
+.polaroid figcaption{font-family:var(--titre);font-style:italic;font-size:17px;color:var(--doux);padding-top:12px;text-align:center}
+.m-c img{aspect-ratio:3/4.4;border-radius:220px 220px 20px 20px;box-shadow:var(--ombre)}
+.m-d img{aspect-ratio:1/1;border-radius:14px}
+.m-e img{aspect-ratio:4/3;border-radius:18px;box-shadow:var(--ombre);object-position:50% 70%}
+.carte-appel{background:var(--carte);border-radius:22px;padding:44px 44px 40px;box-shadow:0 30px 60px -40px rgba(21,28,47,.55)}
+.carte-appel h3{font-size:clamp(28px, 3vw, 40px);margin-bottom:14px}
+.carte-appel p{color:var(--doux)}
+.carte-appel .actions{margin-top:26px}
+.photo .etiquette{left:14px;bottom:14px}
+
+/* Contact sombre */
+.contact{background:var(--nuit);color:#E9ECF3;padding:120px 0}
+.contact-grille{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:72px;align-items:start}
+.contact h2{font-size:clamp(34px, 4.4vw, 60px);color:#F3F1EC}
+.contact .intro{margin-top:20px;color:#B9C0D0;max-width:28em}
+.gros-tel{display:inline-block;margin-top:40px;font-family:var(--titre);font-size:clamp(34px, 4.6vw, 58px);text-decoration:none;color:#F3F1EC;border-bottom:2px solid rgba(243,241,236,.3);transition:border-color .25s;white-space:nowrap}
+.gros-tel:hover{border-color:#F3F1EC}
+.coord{list-style:none;margin-top:36px;display:grid;gap:14px}
+.coord li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:baseline}
+.coord span{color:#8F99AF;font-size:16px}
+.coord a{text-decoration-color:rgba(233,236,243,.35);text-underline-offset:4px;overflow-wrap:anywhere}
+.btn-clair{background:#F3F1EC;color:var(--nuit);border-color:#F3F1EC}
+.btn-clair:hover{transform:translateY(-2px);box-shadow:0 16px 30px -18px rgba(0,0,0,.6)}
+.btn-ligne{background:transparent;color:#F3F1EC;border-color:rgba(243,241,236,.5)}
+.btn-ligne:hover{border-color:#F3F1EC;background:rgba(243,241,236,.08);transform:translateY(-2px)}
+.carte-horaires{background:var(--carte);color:var(--encre);border-radius:22px;padding:40px 40px 34px;box-shadow:0 40px 70px -40px rgba(0,0,0,.7)}
+.carte-horaires h3{font-size:30px;margin-bottom:18px;color:var(--nuit)}
+.carte-horaires table{width:100%;border-collapse:collapse}
+.carte-horaires td{padding:11px 0;border-bottom:1px solid #E4DED3}
+.carte-horaires td:last-child{text-align:right;white-space:nowrap}
+.carte-horaires tr.ferme td:last-child{color:var(--doux)}
+.carte-horaires .note{margin-top:22px;font-size:16px;color:var(--doux)}
+
+/* Pied */
+.pied{background:var(--nuit-pro);color:#AEB6C7;padding:64px 0 0}
+.pied-grille{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:48px;padding-bottom:56px}
+.pied b{display:block;font-family:var(--titre);font-weight:500;color:#F3F1EC;font-size:24px;margin-bottom:10px}
+.pied h4{font-family:var(--texte);font-weight:600;font-size:16px;color:#F3F1EC;margin-bottom:12px}
+.pied p,.pied li{font-size:16px;line-height:1.7}
+.pied ul{list-style:none}
+.pied a{text-underline-offset:4px;text-decoration-color:rgba(174,182,199,.4)}
+.proposition{border-top:1px solid rgba(174,182,199,.16);padding:18px 0;text-align:center;font-size:16px;color:#7F889C}
+
+/* Apparition des photos */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.vu{opacity:1;transform:none}
+.js .polaroid.rv.vu{transform:rotate(-2.2deg)}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .js .rv,.js .rv.vu{opacity:1;transform:none;transition:none}
+  .js .polaroid.rv{transform:rotate(-2.2deg)}
+  .btn{transition:none}
+}
+
+/* Tablette */
+@media (max-width: 1080px){
+  .faits ul{width:100%;grid-template-columns:repeat(2, minmax(0,1fr))}
+  .heros-photo{margin-bottom:0;transform:none}
+  .faits{margin-top:56px}
+}
+@media (max-width: 900px){
+  .nav a.lien{display:none}
+  .heros{grid-template-columns:minmax(0,1fr);grid-template-areas:"titre" "photo" "texte";padding-top:24px}
+  .heros-titre{padding-top:8px}
+  .heros-photo{margin-top:28px}
+  .heros-photo figure{aspect-ratio:4/3.4}
+  .savoir{grid-template-columns:minmax(0,1fr);gap:40px;padding:96px 0 80px}
+  .savoir-tete{position:static}
+  .real-tete{flex-direction:column;align-items:start;gap:16px}
+  .mosaique{grid-template-columns:repeat(6, minmax(0,1fr));gap:20px}
+  .m-a{grid-column:1/7;grid-row:auto}
+  .m-b{grid-column:1/4;margin-top:0}
+  .m-c{grid-column:4/7;grid-row:auto;margin-top:30px}
+  .m-d{grid-column:1/4;margin-top:-10px}
+  .m-e{grid-column:1/7;margin-top:10px}
+  .m-f{grid-column:1/7;margin-top:0}
+  .contact-grille{grid-template-columns:minmax(0,1fr);gap:48px}
+  .pied-grille{grid-template-columns:minmax(0,1fr);gap:32px}
+  .realisations{padding:90px 0 100px;border-radius:28px 28px 0 0}
+  .contact{padding:90px 0}
+}
+@media (max-width: 560px){
+  .cadre{width:min(1200px, 100% - 36px)}
+  .marque span{display:none}
+  .faits{padding:28px 24px}
+  .faits b{font-size:24px}
+  .geste{grid-template-columns:minmax(0,1fr) 96px;gap:18px;padding:26px 0}
+  .m-b,.m-c,.m-d{grid-column:1/7;margin-top:0}
+  .m-c img{aspect-ratio:4/4.6}
+  .m-b{width:84%;justify-self:center}
+  .carte-horaires{padding:28px 22px 24px}
+  .carte-appel{padding:30px 22px 26px}
+  .coord li{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+@media (max-width: 420px){
+  .actions .btn{width:100%}
+  .nav .btn{padding:10px 16px}
+  .contact .actions .btn{width:100%}
+  .gros-tel{font-size:30px}
+  .faits ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 16px}
+}
+@media (max-width: 360px){
+  .nav .btn .num{display:none}
+}
+</style>
+</head>
+<body>
+<header class="cadre entete">
+  <a class="marque" href="#haut" aria-label="Bardet Ludovic, accueil">
+    <b>Bardet Ludovic</b>
+    <span>Entreprise de peinture, Épinal</span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a class="lien" href="#savoir-faire">Savoir-faire</a>
+    <a class="lien" href="#realisations">Réalisations</a>
+    <a class="lien" href="#contact">Horaires</a>
+    <a class="btn btn-plein" href="tel:0645115663"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="num">Appeler</span></a>
+  </nav>
+</header>
+
+<main id="haut">
+  <section class="cadre heros">
+    <div class="heros-titre">
+      <p class="chapeau"><strong>Auto-entrepreneur</strong>, 12 ans d’expérience</p>
+      <h1>Ludovic Bardet, artisan <em>peintre</em> à Épinal.</h1>
+    </div>
+    <div class="heros-photo">
+      <figure class="rv">
+        <img src="assets/bardet-ludovic-epinal/mur-bleu-nuit-sejour-parquet.webp" alt="Grande pièce aux murs blancs avec un pan de mur peint en bleu nuit" width="1600" height="1200" fetchpriority="high">
+        <figcaption class="etiquette"><i></i>Un pan de mur en bleu nuit</figcaption>
+      </figure>
+    </div>
+    <div class="heros-texte">
+      <p>Peinture, papier peint, toile et bandes à joints&nbsp;: je m’occupe de vos murs et de vos plafonds, à Épinal.</p>
+      <div class="actions">
+        <a class="btn btn-plein" href="tel:0645115663"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>06 45 11 56 63</a>
+        <a class="btn btn-contour" href="#realisations">Voir les réalisations</a>
+      </div>
+      <p class="horaire-court">Du lundi au vendredi dès 7h30, le samedi matin.</p>
+    </div>
+  </section>
+
+  <div class="cadre">
+    <div class="faits">
+      <ul>
+        <li><b>Épinal</b><span>rue de Nancy</span></li>
+        <li><b>12 ans</b><span>d’expérience</span></li>
+        <li><b>4,8 sur 5</b><span>Google, 20 avis</span></li>
+        <li><b>Peintre</b><span>et enduiseur</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="cadre savoir" id="savoir-faire">
+    <div class="savoir-tete">
+      <h2>Ce que je fais chez vous.</h2>
+      <p>Quatre métiers, du joint de plaque de plâtre jusqu’au papier peint.</p>
+    </div>
+    <ul class="gestes">
+      <li class="geste">
+        <div><h3>Peinture</h3><p>Murs et plafonds, en blanc ou en couleur franche&nbsp;: bleu nuit, bleu-gris, gris taupe.</p></div>
+        <img class="rv" src="assets/bardet-ludovic-epinal/piece-mur-gris-porte-fenetre.webp" alt="Pièce aux murs gris taupe et porte-fenêtre" width="1200" height="1600" loading="lazy">
+      </li>
+      <li class="geste">
+        <div><h3>Papier peint</h3><p>Un pan de mur tapissé pour donner du caractère à une pièce, du feuillage noir et blanc au motif tropical.</p></div>
+        <img class="rv" src="assets/bardet-ludovic-epinal/papier-peint-feuillage-noir-blanc.webp" alt="Pan de mur tapissé d’un papier peint à feuillage noir et blanc" width="1200" height="1600" loading="lazy">
+      </li>
+      <li class="geste">
+        <div><h3>Toile</h3><p>La toile posée aux murs, comme le papier peint.</p></div>
+        <img class="rv" src="assets/bardet-ludovic-epinal/chambre-repeinte-blanc-parquet-fenetre.webp" alt="Chambre repeinte en blanc avec fenêtre à petits bois" width="1200" height="1600" loading="lazy">
+      </li>
+      <li class="geste">
+        <div><h3>Bandes à joints</h3><p>Enduiseur&nbsp;: bandes et enduit aux joints des plaques de plâtre, jusque sous les rampants des combles.</p></div>
+        <img class="rv" src="assets/bardet-ludovic-epinal/combles-bandes-a-joints-placo.webp" alt="Combles en plaques de plâtre avec bandes et enduit aux joints" width="1200" height="1600" loading="lazy">
+      </li>
+    </ul>
+  </section>
+
+  <section class="realisations" id="realisations">
+    <div class="cadre">
+      <div class="real-tete">
+        <h2>Des murs qui changent une pièce.</h2>
+        <p>Quelques-uns de mes chantiers, en couleur, en blanc ou en papier peint.</p>
+      </div>
+      <div class="mosaique">
+        <figure class="photo m-a rv">
+          <img src="assets/bardet-ludovic-epinal/papier-peint-tropical-pan-de-mur.webp" alt="Pan de mur tapissé d’un papier peint tropical autour d’une porte" width="1200" height="1600" loading="lazy">
+          <figcaption class="etiquette"><i></i>Papier peint tropical</figcaption>
+        </figure>
+        <figure class="photo m-b polaroid rv">
+          <img src="assets/bardet-ludovic-epinal/mur-bleu-gris-porte-blanche.webp" alt="Mur peint bleu-gris avec porte blanche" width="1200" height="1600" loading="lazy">
+          <figcaption>Un mur bleu-gris</figcaption>
+        </figure>
+        <figure class="photo m-c rv">
+          <img src="assets/bardet-ludovic-epinal/escalier-echelle-repeints-blanc.webp" alt="Escalier de meunier et rambarde repeints en blanc" width="1200" height="1600" loading="lazy">
+          <figcaption class="etiquette"><i></i>Escalier et rambarde en blanc</figcaption>
+        </figure>
+        <figure class="photo m-d rv">
+          <img src="assets/bardet-ludovic-epinal/salle-de-bain-murs-blancs-meuble-vasque.webp" alt="Salle d’eau aux murs blancs repeints" width="1200" height="1600" loading="lazy" style="object-position:50% 20%">
+        </figure>
+        <figure class="photo m-e rv">
+          <img src="assets/bardet-ludovic-epinal/cuisine-repeinte-murs-blancs-carrelage.webp" alt="Cuisine ouverte refaite en blanc" width="1200" height="1600" loading="lazy" style="object-position:50% 35%">
+          <figcaption class="etiquette"><i></i>Une cuisine refaite en blanc</figcaption>
+        </figure>
+        <div class="m-f carte-appel">
+          <h3>Une pièce à refaire&nbsp;?</h3>
+          <p>Peinture, papier peint, toile ou bandes à joints&nbsp;: décrivez-moi votre pièce au téléphone ou par mail.</p>
+          <div class="actions">
+            <a class="btn btn-plein" href="tel:0645115663">06 45 11 56 63</a>
+            <a class="btn btn-contour" href="mailto:ludovic.bardet.88@gmail.com">Écrire un mail</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="cadre contact-grille">
+      <div>
+        <h2>Un mur à repeindre&nbsp;? Appelez-moi.</h2>
+        <p class="intro">Le plus simple est le téléphone. Vous pouvez aussi m’écrire, ou suivre ma page Facebook.</p>
+        <a class="gros-tel" href="tel:0645115663">06 45 11 56 63</a>
+        <ul class="coord">
+          <li><span>Mail</span><a href="mailto:ludovic.bardet.88@gmail.com">ludovic.bardet.88@gmail.com</a></li>
+          <li><span>Adresse</span><p>5 rue de Nancy, 88000 Épinal</p></li>
+          <li><span>Facebook</span><a href="https://www.facebook.com/profile.php?id=61553105712283" rel="noopener" target="_blank">Bardet Ludovic</a></li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-clair" href="tel:0645115663">Appeler le 06 45 11 56 63</a>
+          <a class="btn btn-ligne" href="mailto:ludovic.bardet.88@gmail.com">Écrire un mail</a>
+        </div>
+      </div>
+      <div class="carte-horaires">
+        <h3>Horaires</h3>
+        <table>
+          <tr><td>Lundi</td><td>7h30 à 19h00</td></tr>
+          <tr><td>Mardi</td><td>7h30 à 19h00</td></tr>
+          <tr><td>Mercredi</td><td>7h30 à 19h00</td></tr>
+          <tr><td>Jeudi</td><td>7h30 à 19h00</td></tr>
+          <tr><td>Vendredi</td><td>7h30 à 18h00</td></tr>
+          <tr><td>Samedi</td><td>7h30 à 12h00</td></tr>
+          <tr class="ferme"><td>Dimanche</td><td>Fermé</td></tr>
+        </table>
+        <p class="note">Note Google&nbsp;: 4,8 sur 5, 20 avis.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="cadre pied-grille">
+    <div>
+      <b>Bardet Ludovic</b>
+      <p>Entreprise de peinture à Épinal. Peinture, papier peint, toile, bandes à joints.</p>
+    </div>
+    <div>
+      <h4>Coordonnées</h4>
+      <ul>
+        <li><a href="tel:0645115663">06 45 11 56 63</a></li>
+        <li><a href="mailto:ludovic.bardet.88@gmail.com">ludovic.bardet.88@gmail.com</a></li>
+        <li>5 rue de Nancy, 88000 Épinal</li>
+        <li><a href="https://www.facebook.com/profile.php?id=61553105712283" rel="noopener" target="_blank">Page Facebook</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Horaires</h4>
+      <ul>
+        <li>Lundi au jeudi&nbsp;: 7h30 à 19h00</li>
+        <li>Vendredi&nbsp;: 7h30 à 18h00</li>
+        <li>Samedi&nbsp;: 7h30 à 12h00</li>
+        <li>Dimanche&nbsp;: fermé</li>
+      </ul>
+    </div>
+  </div>
+  <p class="proposition">Proposition de Nicolas Masset pour Bardet Ludovic, entreprise de peinture</p>
+</footer>
+<script>
+(function(){
+  var d=document.documentElement;
+  if(!('IntersectionObserver' in window)) return;
+  d.classList.add('js');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>

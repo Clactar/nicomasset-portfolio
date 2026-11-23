@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>FluffyPaws, toilettage, promenade et pet sitting à domicile à Voiron</title>
+<meta name="description" content="FluffyPaws : photographie, toilettage et pet sitting à domicile, secteur Voiron et alentours. Informations et rendez-vous au 07 81 74 73 03.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%236B2D4B'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia, serif' font-size='36' fill='%23F6ECE8'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fond:#F6ECE8; --fond-2:#EFDFD8; --creme:#FDF7F4; --prune:#6B2D4B; --prune-fonce:#4E1F37; --nuit:#2D1422;
+  --texte:#33202A; --texte-2:#6E5560; --rose:#E7C3C3; --filet:#E4CFC9;
+  --ombre:0 30px 60px -34px rgba(78,31,55,.55);
+  --titre:'Young Serif', Georgia, serif; --corps:'Nunito', 'Trebuchet MS', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--texte);font-family:var(--corps);font-size:18px;line-height:1.65}
+::selection{background:var(--prune);color:var(--creme)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--prune);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:var(--titre);font-weight:400;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.wrap{max-width:1248px;margin-inline:auto;padding-inline:clamp(20px,4vw,44px)}
+.nowrap{white-space:nowrap}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:14px 30px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none;border:2px solid transparent;transition:transform .25s ease,background-color .25s ease,color .25s ease,box-shadow .25s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-plein{background:var(--prune);color:var(--creme);box-shadow:0 18px 32px -18px rgba(107,45,75,.9)}
+.btn-plein:hover{background:var(--prune-fonce);box-shadow:0 22px 36px -18px rgba(107,45,75,1)}
+.btn-contour{border-color:var(--prune);color:var(--prune)}
+.btn-contour:hover{background:var(--prune);color:var(--creme)}
+
+/* en-tête */
+.tete .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:24px}
+.marque{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--titre);font-size:28px;line-height:1;color:var(--prune)}
+.marque i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--prune);color:var(--creme);font-style:normal;font-size:20px}
+.tete nav{display:flex;align-items:center;gap:30px;font-size:16px;font-weight:700}
+.tete nav a{text-decoration:none;color:var(--texte-2);transition:color .2s}
+.tete nav a:hover{color:var(--prune)}
+.tete nav .pill{color:var(--creme);background:var(--prune);padding:11px 22px;border-radius:999px;transition:background-color .25s}
+.tete nav .pill:hover{color:var(--creme);background:var(--prune-fonce)}
+
+/* héros */
+.heros{padding:40px 0 0}
+.heros .h-grille{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-areas:"titre photo" "texte photo";column-gap:72px;align-items:center}
+.heros h1{grid-area:titre;align-self:end}
+.heros .h-texte{grid-area:texte;align-self:start}
+.rond{grid-area:photo}
+.heros h1{font-size:clamp(40px,5.4vw,76px);color:var(--texte)}
+.heros h1 em{font-style:normal;color:var(--prune)}
+.chapo{margin-top:28px;font-size:20px;color:var(--texte-2);max-width:540px}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.note-rdv{margin-top:20px;font-size:16px;color:var(--texte-2)}
+.note-rdv a{color:var(--prune);font-weight:700}
+
+.rond{position:relative;justify-self:center;width:min(520px,100%);padding:0 0 40px}
+.rond::before{content:"";position:absolute;inset:-18px -18px auto auto;width:100%;aspect-ratio:1;border-radius:50%;border:2px solid var(--rose);z-index:0}
+.rond .cercle{position:relative;z-index:1;margin:0;border-radius:50%;overflow:hidden;box-shadow:var(--ombre);aspect-ratio:1}
+.rond .cercle img{width:100%;height:100%;object-fit:cover;object-position:50% 64%}
+.rond .petit{position:absolute;z-index:2;right:-6px;top:6%;width:min(150px,30%);aspect-ratio:1;margin:0;border-radius:50%;overflow:hidden;border:6px solid var(--creme);box-shadow:0 20px 40px -22px rgba(78,31,55,.7)}
+.rond .petit img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.pastille{position:absolute;z-index:3;left:-10px;bottom:52px;max-width:min(330px,92%);background:var(--creme);color:var(--texte);padding:14px 20px 15px;border-radius:20px;box-shadow:0 24px 44px -24px rgba(78,31,55,.6);font-size:16px;line-height:1.4}
+.pastille b{display:block;font-family:var(--titre);font-weight:400;font-size:19px;color:var(--prune);margin-bottom:2px}
+
+/* faits */
+.faits{margin-top:72px}
+.faits ul{list-style:none;margin:0;padding:22px 34px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;background:var(--creme);border-radius:22px;box-shadow:0 24px 50px -38px rgba(78,31,55,.5)}
+.faits li{font-size:16px;line-height:1.45;color:var(--texte-2)}
+.faits li strong{display:block;font-family:var(--titre);font-weight:400;font-size:21px;color:var(--texte);margin-bottom:2px}
+.faits a{color:inherit}
+
+/* prestations */
+.metiers{padding:128px 0 112px}
+.metiers .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:end;margin-bottom:56px}
+.metiers h2{font-size:clamp(34px,3.8vw,52px)}
+.metiers .intro p{color:var(--texte-2);max-width:520px}
+.quatre{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.carte{background:var(--creme);border-radius:24px;padding:34px 32px 30px;box-shadow:0 26px 50px -40px rgba(78,31,55,.55)}
+.carte h3{font-size:28px;color:var(--prune);margin-bottom:6px}
+.carte .sous{font-size:16px;color:var(--texte-2);margin-bottom:18px}
+.tarifs{list-style:none;margin:0;padding:0}
+.tarifs li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0;border-top:1px solid var(--filet);font-size:17px}
+.tarifs li:first-child{border-top:0}
+.tarifs .prix{white-space:nowrap;font-weight:800;color:var(--texte)}
+.tarifs .prix small{font-weight:600;font-size:15px;color:var(--texte-2)}
+.toilettage{position:relative;padding-bottom:30px}
+.toilettage .vignette{float:right;margin:-70px -14px 8px 22px;width:min(170px,42%);transform:rotate(4deg);background:var(--creme);padding:8px 8px 12px;border-radius:14px;box-shadow:0 24px 40px -22px rgba(78,31,55,.7)}
+.toilettage .vignette img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
+.pile{display:grid;gap:28px}
+.carte.fonce{background:var(--prune);color:var(--creme)}
+.carte.fonce h3{color:var(--creme)}
+.carte.fonce .sous{color:#E7CBD6}
+.carte.fonce .tarifs li{border-color:rgba(253,247,244,.18)}
+.carte.fonce .tarifs .prix{color:var(--creme)}
+.deplacement{margin-top:28px;font-size:16px;color:var(--texte-2)}
+
+/* séance photo, fond sombre */
+.photo{background:var(--nuit);color:var(--creme);padding:120px 0;border-radius:40px 40px 0 0}
+.photo .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:88px;align-items:center}
+.cadre-noir{position:relative;margin:0}
+.cadre-noir img{width:100%;aspect-ratio:1;object-fit:cover;object-position:30% 50%;border-radius:22px;box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+.cadre-noir figcaption{position:absolute;left:18px;bottom:18px;background:rgba(253,247,244,.94);color:var(--texte);font-weight:700;font-size:16px;padding:9px 16px;border-radius:999px}
+.photo h2{font-size:clamp(34px,3.8vw,52px)}
+.photo .citation{margin-top:26px;font-family:var(--titre);font-size:clamp(22px,2vw,27px);line-height:1.35;color:#F1D9E2}
+.photo .citation span{display:block;margin-top:12px;font-family:var(--corps);font-size:16px;color:#C9AAB8}
+.formules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.formules div{border:1px solid rgba(253,247,244,.2);border-radius:18px;padding:18px 18px 16px}
+.formules b{display:block;font-family:var(--titre);font-weight:400;font-size:30px;white-space:nowrap}
+.formules span{font-size:16px;color:#D8BFCA}
+.photo .actions .btn-plein{background:var(--creme);color:var(--prune)}
+.photo .actions .btn-plein:hover{background:#fff4ee}
+.photo .actions .btn-contour{border-color:rgba(253,247,244,.6);color:var(--creme)}
+.photo .actions .btn-contour:hover{background:var(--creme);color:var(--prune)}
+
+/* compagnons */
+.compagnons{padding:120px 0 128px;background:var(--fond-2)}
+.compagnons .entete{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px}
+.compagnons h2{font-size:clamp(34px,3.8vw,52px);max-width:640px}
+.compagnons .entete p{max-width:360px;color:var(--texte-2)}
+.mur{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr) minmax(0,1fr);gap:28px;align-items:start}
+.mur figure{margin:0;position:relative}
+.mur figcaption{font-size:16px;color:var(--texte-2);margin-top:12px}
+.m-grand img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;border-radius:200px 200px 22px 22px;box-shadow:var(--ombre)}
+.m-milieu{margin-top:96px !important}
+.m-milieu img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;box-shadow:var(--ombre)}
+.m-droite{display:grid;gap:8px;padding-top:24px}
+.m-droite figure{width:min(260px,100%)}
+.m-droite .rond-b{width:min(200px,80%);justify-self:end;margin-top:-34px !important}
+.m-droite img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid var(--creme);box-shadow:0 22px 40px -24px rgba(78,31,55,.7)}
+.m-droite figcaption{padding-left:12px}
+
+/* avis + contact */
+.contact{padding:120px 0}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:start}
+.contact h2{font-size:clamp(34px,3.8vw,52px)}
+.contact .texte p{margin-top:22px;color:var(--texte-2);max-width:500px}
+.note{display:flex;align-items:center;gap:22px;margin-top:40px;padding:24px 26px;background:var(--creme);border-radius:22px;box-shadow:0 26px 50px -40px rgba(78,31,55,.55);max-width:480px}
+.note .chiffre{font-family:var(--titre);font-size:54px;line-height:1;color:var(--prune);white-space:nowrap}
+.note p{margin:0 !important;color:var(--texte) !important;font-size:17px}
+.note a{color:var(--prune);font-weight:700}
+.fiche{background:var(--creme);border-radius:28px;padding:38px 38px 34px;box-shadow:var(--ombre)}
+.fiche h3{font-size:26px;margin-bottom:14px}
+.jours{list-style:none;margin:0 0 28px;padding:0}
+.jours li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--filet)}
+.jours li:first-child{border-top:0}
+.jours b{font-weight:700}
+.coord{display:grid;gap:10px;font-size:17px}
+.coord a{color:var(--prune);font-weight:700;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+.fiche .btn{width:100%;margin-top:26px}
+
+/* pied */
+.pied{background:var(--nuit);color:#EAD6DE;padding:80px 0 36px}
+.pied .grille{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:48px}
+.pied .nom{font-family:var(--titre);font-size:32px;color:var(--creme);margin-bottom:10px}
+.pied h4{margin:0 0 10px;font-size:16px;font-weight:800;color:var(--creme)}
+.pied p,.pied li{font-size:16px;line-height:1.7}
+.pied ul{list-style:none;margin:0;padding:0}
+.pied a{color:var(--creme);overflow-wrap:anywhere}
+.proposition{margin-top:56px;padding-top:20px;border-top:1px solid rgba(234,214,222,.16);font-size:16px;color:#B596A5}
+
+/* apparition douce des photos */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+.js .rv.vu{opacity:1;transform:none}
+.js .rv.vu.tourne{transform:rotate(4deg)}
+
+@media (max-width:1060px){
+  .photo .wrap,.contact .wrap,.metiers .intro{grid-template-columns:minmax(0,1fr);gap:48px}
+  .heros .h-grille{grid-template-columns:minmax(0,1fr);grid-template-areas:"titre" "photo" "texte";row-gap:36px}
+  .quatre{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .toilettage{grid-column:1/-1}
+  .faits ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .photo .cadre-noir{max-width:560px}
+}
+@media (max-width:820px){
+  .tete nav a:not(.pill){display:none}
+  .heros{padding-top:8px}
+  .rond{width:min(440px,92%);padding-bottom:24px}
+  .heros .h-grille{row-gap:28px}
+  .mur{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .m-milieu{margin-top:48px !important}
+  .m-droite{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .m-droite .rond-b{justify-self:start;margin-top:40px !important}
+  .compagnons .entete{display:block}
+  .compagnons .entete p{margin-top:18px}
+  .pied .grille{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:620px){
+  body{font-size:17px}
+  .quatre{grid-template-columns:minmax(0,1fr)}
+  .faits ul{grid-template-columns:minmax(0,1fr);padding:22px 24px;gap:16px}
+  .metiers,.compagnons,.contact{padding:88px 0}
+  .photo{padding:88px 0;border-radius:28px 28px 0 0}
+  .formules{grid-template-columns:minmax(0,1fr)}
+  .mur{grid-template-columns:minmax(0,1fr)}
+  .m-milieu{margin-top:0 !important}
+  .m-droite{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding-top:0}
+  .m-droite .rond-b{width:100%;margin-top:40px !important}
+  .fiche{padding:28px 22px}
+  .note{flex-direction:column;align-items:flex-start;gap:8px}
+  .pastille{left:0;bottom:20px}
+  .rond::before{inset:-10px -10px auto auto}
+}
+@media (max-width:420px){
+  .actions .btn{width:100%}
+  .marque{font-size:24px}
+  .marque i{display:none}
+  .tete nav .pill{padding:10px 16px;font-size:15px}
+  .toilettage .vignette{float:none;margin:0 0 18px auto;width:min(150px,60%)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none !important;animation:none !important}
+  .js .rv{opacity:1;transform:none}
+  .js .rv.tourne{transform:rotate(4deg)}
+}
+</style>
+</head>
+<body>
+<header class="tete">
+  <div class="wrap">
+    <a class="marque" href="#haut"><i aria-hidden="true">F</i>FluffyPaws</a>
+    <nav aria-label="Navigation principale">
+      <a href="#prestations">Prestations</a>
+      <a href="#photo">Séance photo</a>
+      <a href="#horaires">Horaires</a>
+      <a class="pill" href="tel:0781747303">07 81 74 73 03</a>
+    </nav>
+  </div>
+</header>
+
+<main id="haut">
+  <section class="heros">
+    <div class="wrap h-grille">
+        <h1>Votre chien toiletté, promené et gardé <em>chez vous</em>, à Voiron.</h1>
+      <div class="h-texte">
+        <p class="chapo">Photographie, toilettage et pet sitting à domicile, secteur Voiron et alentours. Carla vient à vous, avec ses tarifs affichés et un seul numéro pour tout organiser.</p>
+        <div class="actions">
+          <a class="btn btn-plein" href="tel:0781747303">Appeler le 07 81 74 73 03</a>
+          <a class="btn btn-contour" href="#prestations">Voir les tarifs</a>
+        </div>
+        <p class="note-rdv">Informations et prises de rendez-vous par téléphone, ou sur <a href="https://www.facebook.com/profile.php?id=61566827824398">la page Facebook</a>.</p>
+      </div>
+      <div class="rond">
+        <figure class="cercle rv"><img src="assets/fluffypaws-voiron/cocker-anglais-taro-apres-toilettage.webp" alt="Taro, cocker anglais roux, assis devant un portail blanc après son toilettage" width="1200" height="1600" fetchpriority="high"></figure>
+        <figure class="petit rv"><img src="assets/fluffypaws-voiron/cocker-anglais-taro-portrait-pelage.webp" alt="Gros plan de Taro, oreilles aux boucles démêlées" width="1200" height="1600"></figure>
+        <p class="pastille"><b>Taro, cocker anglais</b>Shampooing, brossage, démêlage et petite coupe.</p>
+      </div>
+    </div>
+    <div class="wrap faits">
+      <ul>
+        <li><strong>À domicile</strong>Secteur Voiron et alentours</li>
+        <li><strong>Quatre prestations</strong>Toilettage, promenade, pet sitting, séance photo</li>
+        <li><strong>4,8 sur 5 sur Google</strong><a href="https://www.google.com/maps/search/FluffyPaws+Voiron">21 avis sur la fiche</a></li>
+        <li><strong>7 jours sur 7</strong>Lundi au samedi 9&nbsp;h à 20&nbsp;h, dimanche 10&nbsp;h à 17&nbsp;h</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="metiers" id="prestations">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Les prestations et leurs tarifs</h2>
+        <p>Le toilettage se fait chez vous, comme la promenade et le pet sitting. Pour toute autre demande, Carla vous fait un devis.</p>
+      </div>
+      <div class="quatre">
+        <article class="carte toilettage">
+          <figure class="vignette rv tourne"><img src="assets/fluffypaws-voiron/teckel-poil-dur-portrait.webp" alt="Teckel à poil dur noir et feu assis sur un plaid" width="1451" height="1600" loading="lazy"></figure>
+          <h3>Toilettage</h3>
+          <p class="sous">Tarifs à partir de, selon votre chien.</p>
+          <ul class="tarifs">
+            <li><span>Bain et séchage</span><span class="prix"><small>dès</small> 35&nbsp;€</span></li>
+            <li><span>Coupe tondeuse</span><span class="prix"><small>dès</small> 55&nbsp;€</span></li>
+            <li><span>Coupe ciseaux</span><span class="prix"><small>dès</small> 65&nbsp;€</span></li>
+            <li><span>Épilation</span><span class="prix"><small>dès</small> 80&nbsp;€</span></li>
+            <li><span>Coupe des griffes</span><span class="prix">15&nbsp;€</span></li>
+            <li><span>Autres demandes</span><span class="prix">sur devis</span></li>
+          </ul>
+        </article>
+        <article class="carte fonce">
+          <h3>Promenade</h3>
+          <p class="sous">Seul ou au forfait.</p>
+          <ul class="tarifs">
+            <li><span>30 minutes</span><span class="prix">15&nbsp;€</span></li>
+            <li><span>45 minutes</span><span class="prix">20&nbsp;€</span></li>
+            <li><span>1 heure</span><span class="prix">23&nbsp;€</span></li>
+            <li><span>5 promenades de 30 minutes</span><span class="prix">65&nbsp;€</span></li>
+            <li><span>5 promenades d'une heure</span><span class="prix">105&nbsp;€</span></li>
+            <li><span>Autres demandes</span><span class="prix">sur devis</span></li>
+          </ul>
+        </article>
+        <article class="carte">
+          <h3>Pet sitting</h3>
+          <p class="sous">Des visites chez vous.</p>
+          <ul class="tarifs">
+            <li><span>30 minutes</span><span class="prix">15&nbsp;€</span></li>
+            <li><span>1 heure</span><span class="prix">25&nbsp;€</span></li>
+            <li><span>2 heures</span><span class="prix">40&nbsp;€</span></li>
+            <li><span>5 visites d'une heure</span><span class="prix">105&nbsp;€</span></li>
+            <li><span>5 visites de 2 heures</span><span class="prix">180&nbsp;€</span></li>
+            <li><span>Autres demandes</span><span class="prix">sur devis</span></li>
+          </ul>
+        </article>
+      </div>
+      <p class="deplacement">Les tarifs affichés n'incluent pas les frais de déplacement.</p>
+    </div>
+  </section>
+
+  <section class="photo" id="photo">
+    <div class="wrap">
+      <figure class="cadre-noir rv">
+        <img src="assets/fluffypaws-voiron/berger-allemand-profil-fond-noir-signe.webp" alt="Tête de berger allemand sur fond noir, oreilles dressées" width="1600" height="1083" loading="lazy">
+        <figcaption>Séance photo FluffyPaws</figcaption>
+      </figure>
+      <div>
+        <h2>Une séance photo pour votre compagnon</h2>
+        <p class="citation">« Vous souhaitez obtenir de magnifiques clichés de votre meilleur ami ? Réservez dès maintenant votre shooting photo ! »<span>Carla, sur la page FluffyPaws</span></p>
+        <div class="formules">
+          <div><b>50&nbsp;€</b><span>5 photos</span></div>
+          <div><b>95&nbsp;€</b><span>10 photos</span></div>
+          <div><b>170&nbsp;€</b><span>20 photos</span></div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-plein" href="tel:0781747303">Réserver au 07 81 74 73 03</a>
+          <a class="btn btn-contour" href="mailto:cantonio1845@gmail.com">Écrire un mail</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="compagnons">
+    <div class="wrap">
+      <div class="entete">
+        <h2>Des oreilles, des poils et des regards</h2>
+        <p>Quelques chiens photographiés par FluffyPaws, publiés sur sa page.</p>
+      </div>
+      <div class="mur">
+        <figure class="m-grand rv"><img src="assets/fluffypaws-voiron/berger-blanc-terrasse-jardin.webp" alt="Berger blanc debout sur une terrasse en bois au soleil" width="1201" height="1600" loading="lazy"><figcaption>Un berger blanc, en plein soleil</figcaption></figure>
+        <figure class="m-milieu rv"><img src="assets/fluffypaws-voiron/spitz-blanc-pelage-gonflant.webp" alt="Petit spitz blanc crème au pelage gonflé assis sur une chaise" width="1338" height="1600" loading="lazy"><figcaption>Un petit spitz au pelage gonflant</figcaption></figure>
+        <div class="m-droite">
+          <figure class="rv rond-a"><img src="assets/fluffypaws-voiron/chiot-berger-tricolore-couche.webp" alt="Jeune chien de type berger gris, feu et blanc, couché" width="1600" height="1589" loading="lazy"><figcaption>Un jeune berger, regard droit</figcaption></figure>
+          <figure class="rv rond-b"><img src="assets/fluffypaws-voiron/petit-chien-roux-poil-long.webp" alt="Petit chien roux à poil long couché sur un carrelage clair" width="1600" height="1450" loading="lazy"><figcaption>Un petit roux à poil long</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="horaires">
+    <div class="wrap">
+      <div class="texte">
+        <h2>Un appel, et Carla passe chez vous</h2>
+        <p>Pour toutes demandes d'informations ou prises de rendez-vous, le plus simple est d'appeler le 07&nbsp;81&nbsp;74&nbsp;73&nbsp;03. FluffyPaws se déplace à Voiron et aux alentours.</p>
+        <div class="note">
+          <span class="chiffre">4,8</span>
+          <p>sur 5 sur Google, pour 21 avis.<br><a href="https://www.google.com/maps/search/FluffyPaws+Voiron">Lire les avis sur la fiche Google</a></p>
+        </div>
+      </div>
+      <div class="fiche">
+        <h3>Horaires</h3>
+        <ul class="jours">
+          <li><b>Lundi au samedi</b><span class="nowrap">9&nbsp;h à 20&nbsp;h</span></li>
+          <li><b>Dimanche</b><span class="nowrap">10&nbsp;h à 17&nbsp;h</span></li>
+        </ul>
+        <h3>Coordonnées</h3>
+        <div class="coord">
+          <span>Téléphone : <a href="tel:0781747303" class="nowrap">07 81 74 73 03</a></span>
+          <span>Mail : <a href="mailto:cantonio1845@gmail.com">cantonio1845@gmail.com</a></span>
+          <span>Zone : Voiron et alentours, à domicile</span>
+          <span><a href="https://www.facebook.com/profile.php?id=61566827824398">Page Facebook FluffyPaws</a></span>
+        </div>
+        <a class="btn btn-plein" href="tel:0781747303">Appeler FluffyPaws</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="grille">
+      <div>
+        <p class="nom">FluffyPaws</p>
+        <p>Photographie, toilettage et pet sitting à domicile, secteur Voiron et alentours.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:0781747303">07 81 74 73 03</a></li>
+          <li><a href="mailto:cantonio1845@gmail.com">cantonio1845@gmail.com</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61566827824398">Facebook</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Horaires</h4>
+        <ul>
+          <li>Lundi au samedi, 9&nbsp;h à 20&nbsp;h</li>
+          <li>Dimanche, 10&nbsp;h à 17&nbsp;h</li>
+        </ul>
+      </div>
+    </div>
+    <p class="proposition">Proposition de Nicolas Masset pour FluffyPaws</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vu')});return}
+  var io=new IntersectionObserver(function(entrees){entrees.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

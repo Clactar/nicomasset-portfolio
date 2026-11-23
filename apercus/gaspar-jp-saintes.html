@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Jean-Philippe Gaspar, plombier chauffagiste à Saintes</title>
+<meta name="description" content="Jean-Philippe, dépannage plomberie à Saintes : plomberie, chauffage, climatisation, pompe à chaleur. Royan et Saintes. 06 51 06 02 34.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='20' fill='%2324493A'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='36' fill='%23E6ECE7'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fond:#E6ECE7; --fond-fonce:#D9E2DB; --carte:#F5F8F5; --vert:#24493A; --vert-pro:#183428; --nuit:#13211B;
+  --encre:#16231D; --doux:#4F5D56; --filet:#C7D3CA;
+  --titre:'Bricolage Grotesque', 'Trebuchet MS', sans-serif; --texte:'Source Serif 4', Georgia, serif;
+  --ombre:0 30px 60px -34px rgba(19,33,27,.55);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--fond);color:var(--encre);font-family:var(--texte);font-size:18px;line-height:1.65}
+::selection{background:var(--vert);color:var(--fond)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--vert);outline-offset:3px;border-radius:6px}
+.cadre{width:min(1200px, 100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:var(--titre);font-weight:500;line-height:.98;letter-spacing:-.025em;text-wrap:balance}
+p{text-wrap:pretty}
+
+.entete{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 0}
+.marque{text-decoration:none;font-family:var(--titre);line-height:1.1}
+.marque b{display:block;font-weight:600;font-size:22px;letter-spacing:-.01em}
+.marque span{font-size:16px;color:var(--doux)}
+.nav{display:flex;align-items:center;gap:30px;font-family:var(--titre)}
+.nav a.lien{text-decoration:none;color:var(--doux);font-weight:500;transition:color .2s}
+.nav a.lien:hover{color:var(--vert)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:999px;font-family:var(--titre);font-weight:600;font-size:17px;text-decoration:none;border:1.5px solid var(--vert);transition:transform .25s cubic-bezier(.2,.7,.2,1), background-color .25s, color .25s, box-shadow .25s}
+.btn-plein{background:var(--vert);color:#EEF3EF}
+.btn-plein:hover{transform:translateY(-2px);box-shadow:0 16px 30px -16px rgba(24,52,40,.8)}
+.btn-contour{color:var(--vert);background:transparent}
+.btn-contour:hover{background:var(--vert);color:#EEF3EF;transform:translateY(-2px)}
+.btn svg{width:18px;height:18px;flex:none}
+.nav .btn{min-height:46px;padding:10px 22px;font-size:16px}
+
+/* Héros : titre géant qui mord sur la photo */
+.heros{position:relative;padding:24px 0 80px;min-height:720px}
+.heros-photo{position:absolute;right:0;top:24px;width:47%;z-index:1}
+.heros-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:40% 40%;border-radius:20px;box-shadow:var(--ombre)}
+.etiquette{position:absolute;right:16px;bottom:16px;background:rgba(245,248,245,.95);color:var(--encre);font-family:var(--titre);font-weight:500;font-size:16px;padding:8px 15px;border-radius:999px;box-shadow:0 10px 24px -14px rgba(19,33,27,.6);max-width:calc(100% - 32px)}
+.heros-titre{position:relative;z-index:2;padding-top:40px}
+.chapeau{font-family:var(--titre);font-weight:500;color:var(--vert);margin-bottom:18px}
+h1{font-size:clamp(44px, 10.2vw, 148px);max-width:9.2em;text-wrap:initial}
+h1 .l{display:inline;background:var(--fond);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 .14em 0 0;line-height:1.08}
+.heros-texte{position:relative;z-index:2;width:48%;margin-top:26px}
+.heros-texte p{color:var(--doux);max-width:30em}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.horaire-court{margin-top:20px;font-size:16px;color:var(--doux);font-family:var(--titre)}
+
+/* Faits */
+.faits{border-top:1px solid var(--filet);border-bottom:1px solid var(--filet)}
+.faits ul{list-style:none;display:grid;grid-template-columns:repeat(4, minmax(0,1fr))}
+.faits li{padding:30px 24px 30px 0}
+.faits li + li{padding-left:24px;border-left:1px solid var(--filet)}
+.faits b{display:block;font-family:var(--titre);font-weight:500;font-size:30px;line-height:1.1;color:var(--vert);letter-spacing:-.015em}
+.faits span{font-size:16px;color:var(--doux)}
+
+/* Métiers, section sombre */
+.metiers{background:var(--vert);color:#E8EFEA;margin-top:110px;padding:110px 0;border-radius:36px 36px 0 0}
+.metiers-grille{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:72px;align-items:start}
+.metiers h2{font-size:clamp(36px, 4.6vw, 64px);color:#F3F7F4}
+.metiers .intro{margin-top:22px;color:#BFD0C6;max-width:28em}
+.mots{list-style:none;display:flex;flex-wrap:wrap;gap:14px}
+.mots li{font-family:var(--titre);font-weight:500;font-size:clamp(26px, 3.4vw, 46px);line-height:1;letter-spacing:-.02em;padding:18px 28px 20px;border-radius:999px;border:1.5px solid rgba(232,239,234,.35);color:#F3F7F4}
+.mots li.plein{background:#E6ECE7;color:var(--vert);border-color:#E6ECE7}
+.mots-note{margin-top:28px;color:#BFD0C6;font-size:17px}
+
+/* Réalisations en colonnes décalées */
+.real{background:var(--fond-fonce);padding:110px 0 130px}
+.real-tete{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px}
+.real h2{font-size:clamp(36px, 4.6vw, 64px);max-width:11em}
+.real-tete p{max-width:26em;color:var(--doux)}
+.colonnes{display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:32px;align-items:start}
+.col{display:grid;gap:32px}
+.col-2{margin-top:90px}
+.col-3{margin-top:30px}
+.ph{position:relative}
+.ph img{width:100%;object-fit:cover}
+.ph.ronde img{border-radius:20px;box-shadow:var(--ombre)}
+.ph.carree img{border-radius:12px}
+.ph.passe{background:var(--carte);padding:12px 12px 14px;border-radius:16px;box-shadow:0 26px 46px -32px rgba(19,33,27,.55);width:min(300px, 100%)}
+.ph.passe img{border-radius:8px}
+.ph.passe figcaption{font-size:16px;color:var(--doux);padding:10px 4px 0;line-height:1.35}
+.ph.passe.penche{transform:rotate(-2deg);justify-self:end}
+.ph.passe.penche2{transform:rotate(1.8deg)}
+.legende{position:absolute;left:14px;bottom:14px;background:rgba(245,248,245,.95);font-family:var(--titre);font-weight:500;font-size:16px;padding:8px 14px;border-radius:12px;box-shadow:0 10px 24px -14px rgba(19,33,27,.6);max-width:calc(100% - 28px);line-height:1.3}
+.legende i{font-family:var(--texte);font-style:italic;font-weight:400}
+
+/* Saintes */
+.saintes{padding:130px 0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:80px;align-items:center}
+.polaroid{background:#FAFBF9;padding:14px 14px 18px;border-radius:5px;transform:rotate(-3deg);width:min(320px, 100%);box-shadow:0 34px 60px -36px rgba(19,33,27,.6);justify-self:center}
+.polaroid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:2px}
+.polaroid figcaption{font-family:var(--texte);font-style:italic;font-size:17px;color:var(--doux);padding-top:12px;text-align:center}
+.saintes-texte h2{font-size:clamp(36px, 4.6vw, 64px)}
+.saintes-texte p{margin-top:20px;color:var(--doux);max-width:32em}
+.note{display:flex;align-items:baseline;gap:18px;margin-top:40px;padding-top:28px;border-top:1px solid var(--filet);flex-wrap:wrap}
+.note b{font-family:var(--titre);font-weight:500;font-size:clamp(56px, 6vw, 84px);line-height:.9;color:var(--vert);letter-spacing:-.03em}
+.note span{color:var(--doux)}
+.note a{font-family:var(--titre);font-weight:500;color:var(--vert);text-underline-offset:4px}
+
+/* Contact */
+.contact{padding:0 0 120px}
+.appel{display:block;text-decoration:none;background:var(--carte);border-radius:28px;padding:56px 60px;box-shadow:0 40px 80px -50px rgba(19,33,27,.5);transition:transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s}
+.appel:hover{transform:translateY(-3px);box-shadow:0 50px 90px -50px rgba(19,33,27,.6)}
+.appel span{display:block;font-family:var(--titre);font-weight:500;color:var(--doux)}
+.appel strong{display:block;font-family:var(--titre);font-weight:500;font-size:clamp(40px, 9vw, 132px);line-height:1;letter-spacing:-.035em;color:var(--vert);margin-top:10px}
+.infos{display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:40px;margin-top:56px}
+.infos h3{font-size:26px;margin-bottom:14px}
+.infos ul{list-style:none}
+.infos li{padding:6px 0;border-bottom:1px solid var(--filet);display:flex;justify-content:space-between;gap:12px}
+.infos li span:last-child{white-space:nowrap}
+.infos p{color:var(--doux)}
+.infos a{overflow-wrap:anywhere;text-underline-offset:4px;text-decoration-color:rgba(36,73,58,.4)}
+
+.pied{background:var(--nuit);color:#AEBDB5;padding:68px 0 0}
+.pied-grille{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:48px;padding-bottom:56px}
+.pied b{display:block;font-family:var(--titre);font-weight:600;color:#EEF3EF;font-size:24px;margin-bottom:8px}
+.pied h4{font-family:var(--titre);font-weight:600;font-size:16px;color:#EEF3EF;margin-bottom:12px}
+.pied p,.pied li{font-size:16px;line-height:1.7}
+.pied ul{list-style:none}
+.pied a{text-underline-offset:4px;text-decoration-color:rgba(174,189,181,.4)}
+.proposition{border-top:1px solid rgba(174,189,181,.16);padding:18px 0;text-align:center;font-size:16px;color:#7A8A82}
+
+.js .rv{opacity:0;translate:0 22px;transition:opacity .9s ease, translate .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.vu{opacity:1;translate:0 0}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;translate:none;transition:none}
+  .btn,.appel{transition:none}
+}
+
+@media (max-width: 1000px){
+  .faits ul{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .faits li:nth-child(3){padding-left:0;border-left:0}
+  .faits li{border-top:1px solid var(--filet)}
+  .faits li:nth-child(-n+2){border-top:0}
+  .metiers-grille,.saintes{grid-template-columns:minmax(0,1fr);gap:48px}
+  .infos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width: 860px){
+  .nav a.lien{display:none}
+  .heros{min-height:0;display:flex;flex-direction:column;padding:16px 0 64px}
+  .heros-titre{order:1;padding-top:8px}
+  .heros-photo{order:2;position:relative;top:auto;right:auto;width:100%;margin-top:24px}
+  .heros-photo img{aspect-ratio:4/4.2;object-position:50% 45%}
+  .heros-texte{order:3;width:100%}
+  h1 .l{background:none;padding:0}
+  .metiers{margin-top:80px;padding:84px 0;border-radius:24px 24px 0 0}
+  .real{padding:84px 0 96px}
+  .real-tete{flex-direction:column;align-items:start;gap:16px}
+  .colonnes{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+  .col{gap:18px}
+  .col-2{margin-top:50px}
+  .col-3{grid-column:1/3;margin-top:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .saintes{padding:90px 0}
+  .appel{padding:36px 26px}
+  .pied-grille{grid-template-columns:minmax(0,1fr);gap:30px}
+}
+@media (max-width: 560px){
+  .cadre{width:min(1200px, 100% - 36px)}
+  .marque span{display:none}
+  .faits li,.faits li + li{padding:20px 12px 20px 0}
+  .faits li:nth-child(even){padding-left:16px;border-left:1px solid var(--filet)}
+  .faits b{font-size:24px}
+  .mots li{padding:12px 20px 14px}
+  .ph.passe{padding:7px 7px 9px}
+  .ph.passe figcaption{font-size:16px}
+  .infos{grid-template-columns:minmax(0,1fr);gap:32px}
+  .legende{left:8px;bottom:8px;font-size:16px;padding:6px 10px}
+}
+@media (max-width: 420px){
+  .actions .btn{width:100%}
+  .nav .btn{padding:10px 16px}
+  .colonnes,.col-3{grid-template-columns:minmax(0,1fr)}
+  .col-2{margin-top:0}
+  .col-3{grid-column:auto}
+  .ph.passe{width:100%}
+  .ph.passe.penche{justify-self:stretch}
+}
+@media (max-width: 360px){
+  .nav .btn .num{display:none}
+}
+</style>
+</head>
+<body>
+<header class="cadre entete">
+  <a class="marque" href="#haut"><b>Jean-Philippe Gaspar</b><span>Dépannage plomberie, Saintes</span></a>
+  <nav class="nav" aria-label="Sections">
+    <a class="lien" href="#metiers">Métiers</a>
+    <a class="lien" href="#realisations">Réalisations</a>
+    <a class="lien" href="#contact">Horaires</a>
+    <a class="btn btn-plein" href="tel:0651060234"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="num">Appeler</span></a>
+  </nav>
+</header>
+
+<main id="haut">
+  <section class="cadre heros">
+    <figure class="heros-photo rv">
+      <img src="assets/gaspar-jp-saintes/douche-italienne-colonne-rangement-verte.webp" alt="Douche à l’italienne avec receveur extra-plat, paroi vitrée et colonne de rangement vert sauge" width="1201" height="1600" fetchpriority="high">
+      <figcaption class="etiquette">Douche à l’italienne</figcaption>
+    </figure>
+    <div class="heros-titre">
+      <div class="chapeau">Jean-Philippe, dépannage plomberie</div>
+      <h1><span class="l">Plombier chauffagiste à&nbsp;Saintes.</span></h1>
+    </div>
+    <div class="heros-texte">
+      <p>Artisan plombier chauffagiste à Saintes. Plomberie, chauffage, climatisation, pompe à chaleur&nbsp;: contactez l’entreprise pour demander un rendez-vous.</p>
+      <div class="actions">
+        <a class="btn btn-plein" href="tel:0651060234"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>06 51 06 02 34</a>
+        <a class="btn btn-contour" href="#realisations">Voir les réalisations</a>
+      </div>
+      <p class="horaire-court">Du lundi au vendredi, de 8h00 à 19h00.</p>
+    </div>
+  </section>
+
+  <div class="cadre faits">
+    <ul>
+      <li><b>Saintes</b><span>2 rue Corneille, 17100</span></li>
+      <li><b>Royan et Saintes</b><span>zone d’intervention</span></li>
+      <li><b>4,9 sur 5</b><span>sur Google, 10 avis</span></li>
+      <li><b>8h00 à 19h00</b><span>du lundi au vendredi</span></li>
+    </ul>
+  </div>
+
+  <section class="metiers" id="metiers">
+    <div class="cadre metiers-grille">
+      <div>
+        <h2>Ce qui est écrit sur le camion.</h2>
+        <p class="intro">Les métiers de Jean-Philippe, tels qu’ils sont floqués sur son véhicule, et le dépannage qui donne son nom à l’entreprise.</p>
+      </div>
+      <div>
+        <ul class="mots">
+          <li class="plein">Plomberie</li>
+          <li>Chauffage</li>
+          <li>Climatisation</li>
+          <li>Pompe à chaleur</li>
+          <li class="plein">Dépannage</li>
+        </ul>
+        <p class="mots-note">Salles de bain, douches, WC suspendus, adoucisseurs&nbsp;: voyez plus bas quelques chantiers.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="real" id="realisations">
+    <div class="cadre">
+      <div class="real-tete">
+        <h2>Douches, salles de bain et le reste.</h2>
+        <p>Quelques réalisations publiées par Jean-Philippe sur sa page, de la douche à l’adoucisseur.</p>
+      </div>
+      <div class="colonnes">
+        <div class="col col-1">
+          <figure class="ph ronde rv">
+            <img src="assets/gaspar-jp-saintes/douche-paroi-serigraphiee-novellini.webp" alt="Grande douche avec paroi vitrée sérigraphiée de triangles verts et gris" width="1072" height="1440" loading="lazy" style="aspect-ratio:3/4">
+            <figcaption class="legende"><i>«&nbsp;Paroi Novellini sérigraphiée 140.&nbsp;»</i></figcaption>
+          </figure>
+          <figure class="ph passe penche rv">
+            <img src="assets/gaspar-jp-saintes/douche-carrelage-metro-blanc.webp" alt="Douche maçonnée en carrelage métro blanc" width="720" height="960" loading="lazy" style="aspect-ratio:4/4.4">
+            <figcaption>Douche en carrelage métro blanc.</figcaption>
+          </figure>
+        </div>
+        <div class="col col-2">
+          <figure class="ph ronde rv">
+            <img src="assets/gaspar-jp-saintes/douche-colonne-thermostatique-faience-grise.webp" alt="Douche avec colonne thermostatique sur une bande de faïence rayée" width="900" height="1600" loading="lazy" style="aspect-ratio:3/4.6;object-position:50% 30%">
+            <figcaption class="legende">Colonne thermostatique</figcaption>
+          </figure>
+          <figure class="ph passe penche2 rv">
+            <img src="assets/gaspar-jp-saintes/meuble-double-vasque-bleu-miroir.webp" alt="Meuble double vasque bleu pétrole et grand miroir" width="528" height="960" loading="lazy" style="aspect-ratio:4/4.2;object-position:50% 45%">
+            <figcaption>Meuble double vasque bleu pétrole.</figcaption>
+          </figure>
+        </div>
+        <div class="col col-3">
+          <figure class="ph carree rv">
+            <img src="assets/gaspar-jp-saintes/adoucisseur-filtre-installation.webp" alt="Adoucisseur posé au sol avec filtre à cartouche et vannes" width="900" height="1600" loading="lazy" style="aspect-ratio:1/1;object-position:50% 55%;box-shadow:var(--ombre)">
+            <figcaption class="legende">Adoucisseur et filtre</figcaption>
+          </figure>
+          <figure class="ph ronde rv">
+            <img src="assets/gaspar-jp-saintes/wc-suspendu-plaque-de-commande.webp" alt="WC suspendu blanc, bâti coffré avec tablette bois" width="1200" height="1600" loading="lazy" style="aspect-ratio:4/4.6;object-position:50% 40%">
+            <figcaption class="legende">WC suspendu, bâti coffré</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cadre saintes">
+    <figure class="polaroid rv">
+      <img src="assets/gaspar-jp-saintes/camion-devant-arc-de-germanicus-saintes.webp" alt="Camionnette blanche floquée Dépannage plomberie Jean-Philippe devant l’Arc de Germanicus à Saintes" width="830" height="830" loading="lazy">
+      <figcaption>Le camion, devant l’Arc de Germanicus.</figcaption>
+    </figure>
+    <div class="saintes-texte">
+      <h2>Installé à Saintes, il intervient aussi à Royan.</h2>
+      <p>L’entreprise a son adresse au 2 rue Corneille, à Saintes. Sa zone d’intervention&nbsp;: Royan et Saintes.</p>
+      <div class="note">
+        <b>4,9</b><span>sur 5 sur Google, 10 avis.</span>
+        <a href="https://www.google.com/maps/search/Gaspar+Jean-Philippe+Saintes" rel="noopener" target="_blank">Lire les avis sur Google</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cadre contact" id="contact">
+    <a class="appel" href="tel:0651060234">
+      <span>Une fuite, une douche à refaire, un chauffage&nbsp;? Appelez Jean-Philippe.</span>
+      <strong>06 51 06 02 34</strong>
+    </a>
+    <div class="infos">
+      <div>
+        <h3>Horaires</h3>
+        <ul>
+          <li><span>Lundi</span><span>8h00 à 19h00</span></li>
+          <li><span>Mardi</span><span>8h00 à 19h00</span></li>
+          <li><span>Mercredi</span><span>8h00 à 19h00</span></li>
+          <li><span>Jeudi</span><span>8h00 à 19h00</span></li>
+          <li><span>Vendredi</span><span>8h00 à 19h00</span></li>
+          <li><span>Samedi et dimanche</span><span>fermé</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Adresse</h3>
+        <p>2 rue Corneille<br>17100 Saintes</p>
+        <p style="margin-top:12px">Zone d’intervention&nbsp;: Royan et Saintes.</p>
+      </div>
+      <div>
+        <h3>Écrire</h3>
+        <p><a href="mailto:plombier17100@gmail.com">plombier17100@gmail.com</a></p>
+        <p style="margin-top:12px"><a href="https://www.facebook.com/jeanphilippesaintes/" rel="noopener" target="_blank">Page Facebook</a></p>
+        <div class="actions"><a class="btn btn-contour" href="mailto:plombier17100@gmail.com">Écrire un mail</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="cadre pied-grille">
+    <div>
+      <b>Jean-Philippe Gaspar</b>
+      <p>Dépannage plomberie à Saintes. Plombier chauffagiste&nbsp;: plomberie, chauffage, climatisation, pompe à chaleur.</p>
+    </div>
+    <div>
+      <h4>Coordonnées</h4>
+      <ul>
+        <li><a href="tel:0651060234">06 51 06 02 34</a></li>
+        <li><a href="mailto:plombier17100@gmail.com">plombier17100@gmail.com</a></li>
+        <li>2 rue Corneille, 17100 Saintes</li>
+        <li><a href="https://www.facebook.com/jeanphilippesaintes/" rel="noopener" target="_blank">Page Facebook</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Horaires</h4>
+      <ul>
+        <li>Lundi au vendredi&nbsp;: 8h00 à 19h00</li>
+        <li>Samedi et dimanche&nbsp;: fermé</li>
+      </ul>
+    </div>
+  </div>
+  <p class="proposition">Proposition de Nicolas Masset pour Jean-Philippe Dépannage Plomberie Saintes</p>
+</footer>
+<script>
+(function(){
+  var d=document.documentElement;
+  if(!('IntersectionObserver' in window)) return;
+  d.classList.add('js');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>

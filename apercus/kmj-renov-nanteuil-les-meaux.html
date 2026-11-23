@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>KMJ.Rénov, maçonnerie et rénovation à Nanteuil-lès-Meaux</title>
+<meta name="description" content="KMJ.Rénov à Nanteuil-lès-Meaux : maçonnerie et rénovation, étanchéité et cuvelage, revêtements de sol. Devis et conseils gratuits au 06 67 59 56 83.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%235D6B2F'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='36' fill='%23F1EBDF'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fond:#F1EBDF; --fond-2:#E7DFCE; --carte:#FAF7F0; --encre:#26281E; --doux:#595A4C; --filet:#D6CCB8;
+  --olive:#5D6B2F; --olive-pro:#4A5625; --olive-clair:#C3CD94; --sombre:#272B1D; --sur-sombre:#D6D3C2;
+  --titre:'Libre Caslon Display', Georgia, serif; --texte:'Albert Sans', 'Trebuchet MS', sans-serif;
+  --ombre:0 30px 60px -34px rgba(39,43,29,.55);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--fond);color:var(--encre);font-family:var(--texte);font-size:18px;line-height:1.62}
+::selection{background:var(--olive);color:var(--carte)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--olive);outline-offset:3px;border-radius:6px}
+.cadre{width:min(1200px, 100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:var(--titre);font-weight:400;line-height:1.06;letter-spacing:-.005em;text-wrap:balance}
+p{text-wrap:pretty}
+
+/* En-tête */
+.entete{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0 24px}
+.marque{display:flex;align-items:baseline;gap:2px;text-decoration:none;font-family:var(--titre);font-size:30px;line-height:1}
+.marque span{color:var(--olive)}
+.nav{display:flex;align-items:center;gap:30px}
+.nav .lien{text-decoration:none;color:var(--doux);font-weight:500;transition:color .2s}
+.nav .lien:hover{color:var(--olive)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 28px;border-radius:999px;font-family:var(--texte);font-weight:600;font-size:17px;text-decoration:none;border:1.5px solid var(--olive);transition:transform .25s cubic-bezier(.2,.7,.2,1), background-color .25s, color .25s, box-shadow .25s, border-color .25s;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-plein{background:var(--olive);color:var(--carte)}
+.btn-plein:hover{background:var(--olive-pro);border-color:var(--olive-pro);transform:translateY(-2px);box-shadow:0 18px 30px -16px rgba(74,86,37,.85)}
+.btn-contour{color:var(--olive);background:transparent}
+.btn-contour:hover{background:var(--olive);color:var(--carte);transform:translateY(-2px)}
+.nav .btn{min-height:46px;padding:10px 22px;font-size:16px}
+
+/* Héros : photo de la terrasse pleine largeur, bandeau clair à gauche par-dessus */
+.heros{position:relative}
+.heros-photo{position:relative}
+.heros-photo img{width:100%;height:clamp(560px, 47vw, 680px);object-fit:cover;object-position:50% 40%;border-radius:26px;box-shadow:var(--ombre)}
+.etiquette{position:absolute;right:20px;bottom:20px;max-width:calc(100% - 40px);background:rgba(250,247,240,.96);color:var(--encre);font-size:16px;font-weight:500;line-height:1.35;padding:9px 16px;border-radius:999px;box-shadow:0 12px 26px -16px rgba(39,43,29,.7)}
+.bandeau{position:absolute;z-index:2;left:36px;top:36px;bottom:36px;width:min(540px, 46%);background:var(--carte);border-radius:20px;padding:46px 44px 42px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 40px 70px -40px rgba(39,43,29,.7)}
+.lieu{font-weight:600;color:var(--olive);font-size:17px}
+h1{margin-top:14px;font-size:clamp(44px, 4.5vw, 64px)}
+h1 span{color:var(--olive)}
+.chapo{margin-top:20px;color:var(--doux);max-width:30em}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* Faits */
+.faits{list-style:none;display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:24px;padding:44px 0 0}
+.faits li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline}
+.faits li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--olive);transform:translateY(-3px)}
+.faits b{font-family:var(--titre);font-weight:400;font-size:26px;line-height:1.15}
+.faits span{grid-column:2;font-size:16px;color:var(--doux)}
+.faits a{text-decoration:none;display:contents}
+
+/* Citation et prestations */
+.savoir{padding:130px 0 110px}
+.citation{font-family:var(--titre);font-size:clamp(30px, 3.6vw, 50px);line-height:1.18;max-width:21em;text-wrap:balance}
+.citation span{color:var(--olive)}
+.signe{margin-top:20px;color:var(--doux)}
+.groupes{display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:0;margin-top:72px;border-top:1px solid var(--encre)}
+.groupe{padding:30px 32px 0 0}
+.groupe + .groupe{padding-left:32px;border-left:1px solid var(--filet)}
+.groupe h3{font-size:30px}
+.groupe ul{list-style:none;margin-top:16px}
+.groupe li{padding:9px 0;border-top:1px solid var(--filet);color:var(--doux)}
+.groupe li:first-child{border-top:0}
+
+/* Sous-sol : section sombre */
+.sous-sol{background:var(--sombre);color:var(--sur-sombre);padding:120px 0 130px;border-radius:32px}
+.ss-grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:88px;align-items:center}
+.ss-photos{position:relative;padding:0 0 64px 0}
+.ss-photos .grande img{width:min(440px, 100%);aspect-ratio:3/4;object-fit:cover;object-position:50% 55%;border-radius:200px 200px 20px 20px;box-shadow:0 40px 70px -30px rgba(0,0,0,.75)}
+.ss-photos .detail{position:absolute;right:0;bottom:0;width:min(230px, 46%);background:var(--carte);padding:10px 10px 14px;border-radius:6px;transform:rotate(3deg);box-shadow:0 30px 50px -24px rgba(0,0,0,.8)}
+.ss-photos .detail img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.ss-photos .detail figcaption{color:var(--encre);font-size:16px;font-weight:600;text-align:center;padding-top:10px}
+.sous-sol h2{font-size:clamp(38px, 4.6vw, 64px);color:#F3EFE3}
+.sous-sol .intro{margin-top:20px;max-width:31em}
+.etapes{list-style:none;counter-reset:e;margin-top:34px}
+.etapes li{counter-increment:e;display:grid;grid-template-columns:minmax(0,44px) minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid rgba(214,211,194,.16);color:#EAE6D8}
+.etapes li::before{content:counter(e);font-family:var(--titre);font-size:26px;line-height:1.1;color:var(--olive-clair)}
+.sous-sol .fin{margin-top:26px;font-family:var(--titre);font-size:24px;color:#F3EFE3}
+
+/* Sols : deux photos en escalier */
+.sols{padding:130px 0 120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:88px;align-items:center}
+.sols h2{font-size:clamp(36px, 4.4vw, 60px)}
+.sols p{margin-top:20px;color:var(--doux);max-width:31em}
+.sols .points{list-style:none;margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
+.sols .points li{background:var(--carte);border-radius:999px;padding:7px 16px;font-size:16px;font-weight:500;box-shadow:0 10px 24px -18px rgba(39,43,29,.6)}
+.escalier{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.escalier figure{position:relative}
+.escalier img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;box-shadow:var(--ombre)}
+.escalier .bas{margin-top:96px}
+.escalier .etiquette{left:12px;right:auto;bottom:12px;max-width:calc(100% - 24px)}
+
+/* Mur extérieur : panoramique + carte posée */
+.mur{padding:0 0 130px}
+.mur-photo{position:relative}
+.mur-photo img{width:100%;aspect-ratio:2.25/1;object-fit:cover;object-position:50% 50%;border-radius:22px;box-shadow:var(--ombre)}
+.mur-photo .etiquette{left:20px;right:auto;bottom:auto;top:20px}
+.mur-carte{position:relative;z-index:2;background:var(--carte);border-radius:22px;padding:38px 42px;box-shadow:0 40px 70px -40px rgba(39,43,29,.65);width:min(560px, 100%);margin:-120px 48px 0 auto}
+.mur-carte h2{font-size:clamp(30px, 3vw, 40px)}
+.mur-carte ul{list-style:none;margin-top:16px}
+.mur-carte li{padding:8px 0;border-top:1px solid var(--filet);color:var(--doux)}
+
+/* Contact */
+.contact{background:var(--fond-2);padding:120px 0}
+.contact-grille{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:72px;align-items:start}
+.contact h2{font-size:clamp(38px, 4.6vw, 62px)}
+.contact-gauche > p{margin-top:20px;color:var(--doux);max-width:32em}
+.gros-tel{display:inline-block;margin-top:26px;font-family:var(--titre);font-size:clamp(38px, 4.6vw, 58px);line-height:1;color:var(--olive);text-decoration:none;white-space:nowrap;transition:color .2s}
+.gros-tel:hover{color:var(--olive-pro)}
+.liens{list-style:none;margin-top:30px}
+.liens li{padding:12px 0;border-top:1px solid var(--filet)}
+.liens small{display:block;font-size:16px;color:var(--doux)}
+.liens a{text-underline-offset:3px;text-decoration-color:rgba(93,107,47,.45)}
+.liens a:hover{color:var(--olive)}
+.semaine{background:var(--carte);border-radius:24px;padding:40px 40px 36px;box-shadow:0 40px 70px -44px rgba(39,43,29,.6)}
+.semaine h3{font-size:32px}
+.jours{list-style:none;margin-top:18px}
+.jours li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--filet)}
+.jours li b{font-weight:600}
+.jours li.ferme span{color:var(--doux)}
+.semaine .note{margin-top:22px;display:flex;align-items:baseline;gap:12px;text-decoration:none}
+.semaine .note b{font-family:var(--titre);font-weight:400;font-size:44px;line-height:1;color:var(--olive)}
+.semaine .note span{color:var(--doux);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(89,90,76,.4)}
+
+/* Pied */
+.pied{background:var(--sombre);color:var(--sur-sombre);padding:72px 0 0}
+.pied-grille{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:48px;padding-bottom:56px}
+.pied b{font-family:var(--titre);font-weight:400;font-size:30px;color:#F3EFE3}
+.pied p{margin-top:12px;max-width:26em}
+.pied h4{font-size:16px;font-weight:600;color:#F3EFE3;margin-bottom:12px}
+.pied ul{list-style:none}
+.pied li{padding:3px 0}
+.pied a{color:#EDE9DC;text-decoration-color:rgba(237,233,220,.35);text-underline-offset:3px}
+.pied a:hover{color:#fff}
+.pied .proposition{max-width:none;margin-top:0;border-top:1px solid rgba(214,211,194,.14);padding:18px 0;text-align:center;font-size:16px;color:#97967F}
+
+/* Apparition douce des photos */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.vu{opacity:1;transform:none}
+.js .detail.rv{transform:rotate(3deg) translateY(28px)}
+.js .detail.rv.vu{transform:rotate(3deg)}
+@media (prefers-reduced-motion:reduce){
+  .js .rv{opacity:1;transform:none;transition:none}
+  .js .detail.rv{transform:rotate(3deg)}
+  .btn{transition:none}
+}
+
+/* Tablette */
+@media (max-width:1080px){
+  .bandeau{width:min(460px, 56%)}
+  .faits{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .groupes{grid-template-columns:minmax(0,1fr)}
+  .groupe,.groupe + .groupe{padding:28px 0 0;border-left:0}
+  .ss-grille{grid-template-columns:minmax(0,1fr);gap:56px}
+  .ss-photos{max-width:560px}
+  .sols{grid-template-columns:minmax(0,1fr);gap:48px}
+  .contact-grille{grid-template-columns:minmax(0,1fr);gap:48px}
+}
+/* Téléphone */
+@media (max-width:760px){
+  body{font-size:17px}
+  .cadre{width:min(1200px, 100% - 40px)}
+  .nav .lien{display:none}
+  .entete{padding:16px 0}
+  .marque{font-size:26px}
+  .heros{display:flex;flex-direction:column}
+  .bandeau{display:contents}
+  .lieu{order:1}
+  h1{order:2;margin-top:10px}
+  .heros-photo{order:3;margin-top:22px}
+  .chapo{order:4;margin-top:24px}
+  .actions{order:5}
+  .heros-photo img{height:auto;aspect-ratio:4/5;object-position:50% 50%;border-radius:20px}
+  .etiquette{right:12px;bottom:12px;max-width:calc(100% - 24px);border-radius:14px;padding:8px 12px}
+  .faits{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:40px}
+  .savoir{padding:88px 0 80px}
+  .groupes{margin-top:48px}
+  .sous-sol{padding:88px 0 96px;border-radius:24px}
+  .ss-photos{padding:0 0 56px}
+  .ss-photos .grande img{width:84%}
+  .sols{padding:88px 0 80px}
+  .escalier{gap:14px}
+  .escalier .bas{margin-top:56px}
+  .escalier .etiquette{font-size:16px}
+  .mur{padding-bottom:96px}
+  .mur-photo img{aspect-ratio:4/3}
+  .mur-carte{margin:-48px 12px 0;width:auto;padding:28px 24px}
+  .contact{padding:88px 0}
+  .semaine{padding:30px 22px 28px}
+  .pied-grille{grid-template-columns:minmax(0,1fr);gap:32px}
+}
+@media (max-width:420px){
+  .actions .btn{width:100%;white-space:normal}
+  .nav .btn{padding:10px 16px}
+  .escalier{grid-template-columns:minmax(0,1fr)}
+  .escalier .bas{margin-top:0;width:86%;margin-left:auto}
+  .escalier .haut{width:86%}
+  .gros-tel{font-size:36px}
+}
+@media (max-width:359px){
+  .nav .btn span{display:none}
+  .nav .btn{width:46px;padding:0}
+}
+</style>
+</head>
+<body>
+
+<div class="cadre">
+  <header class="entete">
+    <a class="marque" href="#haut" aria-label="KMJ.Rénov, retour en haut">KMJ<span>.</span>Rénov</a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="lien" href="#savoir-faire">Savoir-faire</a>
+      <a class="lien" href="#sous-sol">Étanchéité</a>
+      <a class="lien" href="#contact">Horaires et contact</a>
+      <a class="btn btn-plein" href="tel:0667595683" aria-label="Appeler le 06 67 59 56 83"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>06 67 59 56 83</span></a>
+    </nav>
+  </header>
+</div>
+
+<main id="haut">
+  <section class="cadre heros">
+    <figure class="heros-photo">
+      <img src="assets/kmj-renov-nanteuil-les-meaux/escalier-exterieur-carrele-terrasse.webp" alt="Escalier extérieur refait en carrelage clair antidérapant, qui monte vers une terrasse avec baies vitrées" width="1600" height="1200" fetchpriority="high">
+      <figcaption class="etiquette">Escalier en béton brut, carrelé de A à Z</figcaption>
+    </figure>
+    <div class="bandeau">
+      <p class="lieu">Nanteuil-lès-Meaux, 77100</p>
+      <h1>Maçonnerie et rénovation, <span>dedans</span> comme dehors</h1>
+      <p class="chapo">KMJ.Rénov prend vos petits et gros travaux d'intérieur et d'extérieur&nbsp;: maçonnerie, étanchéité et cuvelage, revêtements de sol.</p>
+      <div class="actions">
+        <a class="btn btn-plein" href="tel:0667595683" aria-label="Appeler le 06 67 59 56 83"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>06 67 59 56 83</a>
+        <a class="btn btn-contour" href="#contact">Demander un devis</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="cadre">
+    <ul class="faits">
+      <li><b>Nanteuil-lès-Meaux</b><span>77100</span></li>
+      <li><b>Plus de 13 ans</b><span>dans le gros œuvre du bâtiment</span></li>
+      <li><a href="https://www.google.com/maps?ftid=0x6f228550760f6715:0xc226209c8666ce79" target="_blank" rel="noopener"><b>4,8 sur 5</b><span>19 avis sur Google</span></a></li>
+      <li><b>Devis gratuit</b><span>et conseils gratuits</span></li>
+    </ul>
+  </div>
+
+  <section class="cadre savoir" id="savoir-faire">
+    <p class="citation">« Avec plus de 13 ans d'expérience dans le gros œuvre du bâtiment et les travaux spéciaux, je mets <span>un point d'honneur</span> au travail bien fait. »</p>
+    <p class="signe">KMJ.Rénov, en présentant ses services</p>
+    <div class="groupes">
+      <div class="groupe">
+        <h3>Gros œuvre</h3>
+        <ul>
+          <li>Murs en siporex, parpaing, carreaux de plâtre ou brique</li>
+          <li>Ouverture de mur ou de fenêtre</li>
+          <li>Fondations, dalle en béton, création de terrasse</li>
+          <li>Chape, ragréage, réparation de béton</li>
+        </ul>
+      </div>
+      <div class="groupe">
+        <h3>Second œuvre</h3>
+        <ul>
+          <li>Pose de BA13, doublage alvéolé</li>
+          <li>Placostil, bande simple ou armée</li>
+          <li>Peinture sur murs et plafonds</li>
+        </ul>
+      </div>
+      <div class="groupe">
+        <h3>Sols et étanchéité</h3>
+        <ul>
+          <li>Carrelage et faïence</li>
+          <li>Parquet en lames, sol stratifié</li>
+          <li>Résine de sol</li>
+          <li>Étanchéité et cuvelage</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sous-sol" id="sous-sol">
+    <div class="cadre ss-grille">
+      <div class="ss-photos">
+        <figure class="grande rv">
+          <img src="assets/kmj-renov-nanteuil-les-meaux/sous-sol-cuvelage-cristallisation-couloir.webp" alt="Sous-sol en longueur après traitement&nbsp;: bas des murs enduit gris clair, sol traité" width="1200" height="1600" loading="lazy">
+        </figure>
+        <figure class="detail rv">
+          <img src="assets/kmj-renov-nanteuil-les-meaux/sous-sol-bande-etancheite-fissure.webp" alt="Détail&nbsp;: reprise de fissure traitée par une bande d'étanchéité grise sur un mur en béton" width="1200" height="1600" loading="lazy">
+          <figcaption>Bande sur la fissure</figcaption>
+        </figure>
+      </div>
+      <div>
+        <h2>Un sous-sol qui prenait l'eau, rendu étanche</h2>
+        <p class="intro">Un sous-sol semi-enterré, traité durablement contre les infiltrations par un cuvelage par cristallisation. Les étapes&nbsp;:</p>
+        <ol class="etapes">
+          <li>Préparation du support par ponçage au disque diamant</li>
+          <li>Ouverture des fissures de reprise de bétonnage au disque en V</li>
+          <li>Pose de bandes d'étanchéité à la colle époxy étanche</li>
+          <li>Cuvelage par cristallisation, en deux couches</li>
+          <li>Nettoyage complet de la zone</li>
+        </ol>
+        <p class="fin">Infiltrations, humidité, murs enterrés qui prennent l'eau&nbsp;: diagnostic et devis gratuits.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cadre sols">
+    <div>
+      <h2>Un carrelage posé en chevron</h2>
+      <p>Une pièce à vivre au sol vieilli et terne, entièrement refaite avec un carrelage imitation parquet posé en chevron. La pièce gagne en lumière et paraît plus grande.</p>
+      <ul class="points"><li>Découpe soignée</li><li>Alignement</li><li>Jointoiement propre</li></ul>
+    </div>
+    <div class="escalier">
+      <figure class="haut rv">
+        <img src="assets/kmj-renov-nanteuil-les-meaux/carrelage-pose-chevron-piece-a-vivre-baie.webp" alt="Pièce à vivre au sol carrelé en chevron, baies vitrées ouvertes sur une terrasse" width="1200" height="1600" loading="lazy">
+        <figcaption class="etiquette">Vers la terrasse</figcaption>
+      </figure>
+      <figure class="bas rv">
+        <img src="assets/kmj-renov-nanteuil-les-meaux/carrelage-chevron-salon-escalier-bois.webp" alt="Le même sol en chevron vu dans l'autre sens, départ d'escalier en bois" width="1200" height="1600" loading="lazy">
+        <figcaption class="etiquette">Côté escalier</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="cadre mur">
+    <figure class="mur-photo rv">
+      <img src="assets/kmj-renov-nanteuil-les-meaux/mur-agglos-neuf-portail-rue.webp" alt="Mur neuf en agglos avec portillon et portail anthracite, vu depuis la rue" width="1600" height="911" loading="lazy">
+      <figcaption class="etiquette">Mur extérieur remis au goût du jour</figcaption>
+    </figure>
+    <div class="mur-carte">
+      <h2>Un ancien mur en pierre remplacé par un mur neuf</h2>
+      <ul>
+        <li>Démolition et évacuation de l'ancien mur en pierre et plâtre</li>
+        <li>Fondations&nbsp;: coffrage, ferraillage, coulage</li>
+        <li>Construction d'un mur en agglos</li>
+        <li>Ceinture en tête de mur</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="cadre contact-grille">
+      <div class="contact-gauche">
+        <h2>Parlez-nous de vos travaux</h2>
+        <p>Par téléphone ou par mail. Vous pouvez aussi envoyer un descriptif des travaux, avec les dimensions et une ou plusieurs photos si possible, pour fixer un rendez-vous de devis.</p>
+        <a class="gros-tel" href="tel:0667595683">06 67 59 56 83</a>
+        <div class="actions">
+          <a class="btn btn-plein" href="tel:0667595683">Appeler</a>
+          <a class="btn btn-contour" href="mailto:kmj.renov@gmail.com?subject=Demande%20de%20devis">Envoyer un descriptif</a>
+        </div>
+        <ul class="liens">
+          <li><small>Mail</small><a href="mailto:kmj.renov@gmail.com">kmj.renov@gmail.com</a></li>
+          <li><small>Chantiers en photos</small><a href="https://www.facebook.com/profile.php?id=100087792649931" target="_blank" rel="noopener">Page Facebook</a> et <a href="https://www.instagram.com/kmj.renov" target="_blank" rel="noopener">Instagram kmj.renov</a></li>
+        </ul>
+      </div>
+      <div class="semaine">
+        <h3>Horaires</h3>
+        <ul class="jours">
+          <li><b>Lundi</b><span>7h30 à 18h30</span></li>
+          <li><b>Mardi</b><span>7h30 à 18h30</span></li>
+          <li><b>Mercredi</b><span>7h30 à 18h30</span></li>
+          <li><b>Jeudi</b><span>7h30 à 18h30</span></li>
+          <li><b>Vendredi</b><span>7h30 à 18h30</span></li>
+          <li><b>Samedi</b><span>9h30 à 12h30</span></li>
+          <li class="ferme"><b>Dimanche</b><span>fermé</span></li>
+        </ul>
+        <a class="note" href="https://www.google.com/maps?ftid=0x6f228550760f6715:0xc226209c8666ce79" target="_blank" rel="noopener"><b>4,8</b><span>sur 5, 19 avis sur Google</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="cadre pied-grille">
+    <div>
+      <b>KMJ.Rénov</b>
+      <p>Entreprise de maçonnerie et rénovation à Nanteuil-lès-Meaux. Étanchéité et cuvelage. Revêtements de sol.</p>
+    </div>
+    <div>
+      <h4>Coordonnées</h4>
+      <ul>
+        <li><a href="tel:0667595683">06 67 59 56 83</a></li>
+        <li><a href="mailto:kmj.renov@gmail.com">kmj.renov@gmail.com</a></li>
+        <li>Nanteuil-lès-Meaux, 77100</li>
+        <li><a href="https://www.facebook.com/profile.php?id=100087792649931" target="_blank" rel="noopener">Facebook</a> et <a href="https://www.instagram.com/kmj.renov" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Horaires</h4>
+      <ul>
+        <li>Lundi au vendredi&nbsp;: 7h30 à 18h30</li>
+        <li>Samedi&nbsp;: 9h30 à 12h30</li>
+        <li>Dimanche&nbsp;: fermé</li>
+      </ul>
+    </div>
+  </div>
+  <p class="proposition">Proposition de Nicolas Masset pour KMJ.Rénov</p>
+</footer>
+
+<script>
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Pat' Services, dépannage plomberie et électricité à Bar-le-Duc</title>
+<meta name="description" content="Pat' Services : dépannage plomberie et électricité et divers services, à Bar-le-Duc et environs. Du lundi au samedi, 06 98 66 09 21.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%233A4F66'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='36' fill='%23EFEEEA'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --craie:#EFEEEA; --papier:#F8F7F4; --filet:#D9D7D0;
+  --ardoise:#3A4F66; --ardoise-fonce:#2A3A4D; --nuit:#1E2834;
+  --encre:#1F262E; --encre-douce:#525B65; --cuivre:#B7703F;
+  --ombre:0 30px 60px -34px rgba(30,40,52,.55);
+  --titre:'Schibsted Grotesk',ui-sans-serif,sans-serif; --texte:'Crimson Pro',Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--craie);color:var(--encre);font-family:var(--texte);font-size:20px;line-height:1.55;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ardoise);color:var(--craie)}
+img{display:block;max-width:100%;height:auto}
+figure{margin:0}
+a{color:inherit}
+h1,h2,h3{font-family:var(--titre);font-weight:500;line-height:1.04;margin:0;text-wrap:balance;letter-spacing:-.025em}
+p{margin:0;text-wrap:pretty}
+.wrap{width:min(1200px,100%);margin-inline:auto;padding-inline:clamp(20px,4vw,40px)}
+:focus-visible{outline:2px solid var(--ardoise);outline-offset:3px}
+
+/* en-tête */
+.tete{position:sticky;top:0;z-index:20;background:rgba(239,238,234,.95);border-bottom:1px solid var(--filet)}
+.tete .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:70px}
+.logo{font-family:var(--titre);font-weight:600;font-size:24px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.logo i{font-family:var(--texte);font-weight:400;color:var(--ardoise)}
+.nav{display:flex;align-items:center;gap:28px;font-family:var(--titre);font-size:16px}
+.nav a{text-decoration:none;color:var(--encre-douce)}
+.nav a:hover{color:var(--encre)}
+.nav .pastille-tel{font-weight:500;background:var(--ardoise);color:var(--craie);border-radius:999px;padding:10px 20px;white-space:nowrap;transition:background .25s}
+.nav .pastille-tel:hover{background:var(--nuit);color:var(--craie)}
+.pastille-tel .court{display:none}
+
+/* boutons */
+.boutons{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--titre);font-weight:500;font-size:17px;text-decoration:none;border-radius:999px;padding:15px 28px;border:1.5px solid var(--ardoise);transition:transform .25s ease,background .25s ease,color .25s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-plein{background:var(--ardoise);color:var(--craie)}
+.btn-plein:hover{background:var(--nuit);border-color:var(--nuit)}
+.btn-contour{color:var(--ardoise)}
+.btn-contour:hover{background:var(--ardoise);color:var(--craie)}
+
+/* héros */
+.heros{padding:80px 0 88px}
+.heros .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:80px;align-items:center}
+.lieu{font-family:var(--titre);font-size:16px;color:var(--ardoise);margin-bottom:24px;display:flex;align-items:center;gap:10px}
+.lieu::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cuivre)}
+h1{font-size:clamp(38px,5vw,72px)}
+.nw{white-space:nowrap}
+.chapeau{font-size:23px;line-height:1.5;color:var(--encre-douce);max-width:27em;margin:28px 0 36px}
+.sous-btn{margin-top:20px;font-size:18px;color:var(--encre-douce)}
+.sous-btn b{font-family:var(--titre);font-weight:500;color:var(--encre)}
+
+/* passe-partout et recadrage de la douche */
+.passe{background:var(--papier);padding:18px;border-radius:6px;box-shadow:var(--ombre),0 2px 4px rgba(30,40,52,.06);width:min(460px,100%);justify-self:end;position:relative}
+.recadre{position:relative;overflow:hidden;aspect-ratio:.63;border-radius:3px;background:#cfd2d4}
+.recadre img{position:absolute;max-width:none;width:142.9%;height:120.5%;left:-31.4%;top:-6%;object-fit:cover}
+.etiquette{position:absolute;left:34px;bottom:34px;max-width:calc(100% - 68px);background:var(--papier);color:var(--encre);font-family:var(--titre);font-size:15px;line-height:1.35;padding:10px 14px;border-radius:10px;box-shadow:0 12px 26px -14px rgba(30,40,52,.7)}
+.etiquette b{font-weight:600;color:var(--ardoise)}
+
+/* bandeau de faits */
+.faits{border-top:1.5px solid var(--encre);border-bottom:1px solid var(--filet)}
+.faits ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.faits li{padding:28px 28px 26px 0}
+.faits li + li{padding-left:28px;border-left:1px solid var(--filet)}
+.faits .val{display:block;font-family:var(--texte);font-size:34px;line-height:1.05;color:var(--encre)}
+.faits .leg{display:block;font-family:var(--titre);font-size:15px;color:var(--encre-douce);margin-top:6px;line-height:1.35}
+
+/* trois métiers */
+.section{padding:120px 0}
+.h2{font-size:clamp(34px,4.2vw,56px)}
+.metiers-tete{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:end;margin-bottom:64px}
+.metiers-tete p{color:var(--encre-douce);max-width:26em}
+.metiers{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.metiers .pile{display:grid;gap:24px;grid-template-rows:1fr 1fr}
+.metier.clair{display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.metier .tel{font-family:var(--titre);font-weight:500;font-size:20px;color:var(--ardoise);text-decoration-color:var(--cuivre);text-underline-offset:5px;white-space:nowrap}
+.metier{background:var(--papier);border-radius:20px;padding:36px 34px;box-shadow:0 24px 48px -38px rgba(30,40,52,.5)}
+.metier h3{font-size:30px;margin-bottom:14px}
+.metier p{color:var(--encre-douce);font-size:19px}
+.metier ul{margin:16px 0 0;padding:0;list-style:none;font-size:19px}
+.metier li{padding:8px 0;border-top:1px solid var(--filet)}
+.metier.principal{background:var(--ardoise);color:var(--craie)}
+.metier.principal p{color:#D5DCE4}
+.metier.principal li{border-color:rgba(239,238,234,.22)}
+
+/* chantiers */
+.chantiers{background:var(--papier);border-top:1px solid var(--filet);border-bottom:1px solid var(--filet)}
+.ch-grille{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px;align-items:start}
+.ch-texte{grid-column:1/6;padding-top:8px}
+.ch-texte p{color:var(--encre-douce);margin-top:20px}
+.ch-texte blockquote{margin:32px 0 0;padding:24px 0 0;border-top:1px solid var(--filet);font-style:italic;font-size:24px;line-height:1.4;color:var(--encre)}
+.ch-texte cite{display:block;font-style:normal;font-family:var(--titre);font-size:15px;color:var(--encre-douce);margin-top:8px}
+.ch-cave{grid-column:6/13;position:relative}
+.ch-cave .img{border-radius:22px;overflow:hidden;box-shadow:var(--ombre)}
+.ch-cave img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.ch-cave .etiquette{left:18px;bottom:18px}
+.ch-duo{grid-column:1/8;display:flex;align-items:flex-start;gap:0;margin-top:24px}
+.ch-cuivre{width:58%;border-radius:16px;overflow:hidden;box-shadow:var(--ombre);position:relative;z-index:1}
+.ch-cuivre img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.ch-chauffe{width:48%;margin-left:-6%;margin-top:96px;background:var(--craie);padding:12px;border-radius:6px;box-shadow:var(--ombre);position:relative;z-index:2}
+.ch-chauffe img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px}
+.ch-liste{grid-column:8/13;margin-top:64px;display:grid;gap:28px}
+.vignette{display:grid;grid-template-columns:minmax(0,132px) minmax(0,1fr);gap:20px;align-items:center}
+.vignette .img{border-radius:12px;overflow:hidden;box-shadow:0 20px 36px -24px rgba(30,40,52,.6)}
+.vignette img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.vignette b{display:block;font-family:var(--titre);font-weight:500;font-size:19px;line-height:1.25}
+.vignette span{display:block;color:var(--encre-douce);font-size:18px;line-height:1.4;margin-top:2px}
+.legende{margin-top:12px;font-family:var(--titre);font-size:15px;color:var(--encre-douce)}
+
+/* avis, fond ardoise */
+.avis{background:var(--nuit);color:var(--craie)}
+.avis .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:center}
+.note{font-family:var(--texte);font-size:clamp(110px,15vw,210px);line-height:.85;letter-spacing:-.03em}
+.note small{font-family:var(--titre);font-size:.15em;letter-spacing:0;color:#AEB9C6;margin-left:10px}
+.avis h2{font-size:clamp(30px,3.2vw,42px);color:var(--craie)}
+.avis p{color:#C5CED8;margin-top:16px;max-width:28em}
+.avis .lien{display:inline-block;margin-top:26px;font-family:var(--titre);font-weight:500;font-size:17px;color:var(--craie);text-decoration-color:var(--cuivre);text-underline-offset:5px;text-decoration-thickness:1.5px}
+.avis .lien:hover{color:#fff}
+
+/* horaires et contact */
+.infos .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.bloc{background:var(--papier);border-radius:22px;padding:44px 44px 40px;box-shadow:var(--ombre)}
+.bloc h2{font-size:clamp(30px,3vw,40px);margin-bottom:24px}
+.horaires{width:100%;border-collapse:collapse}
+.horaires th{text-align:left;font-weight:400;padding:12px 0;border-bottom:1px solid var(--filet)}
+.horaires td{text-align:right;padding:12px 0;border-bottom:1px solid var(--filet);font-family:var(--titre);font-size:17px}
+.horaires tr.ferme th,.horaires tr.ferme td{color:var(--encre-douce)}
+.zone{margin-top:24px;color:var(--encre-douce)}
+.bloc.contact{background:transparent;box-shadow:none;border:1.5px solid var(--ardoise);margin-top:56px}
+.tel-gros{font-family:var(--titre);font-weight:500;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em;text-decoration:none;white-space:nowrap;color:var(--ardoise)}
+.contact p{margin-top:12px}
+.contact a{text-decoration-color:var(--cuivre);text-underline-offset:4px}
+.contact .mail{overflow-wrap:anywhere}
+.contact .boutons{margin-top:28px}
+
+/* pied */
+.pied{background:var(--nuit);color:#B9C3CE;padding:72px 0 32px;font-size:18px;border-top:1px solid #2c3949}
+.pied .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:48px}
+.pied .logo{color:var(--craie);font-size:28px;display:block;margin-bottom:14px}
+.pied .logo i{color:#AEB9C6}
+.pied h3{font-size:18px;color:var(--craie);margin-bottom:12px}
+.pied p{margin-bottom:6px}
+.pied a{color:var(--craie);text-decoration-color:var(--cuivre);text-underline-offset:4px}
+.pied .mail{overflow-wrap:anywhere}
+.proposition{grid-column:1/-1;border-top:1px solid #2F3C4C;padding-top:24px;margin-top:16px;font-size:16px;color:#8C98A6}
+
+/* apparition des photos */
+.apparait{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.apparait.vu{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .apparait{opacity:1;transform:none;transition:none}
+  .btn,.pastille-tel{transition:none}
+  .btn:hover{transform:none}
+}
+
+@media (max-width:1020px){
+  .heros .wrap,.avis .wrap,.infos .wrap,.metiers-tete{grid-template-columns:minmax(0,1fr);gap:48px}
+  .passe{justify-self:start}
+  .metiers{grid-template-columns:minmax(0,1fr)}
+  .ch-grille{grid-template-columns:minmax(0,1fr)}
+  .ch-texte,.ch-cave,.ch-duo,.ch-liste{grid-column:1/-1}
+  .ch-liste{margin-top:24px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .vignette{grid-template-columns:minmax(0,1fr)}
+  .bloc.contact{margin-top:0}
+  .pied .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .nav a:not(.pastille-tel){display:none}
+  .heros{padding:40px 0 64px}
+  .heros .wrap{gap:36px}
+  .chapeau{font-size:20px;margin:20px 0 26px}
+  .passe{padding:12px;width:100%}
+  .recadre{aspect-ratio:.8}
+  .recadre img{width:138.9%;height:148.1%;left:-27.8%;top:-8.9%}
+  .etiquette{left:24px;bottom:24px;max-width:calc(100% - 48px)}
+  .faits ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .faits li,.faits li + li{padding:20px 16px 20px 0;border-left:0}
+  .faits li:nth-child(even){padding-left:16px;border-left:1px solid var(--filet)}
+  .faits li:nth-child(n+3){border-top:1px solid var(--filet)}
+  .faits .val{font-size:28px}
+  .section{padding:80px 0}
+  .metiers-tete{margin-bottom:40px;gap:20px}
+  .metiers{grid-template-columns:minmax(0,1fr)}
+  .metier{padding:28px 24px}
+  .ch-duo{margin-top:8px}
+  .ch-liste{grid-template-columns:minmax(0,1fr)}
+  .vignette{grid-template-columns:minmax(0,104px) minmax(0,1fr)}
+  .bloc{padding:32px 24px}
+  .pied .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:420px){
+  .pastille-tel .long{display:none}
+  .pastille-tel .court{display:inline}
+  .boutons .btn{width:100%}
+  .tel-gros{font-size:28px}
+  .faits .val{font-size:23px}
+  .ch-chauffe{margin-top:56px}
+}
+</style>
+</head>
+<body>
+
+<header class="tete">
+  <div class="wrap">
+    <a class="logo" href="#haut" aria-label="Pat' Services, retour en haut">Pat<i>'</i> Services</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#services">Services</a>
+      <a href="#chantiers">Chantiers</a>
+      <a href="#horaires">Horaires</a>
+      <a class="pastille-tel" href="tel:+33698660921"><span class="long">06 98 66 09 21</span><span class="court">Appeler</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="haut">
+  <section class="heros">
+    <div class="wrap">
+      <div>
+        <p class="lieu">Plombier à Bar-le-Duc (55)</p>
+        <h1>Dépannage plomberie et électricité, à <span class="nw">Bar-le-Duc</span> et environs.</h1>
+        <p class="chapeau">Plomberie, électricité et divers services. Une fuite, un chauffe-eau, un mitigeur, une douche à poser : un artisan qui vient chez vous, du lundi au samedi.</p>
+        <div class="boutons">
+          <a class="btn btn-plein" href="tel:+33698660921">Appeler le 06 98 66 09 21</a>
+          <a class="btn btn-contour" href="mailto:patrickgerard.bar@hotmail.com">Écrire un e-mail</a>
+        </div>
+        <p class="sous-btn"><b>5,0 sur 5</b> sur Google, 42 avis.</p>
+      </div>
+      <div class="passe apparait">
+        <div class="recadre">
+          <img src="assets/pat-services-bar-le-duc/douche-neuve-panneaux-muraux-gris-buanderie.webp" alt="Douche neuve dans une buanderie : receveur blanc extra-plat, panneaux muraux effet béton gris, mitigeur et douchette chromés" width="1200" height="1600" fetchpriority="high">
+        </div>
+        <p class="etiquette"><b>Buanderie rénovée</b><br>douche neuve, receveur extra-plat</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="faits">
+      <ul>
+        <li><span class="val">Bar-le-Duc</span><span class="leg">et environs, 55000</span></li>
+        <li><span class="val">Plomberie</span><span class="leg">électricité et divers services</span></li>
+        <li><span class="val">5,0 sur 5</span><span class="leg">42 avis Google</span></li>
+        <li><span class="val">Lundi au samedi</span><span class="leg">fermé le dimanche</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="metiers-tete">
+        <h2 class="h2">Plomberie, électricité, et le reste.</h2>
+        <p>Du dépannage à la rénovation d'une pièce d'eau : un seul numéro à appeler, à Bar-le-Duc et dans les environs.</p>
+      </div>
+      <div class="metiers">
+        <article class="metier principal">
+          <h3>Plomberie</h3>
+          <p>Dépannage et travaux, de la cave à la salle d'eau.</p>
+          <ul>
+            <li>Alimentations en cuivre et en multicouche</li>
+            <li>Réducteur de pression</li>
+            <li>Chauffe-eau, groupe de sécurité, vase d'expansion</li>
+            <li>Mitigeurs, WC, douches</li>
+            <li>Raccordement de radiateurs</li>
+          </ul>
+        </article>
+        <div class="pile">
+          <article class="metier clair">
+            <div><h3>Électricité</h3>
+            <p>Dépannage électricité et petits travaux, chez vous.</p></div>
+            <a class="tel" href="tel:+33698660921">06 98 66 09 21</a>
+          </article>
+          <article class="metier clair">
+            <div><h3>Divers services</h3>
+            <p>Une rénovation, un petit chantier : appelez, on en parle au téléphone.</p></div>
+            <a class="tel" href="mailto:patrickgerard.bar@hotmail.com">Écrire un e-mail</a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section chantiers" id="chantiers">
+    <div class="wrap">
+      <div class="ch-grille">
+        <div class="ch-texte">
+          <h2 class="h2">Sur les chantiers</h2>
+          <p>Caves, cuisines, buanderie, salle d'eau : des alimentations refaites à neuf, des appareils posés et raccordés.</p>
+          <blockquote>« Chantier en cave de redimensionnement tuyauterie d'alimentation en eau avec pose d'un réducteur de pression. »<cite>Pat' Services, sur sa page Facebook</cite></blockquote>
+        </div>
+        <figure class="ch-cave">
+          <div class="img apparait"><img src="assets/pat-services-bar-le-duc/cave-alimentation-multicouche-neuve.webp" alt="Cave en parpaing : nouvelles canalisations multicouches noires fixées au mur et au plafond avec vannes laiton" width="1600" height="1200" loading="lazy"></div>
+          <p class="etiquette"><b>En cave</b>, alimentation neuve en multicouche</p>
+        </figure>
+        <div class="ch-duo">
+          <figure class="ch-cuivre apparait"><img src="assets/pat-services-bar-le-duc/alimentations-cuivre-neuves-vannes-evacuation.webp" alt="Alimentations neuves en cuivre avec deux vannes à poignée rouge et une évacuation PVC grise" width="1200" height="1600" loading="lazy"></figure>
+          <figure class="ch-chauffe apparait"><img src="assets/pat-services-bar-le-duc/chauffe-eau-groupe-securite-vase-expansion.webp" alt="Dessous d'un chauffe-eau : groupe de sécurité laiton neuf, siphon, vase d'expansion sanitaire et flexibles inox" width="1200" height="1600" loading="lazy"><figcaption class="legende">Groupe de sécurité et vase d'expansion</figcaption></figure>
+        </div>
+        <div class="ch-liste">
+          <div class="vignette">
+            <div class="img apparait"><img src="assets/pat-services-bar-le-duc/mitigeur-evier-cuisine-pose.webp" alt="Mitigeur chromé à bec haut posé sur un évier inox" width="1200" height="1600" loading="lazy"></div>
+            <p><b>Mitigeur d'évier</b><span>posé sur évier inox, en cuisine.</span></p>
+          </div>
+          <div class="vignette">
+            <div class="img apparait"><img src="assets/pat-services-bar-le-duc/wc-neuf-pose-sol-carreaux.webp" alt="WC blanc à réservoir posé dans un petit cabinet" width="1200" height="1600" loading="lazy"></div>
+            <p><b>WC</b><span>posé et raccordé.</span></p>
+          </div>
+          <div class="vignette">
+            <div class="img apparait"><img src="assets/pat-services-bar-le-duc/radiateur-reraccorde-tuyaux-cuivre.webp" alt="Radiateur blanc raccordé par des tuyaux montant le long du mur" width="1200" height="1600" loading="lazy" style="object-position:70% 70%"></div>
+            <p><b>Radiateur</b><span>raccordé en cuivre.</span></p>
+          </div>
+          <div class="vignette">
+            <div class="img apparait"><img src="assets/pat-services-bar-le-duc/tuyauterie-cuivre-plafond-evacuation-pvc.webp" alt="Tuyaux de cuivre fixés en parallèle le long d'un plafond avec une descente PVC" width="1600" height="1200" loading="lazy"></div>
+            <p><b>Cuivre au plafond</b><span>tuyaux en parallèle et descente PVC.</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section avis">
+    <div class="wrap">
+      <p class="note">5,0<small>sur 5</small></p>
+      <div>
+        <h2>42 avis sur Google</h2>
+        <p>Les avis de ses clients sont sur sa fiche Google, à lire en entier.</p>
+        <a class="lien" href="https://www.google.com/maps/search/Pat'Services+Bar-le-Duc" target="_blank" rel="noopener">Lire les avis sur Google</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section infos" id="horaires">
+    <div class="wrap">
+      <div class="bloc">
+        <h2>Horaires</h2>
+        <table class="horaires">
+          <tr><th>Lundi au vendredi</th><td>8h30 à 19h00</td></tr>
+          <tr><th>Samedi</th><td>9h00 à 16h00</td></tr>
+          <tr class="ferme"><th>Dimanche</th><td>fermé</td></tr>
+        </table>
+        <p class="zone">Interventions à Bar-le-Duc et environs.</p>
+      </div>
+      <div class="bloc contact">
+        <h2>Contact</h2>
+        <a class="tel-gros" href="tel:+33698660921">06 98 66 09 21</a>
+        <p><a class="mail" href="mailto:patrickgerard.bar@hotmail.com">patrickgerard.bar@hotmail.com</a></p>
+        <p>Bar-le-Duc, 55000</p>
+        <div class="boutons">
+          <a class="btn btn-plein" href="tel:+33698660921">Appeler</a>
+          <a class="btn btn-contour" href="https://www.facebook.com/profile.php?id=61584473675974" target="_blank" rel="noopener">Page Facebook</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div>
+      <span class="logo">Pat<i>'</i> Services</span>
+      <p>Dépannage plomberie et électricité et divers services, à Bar-le-Duc et environs.</p>
+      <p>SIRET 538&nbsp;464&nbsp;967 00024</p>
+      <p><a href="https://www.facebook.com/profile.php?id=61584473675974" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/pat.g7388/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.google.com/maps/search/Pat'Services+Bar-le-Duc" target="_blank" rel="noopener">Fiche Google</a></p>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <p><a href="tel:+33698660921">06 98 66 09 21</a></p>
+      <p><a class="mail" href="mailto:patrickgerard.bar@hotmail.com">patrickgerard.bar@hotmail.com</a></p>
+      <p>Bar-le-Duc, 55000</p>
+    </div>
+    <div>
+      <h3>Horaires</h3>
+      <p>Lundi au vendredi, 8h30 à 19h00</p>
+      <p>Samedi, 9h00 à 16h00</p>
+      <p>Dimanche, fermé</p>
+    </div>
+    <p class="proposition">Proposition de Nicolas Masset pour Pat' Services</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.apparait');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vu')});return}
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
