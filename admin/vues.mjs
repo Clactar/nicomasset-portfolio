@@ -3,7 +3,7 @@
 
 import { ETATS, LIBELLES, etatEffectif, correctionsOuvertes } from './etats.mjs';
 
-const echapper = (v) =>
+export const echapper = (v) =>
   String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 const FUSEAU = 'Europe/Paris';
@@ -48,7 +48,7 @@ h2{font-size:20px;margin:0 0 12px}
 .tete{position:sticky;top:0;z-index:2;background:var(--papier);border-bottom:1px solid var(--filet)}
 .tete .page{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
 .tete .titre{font-family:"Familjen",system-ui,sans-serif;font-weight:600;font-size:18px;text-decoration:none;flex:1;white-space:nowrap}
-.synchro{color:var(--encre-douce);font-size:14px;white-space:nowrap}
+.synchro{color:var(--encre-douce);font-size:14px;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
 button,.bouton{font:600 15px/1 "Familjen",system-ui,sans-serif;border-radius:999px;border:0;padding:12px 18px;min-height:44px;background:var(--encre);color:var(--papier-clair);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 button.doux,.bouton.doux{background:transparent;color:var(--encre);box-shadow:inset 0 0 0 1.5px var(--encre)}
 button.petit{padding:8px 14px;min-height:36px;font-size:14px}
@@ -123,17 +123,18 @@ function entete(instantane) {
   if (instantane) synchro = instantane.genere_le ? `Synchro ${heureCourte(instantane.genere_le)}` : 'Jamais synchronisée';
   return `<header class="tete"><div class="page"><a class="titre" href="/admin">Pages refaites</a>
 ${synchro ? `<span class="synchro">${synchro}</span>` : ''}
+<a class="g" style="font-size:15px" href="/admin/poe">PoE2</a>
 <form method="post" action="/admin/deconnexion"><button class="doux petit" type="submit">Sortir</button></form></div></header>`;
 }
 
-export function pageErreur(message) {
-  return gabarit('Erreur', `<main class="connexion"><h1>${echapper(message)}</h1><p><a href="/admin">Retour à la liste</a></p></main>`);
+export function pageErreur(message, retour = '/admin', libelle = 'Retour à la liste') {
+  return gabarit('Erreur', `<main class="connexion"><h1>${echapper(message)}</h1><p><a href="${echapper(retour)}">${echapper(libelle)}</a></p></main>`);
 }
 
-export function pageConnexion({ erreur }) {
-  return gabarit('Connexion', `<main class="connexion"><h1>Pages refaites</h1>
-<p class="doux-texte">Espace réservé à Nicolas.</p>
-<form method="post" action="/admin/connexion">
+export function pageConnexion({ erreur, vers }) {
+  return gabarit('Connexion', `<main class="connexion"><h1>Espace privé</h1>
+<p class="doux-texte">Réservé à Nicolas.</p>
+<form method="post" action="/admin/connexion${vers ? `?vers=${echapper(vers)}` : ''}">
 ${erreur ? `<p class="erreur" role="alert">${echapper(erreur)}</p>` : ''}
 <div><label for="identifiant">Identifiant</label><input id="identifiant" name="identifiant" type="text" autocomplete="username" autocapitalize="none" required></div>
 <div><label for="mdp">Mot de passe</label><input id="mdp" name="mot_de_passe" type="password" autocomplete="current-password" required></div>

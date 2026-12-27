@@ -5,6 +5,7 @@
 //   pages.json  : l'instantané envoyé par Jarvis (liste, état calculé, historique)
 //   manuel.json : ce que Nicolas fait ici (état forcé, note, corrections, retrait)
 // Jarvis lit les gestes de Nicolas par /admin/api/actions et les acquitte par /admin/api/ack.
+// L'espace Path of Exile 2 (/admin/poe) vit dans poe/, derrière la même session.
 
 import http from 'node:http';
 import crypto from 'node:crypto';
@@ -12,12 +13,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { estEtat } from './etats.mjs';
 import { pageConnexion, pageListe, pageFiche, pageErreur } from './vues.mjs';
+import { creerPoe } from './poe/routes.mjs';
 
 const SESSION_DUREE_S = 30 * 24 * 3600;
 const COOKIE = 'nm_admin';
 const ESSAIS_MAX = 10;
 const ESSAIS_FENETRE_MS = 15 * 60 * 1000;
 const VIGNETTE_MAX = 600 * 1024;
+// Où revenir après la connexion : l'espace Path of Exile seulement, jamais une adresse libre.
+const RETOUR = /^\/admin\/poe(\/[bg]\/[a-z0-9-]+)?$/;
 const SLUG = /^[a-z0-9][a-z0-9.-]{0,120}$/;
 
 export function hacherMotDePasse(mdp, sel = crypto.randomBytes(16)) {
@@ -157,6 +161,8 @@ export function creerServeur(config) {
   const cookieSession = (valeur, age) =>
     `${COOKIE}=${valeur}; Path=/admin; HttpOnly; Secure; SameSite=Strict; Max-Age=${age}`;
 
+  const poe = creerPoe({ dossier, maintenant, lireCorps, formulaire, html, json, envoyer, rediriger, pageErreur });
+
   async function routeur(req, res) {
     const url = new URL(req.url, 'http://x');
     const p = url.pathname.replace(/\/+$/, '') || '/';
@@ -175,6 +181,7 @@ export function creerServeur(config) {
     // API de synchronisation (Jarvis), jeton porteur.
     if (p.startsWith('/admin/api/')) {
       if (!jetonValide(req)) return json(res, 401, { erreur: 'jeton manquant ou faux' });
+      if (p === '/admin/api/poe' || p.startsWith('/admin/api/poe/')) return poe.api(req, res, p);
       if (p === '/admin/api/pages' && m === 'PUT') {
         const corps = JSON.parse((await lireCorps(req)).toString('utf8'));
         if (!Array.isArray(corps.pages) || corps.pages.some((x) => !SLUG.test(x.slug || ''))) {
@@ -229,13 +236,15 @@ export function creerServeur(config) {
     }
 
     if (p === '/admin/connexion') {
-      if (m === 'GET') return html(res, 200, pageConnexion({}));
+      const demande = url.searchParams.get('vers') || '';
+      const vers = RETOUR.test(demande) ? demande : '';
+      if (m === 'GET') return html(res, 200, pageConnexion({ vers }));
       if (m === 'POST') {
         const ip = ipDe(req);
         const t = maintenant().getTime();
         const recents = (essais.get(ip) || []).filter((x) => t - x < ESSAIS_FENETRE_MS);
         if (recents.length >= ESSAIS_MAX) {
-          return html(res, 429, pageConnexion({ erreur: 'Trop d’essais. Réessayez dans un quart d’heure.' }));
+          return html(res, 429, pageConnexion({ vers, erreur: 'Trop d’essais. Réessayez dans un quart d’heure.' }));
         }
         const f = formulaire(await lireCorps(req, 4096));
         // Les deux vérifications tournent toujours, pour ne pas dire laquelle a échoué par le temps de réponse.
@@ -243,10 +252,10 @@ export function creerServeur(config) {
         const okMotDePasse = verifierMotDePasse(f.mot_de_passe || '', empreinteMdp);
         if (okIdentifiant && okMotDePasse) {
           essais.delete(ip);
-          return rediriger(res, '/admin', { 'set-cookie': cookieSession(jetonSession(), SESSION_DUREE_S) });
+          return rediriger(res, vers || '/admin', { 'set-cookie': cookieSession(jetonSession(), SESSION_DUREE_S) });
         }
         essais.set(ip, [...recents, t]);
-        return html(res, 401, pageConnexion({ erreur: 'Identifiant ou mot de passe incorrect.' }));
+        return html(res, 401, pageConnexion({ vers, erreur: 'Identifiant ou mot de passe incorrect.' }));
       }
     }
     if (p === '/admin/deconnexion' && m === 'POST') {
@@ -255,9 +264,11 @@ export function creerServeur(config) {
 
     // Tout le reste exige la connexion.
     if (!sessionValide(req)) {
-      if (m === 'GET') return rediriger(res, '/admin/connexion');
+      if (m === 'GET') return rediriger(res, RETOUR.test(p) ? `/admin/connexion?vers=${p}` : '/admin/connexion');
       return html(res, 401, pageErreur('Connexion requise.'));
     }
+
+    if (p === '/admin/poe' || p.startsWith('/admin/poe/')) return poe.pages(req, res, p, url);
 
     if (p === '/admin' && m === 'GET') {
       return html(res, 200, pageListe({
