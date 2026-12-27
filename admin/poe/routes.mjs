@@ -6,6 +6,9 @@
 //   poe/guides/<id>.html  : le guide autonome d'un build, à une adresse stable (/admin/poe/g/<id>)
 //   poe/upgrade.json      : « Comment upgrade ? », voir upgrade/etat.mjs
 //   poe/demandes.json     : ce que Nicolas demande ici ; Jarvis le relève, le confie à Atlas et l'acquitte
+//
+// Jarvis sert ces mêmes écrans dans sa fenêtre sur le Mac (`fenetre: true`), avec son propre volume. Les demandes
+// des deux côtés se rejoignent par POST /admin/api/poe/demandes.
 
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -16,6 +19,7 @@ import { creerEtat } from './upgrade/etat.mjs';
 const ID = /^[a-z0-9][a-z0-9-]{0,60}$/;
 const ESPACE_MAX = 4 * 1024 * 1024;
 const GUIDE_MAX = 8 * 1024 * 1024;
+const DEMANDE = /^d-[a-z0-9]{1,16}-[a-f0-9]{6}$/;
 const TEXTE_MAX = 5000;
 const DOUBLON_MS = 60 * 1000;
 const POLICES = new URL('./polices/', import.meta.url);
@@ -57,7 +61,7 @@ function defautEspace(e) {
   return null;
 }
 
-export function creerPoe({ dossier, maintenant, lireCorps, formulaire, html, json, envoyer, rediriger, pageErreur }) {
+export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, html, json, envoyer, rediriger, pageErreur }) {
   const racine = path.join(dossier, 'poe');
   const dossierGuides = path.join(racine, 'guides');
   const fichierEspace = path.join(racine, 'espace.json');
@@ -84,6 +88,26 @@ export function creerPoe({ dossier, maintenant, lireCorps, formulaire, html, jso
 
   const guideDe = (id) => path.join(dossierGuides, `${id}.html`);
   const guides = () => fs.readdirSync(dossierGuides).filter((f) => f.endsWith('.html')).map((f) => f.slice(0, -5));
+
+  // Une demande faite de l'autre côté arrive ici, une demande connue avance ; rien ne recule ni ne se perd.
+  function rejoindre(recues) {
+    let n = 0;
+    for (const r of recues) {
+      if (!DEMANDE.test(r.id || '') || !ID.test(r.build || '') || !r.texte || Number.isNaN(Date.parse(r.demandee_le))) continue;
+      let d = demandes.find((x) => x.id === r.id);
+      if (!d) {
+        d = { id: r.id, build: r.build, texte: String(r.texte).slice(0, TEXTE_MAX), demandee_le: r.demandee_le, transmise_le: null, faite_le: null, reponse: null };
+        demandes.push(d);
+        n++;
+      }
+      for (const k of ['transmise_le', 'faite_le', 'reponse']) if (!d[k] && r[k]) { d[k] = String(r[k]).slice(0, TEXTE_MAX); n++; }
+    }
+    if (n) {
+      demandes.sort((a, b) => a.demandee_le.localeCompare(b.demandee_le));
+      sauverDemandes();
+    }
+    return n;
+  }
 
   // API à jeton : l'appelant a déjà vérifié le jeton.
   async function api(req, res, p) {
@@ -116,6 +140,11 @@ export function creerPoe({ dossier, maintenant, lireCorps, formulaire, html, jso
       if (!/^\s*<!doctype html/i.test(octets.subarray(0, 200).toString('utf8'))) return json(res, 400, { erreur: 'page HTML attendue' });
       ecrire(guideDe(mg[1]), octets);
       return json(res, 200, { ok: true });
+    }
+    if (p === '/admin/api/poe/demandes' && m === 'POST') {
+      const { demandes: recues } = JSON.parse((await lireCorps(req)).toString('utf8'));
+      if (!Array.isArray(recues)) return json(res, 400, { erreur: 'demandes attendues' });
+      return json(res, 200, { changees: rejoindre(recues), demandes });
     }
     if (p === '/admin/api/poe/ack' && m === 'POST') {
       const corps = JSON.parse((await lireCorps(req)).toString('utf8'));
@@ -159,7 +188,7 @@ export function creerPoe({ dossier, maintenant, lireCorps, formulaire, html, jso
     const m = req.method;
     const montrer = (vue, donnees, csp = '') => {
       const nonce = crypto.randomBytes(16).toString('base64');
-      return html(res, 200, vue({ espace, demandes, maintenant: maintenant(), nonce, ...donnees }), { 'content-security-policy': cspPage(nonce, csp) });
+      return html(res, 200, vue({ espace, demandes, fenetre, maintenant: maintenant(), nonce, ...donnees }), { 'content-security-policy': cspPage(nonce, csp) });
     };
     if (p === '/admin/poe' && m === 'GET') return montrer(pageAccueil, { perso: url.searchParams.get('perso') || '' });
 

@@ -162,7 +162,7 @@ export function creerServeur(config) {
   const cookieSession = (valeur, age) =>
     `${COOKIE}=${valeur}; Path=/admin; HttpOnly; Secure; SameSite=Strict; Max-Age=${age}`;
 
-  const poe = creerPoe({ dossier, maintenant, lireCorps, formulaire, html, json, envoyer, rediriger, pageErreur });
+  const poe = creerPoe({ dossier, maintenant, fenetre: Boolean(config.fenetre), lireCorps, formulaire, html, json, envoyer, rediriger, pageErreur });
 
   async function routeur(req, res) {
     const url = new URL(req.url, 'http://x');

@@ -60,7 +60,7 @@ test('sans connexion, rien ne sort : ni page, ni guide, ni code, ni police, ni A
     assert.equal(r.texte, '', chemin);
   }
   assert.equal((await appel('/admin/poe/b/warp/demande', { methode: 'POST', corps: 'texte=x' })).statut, 401);
-  for (const [chemin, methode] of [['/admin/api/poe', 'GET'], ['/admin/api/poe/espace', 'PUT'], ['/admin/api/poe/guide/warp', 'PUT'], ['/admin/api/poe/ack', 'POST']]) {
+  for (const [chemin, methode] of [['/admin/api/poe', 'GET'], ['/admin/api/poe/espace', 'PUT'], ['/admin/api/poe/guide/warp', 'PUT'], ['/admin/api/poe/ack', 'POST'], ['/admin/api/poe/demandes', 'POST']]) {
     const r = await appel(chemin, { methode, corps: methode === 'GET' ? undefined : '{}' });
     assert.equal(r.statut, 401, chemin);
     assert.doesNotMatch(r.texte, /SECRET/);
@@ -170,4 +170,35 @@ test('les empreintes prouvent ce qui est en ligne ; un guide retiré disparaît 
   const texte = await r.text();
   autre.close();
   assert.match(texte, /Ajout de Clarity/);
+});
+
+test('la fenêtre de Jarvis : mêmes écrans, sans l’admin, et les demandes des deux côtés se rejoignent', async () => {
+  const chezLui = fs.mkdtempSync(path.join(os.tmpdir(), 'admin-poe-fenetre-'));
+  const autre = creerServeur({ utilisateur: 'local', empreinteMdp: 'aucun', secretSession: 's'.repeat(40), jetonSync: JETON, dossier: chezLui, maintenant: () => instant, fenetre: true });
+  await new Promise((ok) => autre.listen(0, '127.0.0.1', ok));
+  const adresse = `http://127.0.0.1:${autre.address().port}/admin`;
+  const jarvis = async (racine, chemin, methode, objet) => (await fetch(racine + chemin, { method: methode, headers: { authorization: `Bearer ${JETON}` }, body: objet && JSON.stringify(objet) })).json();
+  const page = async (chemin) => (await fetch(adresse + chemin, { headers: { cookie } })).text();
+  try {
+    const sans = ESPACE.builds.map((b) => ({ ...b, guide: false }));
+    await jarvis(adresse, '/api/poe/espace', 'PUT', { ...ESPACE, builds: sans, avis: [{ build: 'warp', texte: 'Warp <illisible>' }] });
+    for (const chemin of ['/poe', '/poe/b/warp']) {
+      const vue = await page(chemin);
+      assert.doesNotMatch(vue, /Pages refaites|Sortir/, chemin);
+      assert.match(vue, /Warp &lt;illisible&gt;/, chemin);
+    }
+    assert.doesNotMatch(await page('/poe/b/tornades'), /illisible/);
+    assert.match((await appel('/admin/poe', { session: true })).texte, /Pages refaites[\s\S]*Sortir/);
+
+    await fetch(`${adresse}/poe/b/tornades/demande`, { method: 'POST', headers: { cookie }, body: 'texte=depuis+la+fen%C3%AAtre', redirect: 'manual' });
+    const ici = (await jarvis(adresse, '/api/poe', 'GET')).demandes;
+    const avant = (await etatServeur()).demandes;
+    const uni = await jarvis(`${base}/admin`, '/api/poe/demandes', 'POST', { demandes: [...ici, { id: '../x', build: 'warp', texte: 'x', demandee_le: '2026-12-27' }] });
+    assert.equal(uni.demandes.length, avant.length + 1, 'la demande invalide est ignorée');
+    await jarvis(`${base}/admin`, '/api/poe/ack', 'POST', { faites: [{ id: ici[0].id, reponse: 'Voilà' }] });
+    const retour = await jarvis(adresse, '/api/poe/demandes', 'POST', { demandes: (await etatServeur()).demandes });
+    assert.equal(retour.demandes.length, avant.length + 1);
+    assert.match(await page('/poe/b/tornades'), /Fait le .* : Voilà/);
+    assert.equal((await jarvis(adresse, '/api/poe/demandes', 'POST', { demandes: ici })).changees, 0, 'un état ancien ne fait rien reculer');
+  } finally { autre.close(); }
 });
