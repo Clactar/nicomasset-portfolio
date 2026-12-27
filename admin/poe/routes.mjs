@@ -4,17 +4,22 @@
 // (scripts/poe2-publier.py) avec le jeton de synchro et rangé sur le volume :
 //   poe/espace.json       : persos, builds, codes Path of Building, nouveautés
 //   poe/guides/<id>.html  : le guide autonome d'un build, à une adresse stable (/admin/poe/g/<id>)
-//   poe/upgrade.json      : « Comment upgrade ? », voir upgrade/etat.mjs
+//   poe/upgrade.json      : l'écran « Acheter », voir upgrade/etat.mjs
 //   poe/demandes.json     : ce que Nicolas demande ici ; Jarvis le relève, le confie à Atlas et l'acquitte
 //
-// Jarvis sert ces mêmes écrans dans sa fenêtre sur le Mac (`fenetre: true`), avec son propre volume. Les demandes
-// des deux côtés se rejoignent par POST /admin/api/poe/demandes.
+// Jarvis sert ces mêmes écrans dans sa fenêtre sur le Mac (`fenetre: true`), avec son propre volume. Les demandes et les
+// refus des deux côtés se rejoignent par POST /admin/api/poe/demandes et /admin/api/poe/refus.
+//
+// /admin/poe ouvre « Acheter » pour le build joué. Ses écrans (coquille.mjs) sont des adresses ordinaires ; avec l'en-tête
+// `x-vue`, la même adresse rend l'écran seul, en JSON, et 204 si rien n'a changé.
 
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { ETATS, pageAccueil, pageBuild, pageUpgrade, rendreUpgrade, injecterRetour } from './vues.mjs';
+import { ETATS, pageAccueil, pageBuild, injecterRetour } from './vues.mjs';
 import { creerEtat } from './upgrade/etat.mjs';
+import { lireVue, page, rendre } from './coquille.mjs';
+import { sujetDe } from './demander.mjs';
 
 const ID = /^[a-z0-9][a-z0-9-]{0,60}$/;
 const ESPACE_MAX = 4 * 1024 * 1024;
@@ -22,6 +27,7 @@ const GUIDE_MAX = 8 * 1024 * 1024;
 const DEMANDE = /^d-[a-z0-9]{1,16}-[a-f0-9]{6}$/;
 const TEXTE_MAX = 5000;
 const DOUBLON_MS = 60 * 1000;
+const IMAGES_MAX = 600;
 const POLICES = new URL('./polices/', import.meta.url);
 
 // Un guide porte ses scripts et ses images en ligne, et calcule dans un Worker en blob.
@@ -79,13 +85,35 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
     sauver: (etats) => ecrire(fichierUpgrade, JSON.stringify(etats)),
     maintenant,
   });
-  const etatUpgrade = (build) => upgrade.pour(build, espace.monnaies);
-  const vueUpgrade = (build) => {
-    const s = etatUpgrade(build);
-    const vue = { ...rendreUpgrade(s), attend: Boolean(s.demande), resultat: s.resultat_id };
+  const joue = () => espace.builds.find((b) => b.upgrade && b.etat === 'joue') || espace.builds.find((b) => b.upgrade);
+  const contenu = (build, etat, params) => ({
+    ...etat, build, espace, demandes, fenetre, adresse: `/admin/poe/b/${build.id}/upgrade`,
+    perso: espace.persos.find((x) => x.id === build.perso), icones: espace.monnaies, gemmes: espace.gemmes, vue: lireVue(params, etat.resultat),
+  });
+  // Les images arrivent dans le résultat, en `data:`. Servies à part et gardées par le navigateur, un écran pèse dix fois moins.
+  const images = new Map();
+  const sortirImages = (html) => html.replace(/src="data:(image\/(?:png|webp|jpeg|gif));base64,([A-Za-z0-9+/=]+)"/g, (_, type, donnees) => {
+    const cle = empreinte(donnees).slice(0, 24);
+    images.delete(cle);
+    images.set(cle, { type, donnees });
+    if (images.size > IMAGES_MAX) images.delete(images.keys().next().value);
+    return `src="/admin/poe/image/${cle}"`;
+  });
+  const vueUpgrade = (build, params, plus) => {
+    const vue = rendre({ ...contenu(build, upgrade.pour(build.id), params), ...plus });
+    vue.html = sortirImages(vue.html);
     return { ...vue, cle: empreinte(JSON.stringify(vue)).slice(0, 16) };
   };
+  // Un résultat que la page ne sait pas afficher est refusé : chaque écran est rendu avant d'être gardé.
+  const essayer = (etat) => {
+    const build = { id: 'essai', nom: '' };
+    const s = { ...etat, budget: etat.budget || {}, maintenant: maintenant() };
+    const places = [...Object.keys(etat.resultat?.pieces || {}), ...(etat.resultat?.etapes || []).map((x) => x.place).filter(Boolean)];
+    for (const q of ['', 'vue=talents', ...places.map((x) => `piece=${x}`), ...(etat.resultat?.etapes || []).map((x) => `achat=${encodeURIComponent(x.id || `e${x.rang}`)}`)]) rendre(contenu(build, s, new URLSearchParams(q)));
+  };
 
+  // L'écran d'où part une demande : sa réponse y revient, et Atlas sait de quoi il parle.
+  const deEcran = (ecran) => { const sujet = sujetDe(ecran); return sujet ? { ecran, sujet } : {}; };
   const guideDe = (id) => path.join(dossierGuides, `${id}.html`);
   const guides = () => fs.readdirSync(dossierGuides).filter((f) => f.endsWith('.html')).map((f) => f.slice(0, -5));
 
@@ -96,7 +124,7 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
       if (!DEMANDE.test(r.id || '') || !ID.test(r.build || '') || !r.texte || Number.isNaN(Date.parse(r.demandee_le))) continue;
       let d = demandes.find((x) => x.id === r.id);
       if (!d) {
-        d = { id: r.id, build: r.build, texte: String(r.texte).slice(0, TEXTE_MAX), demandee_le: r.demandee_le, transmise_le: null, faite_le: null, reponse: null };
+        d = { id: r.id, build: r.build, ...deEcran(r.ecran), texte: String(r.texte).slice(0, TEXTE_MAX), demandee_le: r.demandee_le, transmise_le: null, faite_le: null, reponse: null };
         demandes.push(d);
         n++;
       }
@@ -146,6 +174,11 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
       if (!Array.isArray(recues)) return json(res, 400, { erreur: 'demandes attendues' });
       return json(res, 200, { changees: rejoindre(recues), demandes });
     }
+    if (p === '/admin/api/poe/refus' && m === 'POST') {
+      const { refus } = JSON.parse((await lireCorps(req)).toString('utf8'));
+      if (!refus || typeof refus !== 'object') return json(res, 400, { erreur: 'refus attendus' });
+      return json(res, 200, { changes: upgrade.rejoindreRefus(refus, (id) => espace.builds.some((b) => b.id === id)), refus: upgrade.refus() });
+    }
     if (p === '/admin/api/poe/ack' && m === 'POST') {
       const corps = JSON.parse((await lireCorps(req)).toString('utf8'));
       const le = maintenant().toISOString();
@@ -170,11 +203,7 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
       if (mu[1] === 'avancement') return json(res, upgrade.avancer(corps) ? 200 : 409, {});
       let connue;
       try {
-        connue = upgrade.rendre(corps, (etat) => {
-          const s = { ...etat, build: { id: 'essai', nom: '' }, icones: {}, maintenant: maintenant() };
-          rendreUpgrade(s);
-          pageBuild({ espace, build: { id: 'essai', etat: 'joue' }, demandes: [], maintenant: maintenant(), upgrade: s });
-        });
+        connue = upgrade.rendre(corps, essayer);
       } catch (e) {
         return json(res, 400, { erreur: `résultat impossible à afficher : ${e.message}` });
       }
@@ -190,7 +219,15 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
       const nonce = crypto.randomBytes(16).toString('base64');
       return html(res, 200, vue({ espace, demandes, fenetre, maintenant: maintenant(), nonce, ...donnees }), { 'content-security-policy': cspPage(nonce, csp) });
     };
-    if (p === '/admin/poe' && m === 'GET') return montrer(pageAccueil, { perso: url.searchParams.get('perso') || '' });
+    if (p === '/admin/poe' && m === 'GET' && joue()) return rediriger(res, `/admin/poe/b/${joue().id}/upgrade`);
+    if ((p === '/admin/poe' || p === '/admin/poe/builds') && m === 'GET') return montrer(pageAccueil, { perso: url.searchParams.get('perso') || '' });
+
+    const mi = /^\/admin\/poe\/image\/([a-f0-9]{24})$/.exec(p);
+    if (mi && m === 'GET') {
+      const image = images.get(mi[1]);
+      if (!image) return envoyer(res, 404, '', 'text/plain');
+      return envoyer(res, 200, Buffer.from(image.donnees, 'base64'), image.type, { 'cache-control': 'private, max-age=31536000, immutable' });
+    }
 
     const mf = /^\/admin\/poe\/police\/([a-z0-9-]+\.woff2)$/.exec(p);
     if (mf && m === 'GET') {
@@ -199,7 +236,7 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
       return envoyer(res, 200, police, 'font/woff2', { 'cache-control': 'private, max-age=31536000, immutable' });
     }
 
-    const mb = /^\/admin\/poe\/(b|g)\/([^/]+)(\/demande|\/upgrade(?:\/etat|\/fait)?)?$/.exec(p);
+    const mb = /^\/admin\/poe\/(b|g)\/([^/]+)(\/demande|\/upgrade(?:\/geste|\/etat|\/fait)?)?$/.exec(p);
     const build = mb && espace.builds.find((b) => b.id === mb[2]);
     if (!build) return html(res, 404, pageErreur('Ce build n’est pas dans la liste.', '/admin/poe', 'Retour aux builds'));
     const [, sorte, id, action] = mb;
@@ -209,24 +246,31 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
       if (!guide) return html(res, 404, pageErreur('Ce build n’a pas de guide.', `/admin/poe/b/${id}`, 'Retour au build'));
       return html(res, 200, injecterRetour(guide.toString('utf8'), build), { 'content-security-policy': CSP_GUIDE });
     }
-    if (sorte === 'b' && !action && m === 'GET') return montrer(pageBuild, { build, message: url.searchParams.get('ok') || '', upgrade: build.upgrade ? etatUpgrade(build) : null });
+    if (sorte === 'b' && !action && m === 'GET') return montrer(pageBuild, { build, message: url.searchParams.get('ok') || '', upgrade: Boolean(build.upgrade) });
     if (sorte === 'b' && action?.startsWith('/upgrade') && build.upgrade) {
-      if (action === '/upgrade' && m === 'GET') return montrer(pageUpgrade, { build, vue: vueUpgrade(build) }, "connect-src 'self'; ");
+      if (action === '/upgrade' && m === 'GET') {
+        const vue = vueUpgrade(build, url.searchParams);
+        if (!('x-vue' in req.headers)) {
+          const nonce = crypto.randomBytes(16).toString('base64');
+          return html(res, 200, page(vue, nonce), { 'content-security-policy': cspPage(nonce, "connect-src 'self'; ").replace('img-src data:', "img-src 'self' data:") });
+        }
+        return vue.cle === req.headers['x-vue'] ? envoyer(res, 204) : json(res, 200, vue);
+      }
       if (action === '/upgrade' && m === 'POST') {
         upgrade.demander(id, formulaire(await lireCorps(req, 4096)));
         return rediriger(res, `/admin/poe/b/${id}/upgrade`);
       }
-      if (action === '/upgrade/etat' && m === 'GET') {
-        const vue = vueUpgrade(build);
-        return vue.cle === url.searchParams.get('cle') ? envoyer(res, 204) : json(res, 200, vue);
+      if (action === '/upgrade/geste' && m === 'POST') {
+        const f = formulaire(await lireCorps(req, 4096));
+        const compte = upgrade.geste(id, f);
+        return json(res, 200, vueUpgrade(build, url.searchParams, compte && f.geste !== 'bourse' ? { dernier: f.pas } : {}));
       }
-      if (action === '/upgrade/fait' && m === 'POST') {
-        upgrade.cocher(id, formulaire(await lireCorps(req, 4096)));
-        return json(res, 200, vueUpgrade(build));
-      }
+      // La page d'avant le 27/12 au soir, restée ouverte : 401 la fait se recharger.
+      return envoyer(res, 401);
     }
     if (sorte === 'b' && action === '/demande' && m === 'POST') {
-      const texte = String(formulaire(await lireCorps(req, 64 * 1024)).texte || '').trim().slice(0, TEXTE_MAX);
+      const f = formulaire(await lireCorps(req, 64 * 1024));
+      const texte = String(f.texte || '').trim().slice(0, TEXTE_MAX);
       if (!texte) return rediriger(res, `/admin/poe/b/${id}?ok=vide#demande`);
       const t = maintenant();
       // Un double appui ne doit pas lancer deux fois le travail chez Atlas.
@@ -234,7 +278,7 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
       if (!doublon) {
         demandes.push({
           id: `d-${t.getTime().toString(36)}-${crypto.randomBytes(3).toString('hex')}`,
-          build: id, texte, demandee_le: t.toISOString(), transmise_le: null, faite_le: null, reponse: null,
+          build: id, ...deEcran(f.ecran), texte, demandee_le: t.toISOString(), transmise_le: null, faite_le: null, reponse: null,
         });
         sauverDemandes();
       }

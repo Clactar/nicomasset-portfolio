@@ -21,7 +21,7 @@ const ESSAIS_MAX = 10;
 const ESSAIS_FENETRE_MS = 15 * 60 * 1000;
 const VIGNETTE_MAX = 600 * 1024;
 // Où revenir après la connexion : l'espace Path of Exile seulement, jamais une adresse libre.
-const RETOUR = /^\/admin\/poe(\/[bg]\/[a-z0-9-]+|\/b\/[a-z0-9-]+\/upgrade)?$/;
+const RETOUR = /^\/admin\/poe(\/builds|\/[bg]\/[a-z0-9-]+|\/b\/[a-z0-9-]+\/upgrade)?$/;
 const SLUG = /^[a-z0-9][a-z0-9.-]{0,120}$/;
 
 export function hacherMotDePasse(mdp, sel = crypto.randomBytes(16)) {
