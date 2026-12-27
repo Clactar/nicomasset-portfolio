@@ -1,0 +1,67 @@
+// La fenêtre : le perso et la bourse en haut, les sept questions, puis l'écran. Et le script, qui ne fabrique rien :
+// il échange l'écran que le serveur a rendu, sans recharger la page.
+
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import { e, pl, quand, typo, vers } from './commun.mjs';
+import { QUESTIONS, pageQuestion, question } from './demander.mjs';
+import { bourse, contexte, corps, gauche, resume, titre } from './upgrade/ecran.mjs';
+
+const STYLE = fs.readFileSync(new URL('./outil.css', import.meta.url), 'utf8');
+const SCRIPT = fs.readFileSync(new URL('./coquille.client.js', import.meta.url), 'utf8');
+// Une page restée ouverte pendant une mise en ligne se recharge au lieu de mélanger deux versions.
+export const VERSION = crypto.createHash('sha256').update(STYLE + SCRIPT).digest('hex').slice(0, 12);
+
+const ICONES = {
+  acheter: '<path d="M4 7h14l-1.5 9h-11z"/><path d="M8 7a3 3 0 0 1 6 0"/>', farmer: '<path d="M4 6l5-2 4 2 5-2v12l-5 2-4-2-5 2z"/><path d="M9 4v12M13 6v12"/>',
+  meurs: '<path d="M11 3a7 7 0 0 0-4 12.700V18h8v-2.300A7 7 0 0 0 11 3z"/><path d="M8.500 10v1.200M13.500 10v1.200M11 13.500v1"/>', objet: '<path d="M11 4v14M4 11h14"/>',
+  crafter: '<path d="M5 17l7-7"/><path d="M10 6l3-3 6 6-3 3z"/>', creer: '<path d="M11 3l2 5.500 5.500 2-5.500 2-2 5.500-2-5.500-5.500-2 5.500-2z"/>', builds: '<path d="M4 6h14M4 11h14M4 16h14"/>',
+};
+const COURTS = { objet: 'Objet', creer: 'Créer' };
+
+function barre(c) {
+  const actif = c.vue.question ? c.vue.question.ecran.replace(/-.*/, '') : 'acheter';
+  const une = (cle, long, dessous, href, plus = '') => `<a href="${e(href)}" ${plus} class="${actif === cle ? 'actif' : ''}"${actif === cle ? ' aria-current="page"' : ''} aria-label="${long}"><svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true">${ICONES[cle]}</svg><b class="long">${long}</b><b class="court" aria-hidden="true">${COURTS[cle] || long.replace('Mes builds', 'Builds')}</b><small>${dessous}</small></a>`;
+  return `<nav class="qs" aria-label="Que faire">${une('acheter', 'Acheter', resume(c), c.adresse, 'data-vue')}${Object.entries(QUESTIONS).map(([k, q]) => une(k, q.titre, 'Demande à Atlas', `${c.adresse}?question=${k}`, 'data-vue')).join('')}${une('builds', 'Mes builds', pl(c.espace.builds.length, 'build', 'builds'), '/admin/poe/builds')}</nav>`;
+}
+
+function haut(c) {
+  const persos = c.espace.persos.map((p) => {
+    const ici = p.id === c.build.perso;
+    const joue = ici ? c.build : c.espace.builds.find((b) => b.perso === p.id && b.upgrade);
+    const niveau = (ici && c.r?.perso.niveau) || p.niveau;
+    const dit = `<b>${e(p.nom)}</b><small>niveau ${e(niveau)}</small>`;
+    return joue ? vers(`/admin/poe/b/${joue.id}/upgrade`, dit, ici ? 'actif' : '') : `<a href="/admin/poe/builds?perso=${encodeURIComponent(p.id)}">${dit}</a>`;
+  }).join('');
+  const lu = c.r ? [quand(c.r.lu_le, c.maintenant), quand(c.r.prix_le, c.maintenant)] : null;
+  const geste = c.demande ? '' : '<button type="button" class="lien" data-relire>Relire</button>';
+  return `<header class="A-h"><div class="persos">${persos}</div>${lu ? `<p class="lu"><em>Lu ${lu[0]}${lu[1] === lu[0] ? '' : `<span>, prix ${lu[1].replace(/^à /, 'de ')}</span>`}</em>${geste}</p>` : ''}${c.r || c.erreur ? bourse(c) : ''}</header>`;
+}
+
+// Tout ce qui change quand l'écran change. `cle` : rien de neuf, rien à renvoyer.
+export function rendre(s) {
+  const c = contexte(s);
+  const q = c.vue.question;
+  const html = typo(`<div class="A e-${q ? 'question' : c.vue.ecran}${c.r ? '' : ' e-jamais'}">${haut(c)}${barre(c)}<div class="A-corps">${gauche(c)}<main class="A-d" tabindex="-1">${q ? pageQuestion(c, q) : corps(c)}</main></div></div>`);
+  return { html, titre: q ? q.titre : titre(c), attend: Boolean(c.demande), resultat: c.resultat_id, adresse: c.adresse, version: VERSION };
+}
+
+// L'écran que l'adresse demande : ?piece=corps, ?achat=<id>, ?vue=talents, ?question=meurs
+export function lireVue(params, resultat) {
+  const q = question(params.get('question'), params.get('piece'));
+  if (q) return { ecran: 'question', question: q };
+  const achat = params.get('achat');
+  if (achat) {
+    const x = resultat?.etapes.find((y) => (y.id || `e${y.rang}`) === achat);
+    return x ? { ecran: 'piece', achat, place: x.place || null } : { ecran: 'acheter' };
+  }
+  const place = params.get('piece');
+  if (place && (resultat?.pieces || resultat?.etapes.some((y) => y.place === place)) && /^[a-z0-9]{2,20}$/.test(place)) return { ecran: 'piece', place };
+  return { ecran: params.get('vue') === 'talents' ? 'talents' : 'acheter' };
+}
+
+export const page = (vue, nonce) => `<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1a1c1f">
+<meta name="apple-mobile-web-app-title" content="Builds PoE2">
+<title>${e(vue.titre)}</title><style>${STYLE}</style></head><body><div class="corps" id="ecran" data-adresse="${e(vue.adresse)}" data-cle="${vue.cle}" data-attend="${vue.attend ? '1' : ''}" data-resultat="${e(vue.resultat)}" data-version="${vue.version}">${vue.html}</div><script nonce="${nonce}">${SCRIPT}</script></body></html>`;

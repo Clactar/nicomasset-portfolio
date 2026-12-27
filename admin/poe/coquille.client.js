@@ -1,0 +1,108 @@
+const z = document.getElementById('ecran');
+let minuteur; let frappe; let tour = 0;
+const adresse = () => z.dataset.adresse;
+const ici = () => location.pathname + location.search;
+const attend = () => z.dataset.attend === '1';
+const suivre = () => { clearTimeout(minuteur); if (attend() || !document.hidden) minuteur = setTimeout(relire, attend() ? 3000 : 15000); };
+const champs = () => [...z.querySelectorAll('input:not([type=hidden]),textarea')];
+const cleDe = (i) => `${i.closest('.A-h') ? 'h' : ''}${i.name}`;
+const large = (i) => i.style.setProperty('--l', Math.max(1.4, i.value.length + 0.4));
+const defilants = () => [...z.querySelectorAll('.A-g,.A-d')];
+const hauteurs = () => [scrollY, ...defilants().map((x) => x.scrollTop)];
+const remettre = ([page, ...l]) => { scrollTo(0, page || 0); defilants().forEach((x, i) => { x.scrollTop = l[i] || 0; }); };
+
+// Ce qu'il est en train d'écrire et ce qu'il a déplié survivent à la mise à jour du même écran.
+function poser(d, ailleurs) {
+  const tapes = champs().filter((i) => i.value !== i.defaultValue || i === document.activeElement).map((i) => [cleDe(i), i.value, i === document.activeElement, i.selectionStart, i.selectionEnd]);
+  const ouverts = [...z.querySelectorAll('details[open][id]')].map((x) => x.id);
+  const y = hauteurs();
+  z.innerHTML = d.html;
+  if (!ailleurs) {
+    for (const [cle, valeur, la, a, b] of tapes) {
+      const i = champs().find((x) => cleDe(x) === cle);
+      if (!i || i.disabled) continue;
+      i.value = valeur;
+      if (i.closest('.champ')) large(i);
+      if (la) { i.focus({ preventScroll: true }); i.setSelectionRange(a, b); }
+    }
+    for (const id of ouverts) { const x = document.getElementById(id); if (x) x.open = true; }
+  }
+  remettre(ailleurs ? [0, y[1]] : y);
+  Object.assign(z.dataset, { cle: d.cle, attend: d.attend ? '1' : '', resultat: d.resultat, adresse: d.adresse });
+  document.title = d.titre;
+}
+// Une réponse partie avant un geste plus récent est écartée. Session perdue ou version changée : la page se recharge.
+async function demander(url, options = {}, ailleurs = false) {
+  const n = ++tour;
+  const r = await fetch(url, { redirect: 'manual', ...options, headers: { 'x-vue': ailleurs ? 'neuve' : z.dataset.cle } });
+  if (r.type === 'opaqueredirect' || r.status === 401) { location.reload(); return false; }
+  if (r.status === 204 || n !== tour) return false;
+  if (!r.ok) throw new Error(r.status);
+  const d = await r.json();
+  if (d.version !== z.dataset.version) { location.reload(); return false; }
+  if (n !== tour) return false;
+  poser(d, ailleurs);
+  return true;
+}
+async function relire() { try { if (!frappe) await demander(ici()); } catch { /* serveur muet : on repasse */ } suivre(); }
+const geste = (corps) => demander(`${adresse()}/geste${location.search}`, { method: 'POST', body: new URLSearchParams({ ...corps, resultat: z.dataset.resultat }) });
+const lireBourse = (f) => Object.fromEntries(new FormData(f || z.querySelector('[data-bourse]')));
+async function garder() { if (!frappe) return; clearTimeout(frappe); frappe = 0; await geste({ ...lireBourse(), geste: 'bourse' }); }
+// Un formulaire dont la réponse est une redirection : l'écran se relit ensuite.
+async function envoyer(url, corps, formulaire) {
+  tour++;
+  const r = await fetch(url, { method: 'POST', redirect: 'manual', body: new URLSearchParams(corps) });
+  if (r.status === 401) return location.reload();
+  if (r.type !== 'opaqueredirect') throw new Error(r.status);
+  formulaire?.reset();
+  await demander(ici());
+}
+async function essayer(b, travail) {
+  if (b) b.disabled = true;
+  try { await travail(); } catch { if (b) { b.disabled = false; b.textContent = 'Pas enregistré, réessaie'; } }
+  suivre();
+}
+async function aller(url) {
+  history.replaceState({ y: hauteurs() }, '');
+  try {
+    await garder();
+    const pris = await demander(url, {}, true);
+    if (pris) { history.pushState({}, '', url); z.querySelector('.A-d')?.focus({ preventScroll: true }); }
+  } catch { location.href = url; }
+  suivre();
+}
+
+document.addEventListener('click', (ev) => {
+  const a = ev.target.closest('a[data-vue]');
+  if (a && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey) { ev.preventDefault(); aller(a.getAttribute('href')); return; }
+  const b = ev.target.closest('button');
+  if (!b) return;
+  if (b.dataset.bascule) {
+    for (const id of b.dataset.bascule.split(' ')) { const x = document.getElementById(id); x.hidden = !x.hidden; }
+    if (b.dataset.ouvre) document.getElementById(b.dataset.ouvre).hidden = false;
+  } else if (b.dataset.geste) essayer(b, async () => { await garder(); await geste(Object.fromEntries(new URLSearchParams(b.dataset.geste))); });
+  else if ('relire' in b.dataset) essayer(b, () => { clearTimeout(frappe); frappe = 0; return envoyer(adresse(), lireBourse()); });
+});
+document.addEventListener('submit', (ev) => {
+  const f = ev.target;
+  if (!f.matches('[data-bourse],[data-demande]')) return;
+  ev.preventDefault();
+  const b = ev.submitter || f.querySelector('button');
+  if ('demande' in f.dataset) essayer(b, () => envoyer(f.action, new FormData(f), f));
+  else if (b) essayer(b, () => { clearTimeout(frappe); frappe = 0; return envoyer(adresse(), lireBourse(f)); });
+  else garder().catch(() => {});
+});
+document.addEventListener('input', (ev) => {
+  if (!ev.target.closest('.champ')) return;
+  large(ev.target);
+  if (ev.target.closest('.attente')) return;
+  clearTimeout(frappe);
+  frappe = setTimeout(() => garder().catch(() => {}).then(suivre), 700);
+});
+addEventListener('popstate', async (ev) => {
+  try { await demander(ici(), {}, true); remettre(ev.state?.y || []); } catch { location.reload(); }
+  suivre();
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden) relire(); });
+addEventListener('pageshow', (ev) => { if (ev.persisted) relire(); });
+suivre();

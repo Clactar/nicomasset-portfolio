@@ -1,9 +1,8 @@
 // Les écrans de l'espace Path of Exile 2. Même palette et mêmes polices que le guide
 // de build (gaming/poe2/guide-warp/page.css côté Jarvis) : on passe de l'un à l'autre sans rupture.
 
-import fs from 'node:fs';
 import { echapper, dateCourte, dateHeure } from '../vues.mjs';
-import { entree, ecran, avantApres, onglet, pas } from './upgrade/ecran.mjs';
+import { suivi } from './demander.mjs';
 
 export const ETATS = {
   joue: 'Tu le joues',
@@ -13,7 +12,6 @@ export const ETATS = {
 };
 const ORDRE = Object.keys(ETATS);
 const SEMAINE_MS = 7 * 24 * 3600 * 1000;
-const ATTENTE_LONGUE_MS = 20 * 60 * 1000;
 
 const STYLE = `
 @font-face{font-family:Alegreya;src:url(/admin/poe/police/alegreya-400.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -95,8 +93,7 @@ textarea::placeholder{color:var(--brume);opacity:1}
 .passees{list-style:none;margin:20px 0 0;padding:0}
 .passees li{border-top:1px solid var(--rive);padding:14px 0;display:grid;gap:4px;overflow-wrap:anywhere}
 @media(min-width:960px){.choix{margin:0;padding:20px 0 0;flex-wrap:wrap}.fiche{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px 72px;padding-top:44px}.titre{grid-column:1/-1}.pour{grid-template-columns:1fr 1fr}.detail{display:grid;gap:44px;align-content:start}}
-@media(max-width:959px){.detail{display:contents}.actions{order:-1}.titre{order:-2}}
-${fs.readFileSync(new URL('./upgrade/upgrade.css', import.meta.url), 'utf8')}`;
+@media(max-width:959px){.detail{display:contents}.actions{order:-1}.titre{order:-2}}`;
 
 const COPIER = `document.addEventListener('click',async e=>{const b=e.target.closest('[data-code]');if(!b)return;
 const z=document.getElementById(b.dataset.code),dire=t=>{b.textContent=t;clearTimeout(b.m);b.m=setTimeout(()=>{b.textContent='Copier le code'},2500)};
@@ -160,14 +157,14 @@ export function pageAccueil({ espace, perso, maintenant, nonce, fenetre }) {
   const recentes = tri.filter((n) => maintenant - new Date(n.date) < SEMAINE_MS);
   const anciennes = tri.filter((n) => !recentes.includes(n));
   const choisi = groupes.find((g) => g.id === perso);
-  const onglet = (id, nom, actif) => `<a href="/admin/poe${id ? `?perso=${encodeURIComponent(id)}` : ''}"${actif ? ' aria-current="true"' : ''}>${echapper(nom)}</a>`;
+  const onglet = (id, nom, actif) => `<a href="/admin/poe/builds${id ? `?perso=${encodeURIComponent(id)}` : ''}"${actif ? ' aria-current="true"' : ''}>${echapper(nom)}</a>`;
   const choix = groupes.length > 1
     ? `<nav class="choix" aria-label="Choisir un perso">${onglet('', 'Tous', !choisi)}${groupes.map((g) => onglet(g.id, g.court, g === choisi)).join('')}</nav>`
     : '';
   const sections = (choisi ? [choisi] : groupes)
     .map((g) => `<section class="perso"><h1>${echapper(g.titre)}</h1><p class="sous">${g.sous}</p>${g.builds.length ? listeBuilds(g.builds, recentes) : '<p class="liste">Aucun build pour ce perso.</p>'}</section>`)
     .join('');
-  return gabarit('Mes builds Path of Exile 2', `${barre('<span class="ici">Mes builds</span>', fenetre)}<main class="page">${choix}${avis(espace.avis)}
+  return gabarit('Mes builds Path of Exile 2', `${barre(`<span class="ici">Mes builds</span>${builds.some((b) => b.upgrade) ? '<a href="/admin/poe">Quoi acheter</a>' : ''}`, fenetre)}<main class="page">${choix}${avis(espace.avis)}
 <div class="accueil"><div class="persos">${sections || '<p>Aucun build publié pour l’instant.</p>'}</div>
 <section class="nouvelles"><h2>Nouveau cette semaine</h2>
 ${recentes.map((n) => nouvelle(n, builds)).join('') || '<p class="sous">Rien de noté ces sept derniers jours.</p>'}
@@ -180,33 +177,26 @@ const FLASH = {
   vide: 'Écris ce que tu veux changer avant d’envoyer.',
 };
 
-function suivi(d, maintenant, fenetre) {
-  if (d.faite_le) return `Fait le ${dateHeure(d.faite_le)}${d.reponse ? ` : ${echapper(d.reponse)}` : ''}`;
-  if (d.transmise_le) return `Atlas y travaille depuis le ${dateHeure(d.transmise_le)}`;
-  if (maintenant - new Date(d.demandee_le) > ATTENTE_LONGUE_MS) return `Pas encore partie chez Atlas : ${fenetre ? 'elle repart à ta prochaine visite de cette page' : 'le Mac est sans doute éteint, elle partira à son réveil'}`;
-  return `Envoyée le ${dateHeure(d.demandee_le)}, Atlas la reçoit dans quelques minutes`;
-}
-
-// `upgrade` : l'état de « Comment upgrade ? » pour ce build, absent si le build ne sait pas se calculer.
+// `upgrade` : ce build sait se calculer, « Acheter » l'attend.
 export function pageBuild({ espace, build: b, demandes, message, maintenant, nonce, upgrade, fenetre }) {
   const perso = espace.persos.find((p) => p.id === b.perso);
   const nouvelles = espace.nouveautes.filter((n) => (n.builds || []).includes(b.id)).sort((x, y) => String(y.date).localeCompare(String(x.date)));
   const siens = demandes.filter((d) => d.build === b.id).reverse();
   const points = (titre, classe, liste) => (liste?.length ? `<section class="${classe}"><h2>${titre}</h2><ul>${liste.map((x) => `<li>${echapper(x)}</li>`).join('')}</ul></section>` : '');
-  return gabarit(b.nom, `${barre('<a class="ici" href="/admin/poe">Mes builds</a>', fenetre)}<main class="page">
+  return gabarit(b.nom, `${barre('<a class="ici" href="/admin/poe/builds">Mes builds</a>', fenetre)}<main class="page">
 <nav class="choix" aria-label="Changer de build">${parEtat(espace.builds).map((x) => `<a href="${adresse(x)}"${x === b ? ' aria-current="page"' : ''}>${echapper(x.nom)}</a>`).join('')}</nav>${avis(espace.avis?.filter((a) => a.build === b.id))}
 <div class="fiche">
 <div class="titre"><h1>${echapper(b.nom)}</h1>
 <p class="infos">${etat(b)}<span>${echapper(b.classe)}</span><span>Niveau ${echapper(b.niveau)}</span><span>${perso ? `Perso ${echapper(perso.nom)}` : 'Sans perso pour l’instant'}</span></p>
 <p class="resume">${echapper(b.resume)}</p></div>
-${upgrade ? entree(upgrade) : ''}
 <div class="detail">
-${upgrade?.resultat && pas(upgrade.resultat).length ? avantApres(upgrade.resultat) : b.chiffres?.length ? `<section><h2 style="margin-bottom:14px">En chiffres</h2><dl class="chiffres">${b.chiffres.map((c) => `<div><dt>${echapper(c.nom)}</dt><dd class="gros">${echapper(c.valeur)}</dd></div>`).join('')}</dl></section>` : ''}
+${b.chiffres?.length ? `<section><h2 style="margin-bottom:14px">En chiffres</h2><dl class="chiffres">${b.chiffres.map((c) => `<div><dt>${echapper(c.nom)}</dt><dd class="gros">${echapper(c.valeur)}</dd></div>`).join('')}</dl></section>` : ''}
 <div class="pour">${points('Ce qu’il fait bien', 'forces', b.forces)}${points('Ses limites', 'limites', b.limites)}</div>
 ${nouvelles.length ? `<section class="nouvelles"><h2>Ce qui a changé pour lui</h2>${nouvelles.map((n) => nouvelle({ ...n, builds: [] }, [])).join('')}</section>` : ''}
 <p class="sous">Calculé pour la version ${echapper(b.patch)} du jeu, mis à jour le ${dateCourte(b.maj)}.</p>
 </div>
 <div class="actions">
+${upgrade ? `<a class="bouton" href="${adresse(b)}/upgrade">Quoi acheter</a>` : ''}
 ${b.guide ? `<a class="bouton${upgrade ? ' second' : ''}" href="/admin/poe/g/${b.id}">Ouvrir le guide complet</a>` : '<p class="sous">Pas encore de guide pour ce build. Tu peux le demander à Atlas plus bas.</p>'}
 ${b.variantes?.length ? `<section class="codes"><h2>Path of Building</h2>${b.variantes.map((v, i) => `<div class="code"><strong>${echapper(v.nom)}</strong><button class="bouton second" type="button" data-code="code-${i}">Copier le code</button>
 <details><summary>Voir le code</summary><textarea id="code-${i}" readonly aria-label="Code ${echapper(v.nom)}">${echapper(v.code)}</textarea></details></div>`).join('')}</section>` : ''}
@@ -217,32 +207,6 @@ ${FLASH[message] ? `<p class="flash" role="status">${FLASH[message]}</p>` : ''}
 ${siens.length ? `<ul class="passees">${siens.map((d) => `<li><span>${echapper(d.texte)}</span><span class="sous">${suivi(d, maintenant, fenetre)}</span></li>`).join('')}</ul>` : ''}</section>
 </div></div></main>`, nonce);
 }
-
-// Le navigateur ne fabrique rien : il échange l'écran que le serveur a rendu. `tour` écarte une réponse partie avant un clic.
-const SUIVRE = `const z=document.getElementById('ecran'),ici=location.pathname;let minuteur,tour=0;
-const attend=()=>z.dataset.attend==='1';
-const suivre=()=>{clearTimeout(minuteur);if(attend()||!document.hidden)minuteur=setTimeout(relire,attend()?3000:15000)};
-const champs=()=>[...z.querySelectorAll('.monnaie input')];
-// Une somme en cours de frappe survit au changement d'écran.
-const poser=d=>{const tapes=champs().filter(i=>i.value!==i.defaultValue).map(i=>[i.name,i.value,i===document.activeElement]);z.innerHTML=d.html;
-for(const [n,v,la] of tapes){const i=champs().find(x=>x.name===n);if(i&&!i.disabled){i.value=v;if(la)i.focus()}}
-z.dataset.cle=d.cle;z.dataset.attend=d.attend?'1':'';z.dataset.resultat=d.resultat;document.title=d.titre};
-async function demander(chemin,options){const n=++tour,r=await fetch(ici+chemin,options);if(r.redirected||r.status===401){location.reload();return false}
-if(r.status===204||n!==tour)return false;if(!r.ok)throw new Error(r.status);const d=await r.json();if(n!==tour)return false;poser(d);return true}
-async function relire(){try{await demander('/etat?cle='+z.dataset.cle)}catch{}suivre()}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)relire()});
-addEventListener('pageshow',e=>{if(e.persisted)relire()});
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-fait],[data-remettre]');if(!b)return;
-const fait='fait' in b.dataset;b.disabled=true;
-try{const change=await demander('/fait',{method:'POST',body:new URLSearchParams({pas:fait?b.dataset.fait:b.dataset.remettre,fait:fait?'1':'0',resultat:z.dataset.resultat})});
-if(change&&fait){const c=z.querySelector('.pas.courant');(c||z.querySelector('h1')).scrollIntoView({block:'nearest'});c?.focus({preventScroll:true})}}
-catch{b.disabled=false;b.textContent='Pas enregistré, réessaie'}suivre()});suivre();`;
-
-export function pageUpgrade({ build: b, nonce, vue }) {
-  return gabarit(vue.titre, `<header class="barre"><div class="page"><a class="ici" href="${adresse(b)}">‹&nbsp;${echapper(b.nom)}</a></div></header>
-<main class="page up" id="ecran" data-cle="${vue.cle}" data-attend="${vue.attend ? '1' : ''}" data-resultat="${echapper(vue.resultat)}">${vue.html}</main>`, nonce, SUIVRE);
-}
-export const rendreUpgrade = (s) => ({ html: ecran(s), titre: onglet(s) });
 
 // Le guide est une page autonome : on y pose seulement de quoi revenir au build.
 export function injecterRetour(guide, b) {
