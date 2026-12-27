@@ -1,0 +1,143 @@
+/* Ajouté au style de poe/vues.mjs : mêmes couleurs, mêmes polices, aucune variable neuve. */
+
+/* --- la monnaie --- */
+.monnaie{display:grid;gap:14px}
+.somme{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.somme>b{font-size:20px;grid-column:1/-1}
+.monnaie label{display:grid;gap:4px;position:relative;color:var(--brume);text-align:center}
+.monnaie input{width:100%;min-height:56px;padding:0 8px 0 40px;border:1px solid var(--rive);border-radius:8px;background:var(--nuit);color:var(--craie);font:700 24px/1 Alegreya,sans-serif;text-align:center}
+.monnaie input::placeholder{color:var(--brume);opacity:1;font-weight:400}
+.monnaie img{position:absolute;left:8px;top:12px;width:32px;height:32px;object-fit:contain;pointer-events:none}
+.monnaie .bouton{min-height:56px;font-size:20px}
+.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:720px){
+  .monnaie{grid-template-columns:minmax(0,1fr) auto;align-items:start;max-width:860px}
+  .somme{grid-template-columns:auto repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+  .somme>b{grid-column:1;margin-right:4px;line-height:56px}
+  .monnaie .bouton{padding:0 28px}
+}
+
+/* --- l'entrée, sur la page du build --- */
+.entree{grid-column:1/-1;background:var(--pont);border-radius:12px;padding:20px;display:grid;gap:12px;position:relative}
+.entree>.bouton{justify-self:start;min-height:56px;font-size:20px;padding:0 28px}
+.entree .relance>summary{color:var(--brume);font-weight:500}
+/* une ligne d'une liste non allumée, ouverte : ses boutons restent discrets */
+.pas:not(.courant) .gestes .bouton{background:var(--rive);color:var(--craie)}
+.suivie>div{display:grid;gap:8px}
+@media(min-width:960px){.entree{padding:24px 28px}.suivie{grid-template-columns:minmax(0,1fr) auto;align-items:center}.suivie .relance{grid-column:1/-1}.entree .relance .monnaie{padding-top:8px}}
+@media(max-width:959px){.fiche .entree{order:-1}.entree>.bouton{justify-self:stretch}}
+
+/* --- l'écran --- */
+.up{padding-top:28px;display:grid;gap:28px}
+.up h1{font-size:clamp(34px,4.4vw,52px)}
+.up .annonce{display:grid;gap:12px;justify-items:start}
+.up .annonce .monnaie{width:100%;margin-top:8px}
+.up .dire{font-size:20px;line-height:1.4;max-width:38em}
+.up .partiel{color:var(--foudre);font-weight:500;max-width:42em}
+.up .doux{color:var(--brume)}
+.up .deux{display:grid;gap:52px}
+.up .cote{display:grid;gap:44px;align-content:start}
+@media(min-width:1080px){.up .deux{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:64px;align-items:start}}
+
+/* --- un pas de la liste --- */
+.fil{list-style:none;margin:0;padding:0}
+.pas{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:0 18px;align-items:center;border-bottom:1px solid var(--rive);scroll-margin-top:16px}
+.pas details{min-width:0}
+.pas .tete{display:grid;grid-template-columns:22px 48px minmax(0,1fr) auto;gap:0 14px;align-items:center;padding:16px 0;min-height:0;color:inherit;font-weight:400;list-style:none}
+.pas .tete::-webkit-details-marker{display:none}
+.pas .rang{font:500 24px/1 Grenze,serif;color:var(--brume);text-align:right}
+.pas .tete img{width:48px;height:52px;object-fit:contain}
+.pas .quoi{display:grid;gap:2px}
+.pas details:not([open]) .precis{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.pas .nom{font-size:20px;line-height:1.25}
+.pas summary:hover .nom{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.pas .gain{color:var(--foudre);font-weight:500}
+.pas .perte{color:var(--brume);font-weight:400}
+.pas .cout{display:grid;justify-items:end;gap:2px;white-space:nowrap}
+.pas .cout .gros{font-size:25px}
+.pas .or{color:var(--brume)}
+.pas .corps{display:grid;gap:16px;padding:0 0 22px 98px}
+.pas .court{min-height:44px;font-size:17px;padding:0 16px}
+.pas .cible ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:2px}
+.pas .gestes{display:flex;flex-wrap:wrap;gap:10px}
+.talents{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.talents li{display:grid;gap:1px}
+.talents strong{font-size:20px;line-height:1.25}
+
+/* le pas en cours : la seule surface claire de l'écran */
+.pas.courant{grid-template-columns:minmax(0,1fr);background:var(--craie);color:var(--nuit);border:0;border-radius:12px;padding:8px 22px 0 14px;margin-bottom:12px;animation:allume .3s ease-out}
+.pas.courant:focus{outline:none}
+.pas.courant .nom{font:500 32px/1.1 Grenze,Georgia,serif}
+.pas.courant .cout .gros{font-size:32px}
+.pas.courant .tete img{width:56px;height:62px}
+.pas.courant .tete{grid-template-columns:22px 56px minmax(0,1fr) auto}
+.pas.courant .corps{padding-left:106px}
+.pas.nu .tete{grid-template-columns:22px minmax(0,1fr) auto}
+.pas.nu .corps{padding-left:36px}
+.pas.courant .doux,.pas.courant .rang,.pas.courant .or{color:#3d5963}
+.pas.courant .gain{color:var(--nuit);font-weight:700}
+.pas.courant .perte{color:#3d5963;font-weight:400}
+.pas.courant .bouton{background:var(--nuit);color:var(--craie)}
+.pas.courant .bouton.second{background:#cbd8d6;color:var(--nuit)}
+.pas.courant :focus-visible{outline-color:var(--nuit)}
+@keyframes allume{from{background:var(--pont)}}
+@media(max-width:639px){
+  .pas{grid-template-columns:minmax(0,1fr)}
+  .pas .tete{grid-template-columns:20px 40px minmax(0,1fr);gap:0 12px;align-items:start}
+  .pas .tete img{width:40px;height:44px}
+  .pas.nu .tete{grid-template-columns:20px minmax(0,1fr)}
+  .pas.nu .cout{grid-column:2}
+  .pas:has(>.court) .cout{padding-right:112px;min-height:50px;align-content:center;margin-top:10px}
+  .pas .cout{grid-column:3;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;margin-top:6px;justify-self:start}
+  .pas>.court{position:absolute;right:0;bottom:14px}
+  .pas:not(.courant){position:relative}
+  .pas:not(.courant) .tete{padding-bottom:20px}
+  .pas details[open]+.court{display:none}
+  .pas .corps{padding-left:84px}
+  .pas.courant{margin-left:-8px;margin-right:-8px;padding:4px 16px 0 10px}
+  .pas.courant .tete{grid-template-columns:20px 48px minmax(0,1fr)}
+  .pas.courant.nu .tete{grid-template-columns:20px minmax(0,1fr)}
+  .pas.courant .tete img{width:48px;height:54px}
+  .pas.courant .nom,.pas.courant .cout .gros{font-size:28px}
+  .pas.courant .corps{padding-left:6px}
+  .pas .gestes .bouton{flex:1 1 100%;min-height:52px}
+}
+
+/* --- ce qui est fait, relancer --- */
+.finis summary{min-height:52px}
+.finis ul{list-style:none;margin:0;padding:0}
+.finis li{display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--brume)}
+.finis button{font:500 17px/1 Alegreya,sans-serif;color:var(--craie);background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;flex:none}
+.up .fin{display:grid;gap:14px;margin-top:28px}
+.relance>summary.bouton{display:inline-flex;list-style:none;color:var(--craie);font-weight:700}
+.relance>summary.bouton::-webkit-details-marker{display:none}
+.relance[open]>summary.bouton{display:none}
+.relance .monnaie{margin-top:8px}
+.avant{margin-bottom:12px}
+
+/* --- à côté --- */
+.compare table{width:100%;border-collapse:collapse;margin-top:12px}
+.compare th,.compare td{padding:11px 0 11px 14px;box-shadow:0 1px 0 var(--rive);text-align:right;vertical-align:baseline;font-weight:400}
+.compare tbody th{text-align:left;padding-left:0;color:var(--brume)}
+.compare thead th{color:var(--brume);line-height:1.2;vertical-align:bottom}
+.compare .gros{font-size:25px;white-space:nowrap}
+.compare tbody td:nth-child(2){color:var(--brume);white-space:nowrap}
+.compare .manque{color:var(--foudre)}
+.savoir ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.suite{display:grid;gap:10px}
+.suite+.suite{margin-top:0}
+.duo{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap}
+.duo strong{font-size:20px}.duo .gros{font-size:25px}
+.points{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.points li{display:grid}
+
+/* --- en cours --- */
+.attente{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:560px}
+.attente li{display:grid;grid-template-columns:26px 1fr;gap:0 14px;color:var(--brume);font-size:20px;line-height:1.4}
+.attente i{width:22px;height:22px;border-radius:50%;border:3px solid var(--rive);margin-top:3px}
+.attente .la{color:var(--craie)}
+.attente .la i{border-color:var(--foudre);border-right-color:transparent;animation:tourne 1.1s linear infinite}
+.attente .ok i{border:0;border-radius:0;width:18px;height:10px;border-left:4px solid var(--foudre);border-bottom:4px solid var(--foudre);transform:rotate(-45deg);margin:6px 0 0 3px}
+@keyframes tourne{to{transform:rotate(1turn)}}
+.precedent{display:grid;gap:12px;margin-top:28px}
+@media(prefers-reduced-motion:reduce){.pas.courant,.attente .la i{animation:none}.attente .la i{border-right-color:var(--foudre)}}
