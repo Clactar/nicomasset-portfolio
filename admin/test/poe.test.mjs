@@ -135,6 +135,10 @@ test('une demande part une seule fois, se transmet, puis revient avec sa répons
   assert.match((await appel('/admin/poe/b/warp', { session: true })).texte, /Atlas y travaille depuis/);
   await appel('/admin/api/poe/ack', { methode: 'POST', jeton: true, corps: JSON.stringify({ faites: [{ id, reponse: 'Ajout de Clarity' }] }) });
   assert.match((await appel('/admin/poe/b/warp', { session: true })).texte, /Fait le .* : Ajout de Clarity/);
+  await appel('/admin/poe/b/warp/demande', { methode: 'POST', session: true, corps: 'texte=essai' });
+  const essai = (await etatServeur()).demandes.find((d) => d.texte === 'essai');
+  await appel('/admin/api/poe/ack', { methode: 'POST', jeton: true, corps: JSON.stringify({ retirees: [essai.id] }) });
+  assert.deepEqual((await etatServeur()).demandes.map((d) => d.id), [id], 'retirer une demande ne touche pas aux autres');
 });
 
 test('un contenu invalide est refusé et laisse l’ancien en place', async () => {
