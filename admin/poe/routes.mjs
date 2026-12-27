@@ -64,7 +64,7 @@ export function creerPoe({ dossier, maintenant, lireCorps, formulaire, html, jso
 
   const vide = { maj: null, patch: null, persos: [], builds: [], nouveautes: [] };
   let espace = JSON.parse(lire(fichierEspace) || 'null') || vide;
-  const demandes = JSON.parse(lire(fichierDemandes) || '[]');
+  let demandes = JSON.parse(lire(fichierDemandes) || '[]');
   const sauverDemandes = () => ecrire(fichierDemandes, JSON.stringify(demandes, null, 1));
 
   const guideDe = (id) => path.join(dossierGuides, `${id}.html`);
@@ -105,7 +105,9 @@ export function creerPoe({ dossier, maintenant, lireCorps, formulaire, html, jso
     if (p === '/admin/api/poe/ack' && m === 'POST') {
       const corps = JSON.parse((await lireCorps(req)).toString('utf8'));
       const le = maintenant().toISOString();
-      let n = 0;
+      const avant = demandes.length;
+      demandes = demandes.filter((d) => !(corps.retirees || []).includes(d.id));
+      let n = avant - demandes.length;
       for (const d of demandes) {
         if ((corps.transmises || []).includes(d.id) && !d.transmise_le) { d.transmise_le = le; n++; }
         const faite = (corps.faites || []).find((f) => f.id === d.id);
