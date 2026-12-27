@@ -4,9 +4,13 @@ const adresse = () => z.dataset.adresse;
 const ici = () => location.pathname + location.search;
 const attend = () => z.dataset.attend === '1';
 const suivre = () => { clearTimeout(minuteur); if (attend() || !document.hidden) minuteur = setTimeout(relire, attend() ? 3000 : 15000); };
-const champs = () => [...z.querySelectorAll('input:not([type=hidden]),textarea')];
+const champs = () => [...z.querySelectorAll('input:not([type=hidden]),textarea:not([readonly])')];
 const cleDe = (i) => `${i.closest('.A-h') ? 'h' : ''}${i.name}`;
-const large = (i) => i.style.setProperty('--l', Math.max(1.4, i.value.length + 0.4));
+const large = (i) => {
+  i.style.setProperty('--l', Math.max(1.4, i.value.length + 0.4));
+  const nom = i.parentElement.querySelector('[data-un]');
+  if (nom) nom.textContent = (Number(i.value.replace(/\s/g, '').replace(',', '.')) || 0) < 2 ? nom.dataset.un : nom.dataset.des;
+};
 const defilants = () => [...z.querySelectorAll('.A-g,.A-d')];
 const hauteurs = () => [scrollY, ...defilants().map((x) => x.scrollTop)];
 const remettre = ([page, ...l]) => { scrollTo(0, page || 0); defilants().forEach((x, i) => { x.scrollTop = l[i] || 0; }); };
@@ -44,8 +48,9 @@ async function demander(url, options = {}, ailleurs = false) {
   poser(d, ailleurs);
   return true;
 }
-async function relire() { try { if (!frappe) await demander(ici()); } catch { /* serveur muet : on repasse */ } suivre(); }
-const geste = (corps) => demander(`${adresse()}/geste${location.search}`, { method: 'POST', body: new URLSearchParams({ ...corps, resultat: z.dataset.resultat }) });
+// Un guide ouvert garde sa place et ses cases : rien ne le redessine dans son dos.
+async function relire() { try { if (!frappe && !z.querySelector('iframe')) await demander(ici()); } catch { /* serveur muet : on repasse */ } suivre(); }
+const geste = (corps) => demander(`${adresse()}/geste?ici=${encodeURIComponent(ici())}`, { method: 'POST', body: new URLSearchParams({ ...corps, resultat: z.dataset.resultat }) });
 const lireBourse = (f) => Object.fromEntries(new FormData(f || z.querySelector('[data-bourse]')));
 async function garder() { if (!frappe) return; clearTimeout(frappe); frappe = 0; await geste({ ...lireBourse(), geste: 'bourse' }); }
 // Un formulaire dont la réponse est une redirection : l'écran se relit ensuite.
@@ -61,6 +66,15 @@ async function essayer(b, travail) {
   if (b) b.disabled = true;
   try { await travail(); } catch { if (b) { b.disabled = false; b.textContent = 'Pas enregistré, réessaie'; } }
   suivre();
+}
+async function copier(b) {
+  const code = document.getElementById(b.dataset.code);
+  const dire = (t) => { b.textContent = t; clearTimeout(b.retour); b.retour = setTimeout(() => { b.textContent = 'Copier le code'; }, 2500); };
+  try { await navigator.clipboard.writeText(code.value); dire('Code copié'); } catch {
+    if (code.hidden) b.nextElementSibling.click();
+    code.focus(); code.select();
+    dire(document.execCommand('copy') ? 'Code copié' : 'Copie-le ici');
+  }
 }
 async function aller(url) {
   history.replaceState({ y: hauteurs() }, '');
@@ -80,7 +94,8 @@ document.addEventListener('click', (ev) => {
   if (b.dataset.bascule) {
     for (const id of b.dataset.bascule.split(' ')) { const x = document.getElementById(id); x.hidden = !x.hidden; }
     if (b.dataset.ouvre) document.getElementById(b.dataset.ouvre).hidden = false;
-  } else if (b.dataset.geste) essayer(b, async () => { await garder(); await geste(Object.fromEntries(new URLSearchParams(b.dataset.geste))); });
+  } else if (b.dataset.code) copier(b);
+  else if (b.dataset.geste) essayer(b, async () => { await garder(); await geste(Object.fromEntries(new URLSearchParams(b.dataset.geste))); });
   else if ('relire' in b.dataset) essayer(b, () => { clearTimeout(frappe); frappe = 0; return envoyer(adresse(), lireBourse()); });
 });
 document.addEventListener('submit', (ev) => {

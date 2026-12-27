@@ -133,7 +133,7 @@ export function creerEtat({ lire, sauver, maintenant }) {
   return {
     // Ce que l'écran lit.
     pour(id) {
-      const e = etat(id);
+      const e = etats[id] || NEUF;
       const d = e.demande;
       const muet = d && (d.prise_le ? perdue(d) : depuis(d.demandee_le) > MUET_MS);
       return { ...e, budget: e.budget || {}, maintenant: maintenant(), demande: d && { ...d, muet } };

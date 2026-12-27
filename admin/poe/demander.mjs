@@ -21,7 +21,7 @@ const DE_PIECE = {
   craft: { titre: 'Crafter', sujet: (p) => `crafter ${p}`, texte: (p) => `Je peux crafter mieux que ce que je porte, pour ${p} ? Ou je l’achète ?` },
   comparer: { titre: 'Comparer un objet', sujet: (p) => `un objet à comparer avec ${p}`, texte: (p) => `Compare cet objet avec ${p} que je porte. Je le mets ou je le vends ?\n` },
 };
-const SUJETS = { acheter: 'ta liste d’achats', talents: 'tes talents' };
+const SUJETS = { acheter: 'ta liste d’achats', talents: 'tes talents', build: 'ce build' };
 
 // « piece-corps », « rune-corps », « meurs » : ce que la demande retient. null : un écran qu'on ne connaît pas.
 export function sujetDe(ecran) {
@@ -38,14 +38,18 @@ export function question(cle, piece) {
   return { titre: q.titre, sujet: q.sujet(LE[piece]), texte: q.texte(LE[piece]), ecran: `${cle}-${piece}`, piece };
 }
 
+// Pas encore relevée alors qu'elle devrait l'être.
+export const attendue = (d, maintenant) => !d.transmise_le && maintenant - new Date(d.demandee_le) > ATTENTE_LONGUE_MS;
 export function suivi(d, maintenant, fenetre) {
   if (d.faite_le) return `Fait le ${dateHeure(d.faite_le)}${d.reponse ? ` : ${e(d.reponse)}` : ''}`;
   if (d.transmise_le) return `Atlas y travaille depuis le ${dateHeure(d.transmise_le)}`;
-  if (maintenant - new Date(d.demandee_le) > ATTENTE_LONGUE_MS) return `Pas encore partie chez Atlas : ${fenetre ? 'elle repart à ta prochaine visite' : 'le Mac est sans doute éteint, elle partira à son réveil'}`;
+  if (attendue(d, maintenant)) return `Pas encore partie chez Atlas : ${fenetre ? 'elle repart à ta prochaine visite' : 'le Mac est sans doute éteint, elle partira à son réveil'}`;
   return `Envoyée le ${dateHeure(d.demandee_le)}, Atlas la reçoit dans quelques minutes`;
 }
 
-const memes = (s, ecran) => s.demandes.filter((d) => d.build === s.build.id && d.ecran === ecran).reverse();
+// Une demande d'avant les écrans porte seulement sur son build.
+export const surEcran = (d, build, ecran) => d.build === build && (d.ecran || 'build') === ecran;
+const memes = (s, ecran) => s.demandes.filter((d) => surEcran(d, s.build.id, ecran)).reverse();
 const action = (s) => `/admin/poe/b/${s.build.id}/demande`;
 
 // En bas de presque tous les écrans. La dernière question posée ici reste visible, avec sa réponse, une journée.

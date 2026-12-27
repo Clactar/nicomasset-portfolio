@@ -3,7 +3,8 @@
 
 import crypto from 'node:crypto';
 import fs from 'node:fs';
-import { e, pl, quand, typo, vers } from './commun.mjs';
+import { e, quand, typo, vers } from './commun.mjs';
+import { guide, mesBuilds, reponses, resumeBuilds, titreBuilds } from './builds.mjs';
 import { QUESTIONS, pageQuestion, question } from './demander.mjs';
 import { bourse, contexte, corps, gauche, resume, titre } from './upgrade/ecran.mjs';
 
@@ -19,19 +20,22 @@ const ICONES = {
 };
 const COURTS = { objet: 'Objet', creer: 'Créer' };
 
+const chezLesBuilds = (c) => ['builds', 'guide'].includes(c.vue.ecran);
+
 function barre(c) {
-  const actif = c.vue.question ? c.vue.question.ecran.replace(/-.*/, '') : 'acheter';
-  const une = (cle, long, dessous, href, plus = '') => `<a href="${e(href)}" ${plus} class="${actif === cle ? 'actif' : ''}"${actif === cle ? ' aria-current="page"' : ''} aria-label="${long}"><svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true">${ICONES[cle]}</svg><b class="long">${long}</b><b class="court" aria-hidden="true">${COURTS[cle] || long.replace('Mes builds', 'Builds')}</b><small>${dessous}</small></a>`;
-  return `<nav class="qs" aria-label="Que faire">${une('acheter', 'Acheter', resume(c), c.adresse, 'data-vue')}${Object.entries(QUESTIONS).map(([k, q]) => une(k, q.titre, 'Demande à Atlas', `${c.adresse}?question=${k}`, 'data-vue')).join('')}${une('builds', 'Mes builds', pl(c.espace.builds.length, 'build', 'builds'), '/admin/poe/builds')}</nav>`;
+  if (!c.build.id) return '';
+  const actif = c.vue.question ? c.vue.question.ecran.replace(/-.*/, '') : chezLesBuilds(c) ? 'builds' : 'acheter';
+  const une = (cle, long, dessous, href, plus = '') => `<a href="${e(href)}" ${plus} class="${actif === cle ? 'actif' : ''}"${actif === cle ? ' aria-current="page"' : ''} aria-label="${long}"><svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true">${ICONES[cle]}</svg><b class="long">${long}</b><b class="court" aria-hidden="true">${COURTS[cle] || long.replace('Mes builds', 'Builds')}</b><small>${dessous}</small>${cle === 'builds' && reponses(c.demandes, c.maintenant).length ? '<i class="pastille"></i>' : ''}</a>`;
+  return `<nav class="qs" aria-label="Que faire">${une('acheter', 'Acheter', resume(c), c.adresse, 'data-vue')}${Object.entries(QUESTIONS).map(([k, q]) => une(k, q.titre, 'Demande à Atlas', `${c.adresse}?question=${k}`, 'data-vue')).join('')}${une('builds', 'Mes builds', resumeBuilds(c), '/admin/poe/builds', 'data-vue')}</nav>`;
 }
 
 function haut(c) {
   const persos = c.espace.persos.map((p) => {
-    const ici = p.id === c.build.perso;
-    const joue = ici ? c.build : c.espace.builds.find((b) => b.perso === p.id && b.upgrade);
-    const niveau = (ici && c.r?.perso.niveau) || p.niveau;
+    const ici = p.id === (c.vue.perso || c.build.perso);
+    const joue = p.id === c.build.perso ? c.build : c.espace.builds.find((b) => b.perso === p.id && b.upgrade);
+    const niveau = (p.id === c.build.perso && c.r?.perso.niveau) || p.niveau;
     const dit = `<b>${e(p.nom)}</b><small>niveau ${e(niveau)}</small>`;
-    return joue ? vers(`/admin/poe/b/${joue.id}/upgrade`, dit, ici ? 'actif' : '') : `<a href="/admin/poe/builds?perso=${encodeURIComponent(p.id)}">${dit}</a>`;
+    return joue ? vers(`/admin/poe/b/${joue.id}/upgrade`, dit, ici ? 'actif' : '') : vers(`/admin/poe/builds?perso=${encodeURIComponent(p.id)}`, dit, ici ? 'actif' : '');
   }).join('');
   const lu = c.r ? [quand(c.r.lu_le, c.maintenant), quand(c.r.prix_le, c.maintenant)] : null;
   const geste = c.demande ? '' : '<button type="button" class="lien" data-relire>Relire</button>';
@@ -42,8 +46,9 @@ function haut(c) {
 export function rendre(s) {
   const c = contexte(s);
   const q = c.vue.question;
-  const html = typo(`<div class="A e-${q ? 'question' : c.vue.ecran}${c.r ? '' : ' e-jamais'}">${haut(c)}${barre(c)}<div class="A-corps">${gauche(c)}<main class="A-d" tabindex="-1">${q ? pageQuestion(c, q) : corps(c)}</main></div></div>`);
-  return { html, titre: q ? q.titre : titre(c), attend: Boolean(c.demande), resultat: c.resultat_id, adresse: c.adresse, version: VERSION };
+  const plein = { builds: mesBuilds, guide }[c.vue.ecran];
+  const html = typo(`<div class="A e-${q ? 'question' : c.vue.ecran}${c.r ? '' : ' e-jamais'}">${haut(c)}${barre(c)}${plein ? plein(c) : `<div class="A-corps">${gauche(c)}<main class="A-d" tabindex="-1">${q ? pageQuestion(c, q) : corps(c)}</main></div>`}</div>`);
+  return { html, titre: q ? q.titre : plein ? titreBuilds(c) : titre(c), attend: Boolean(c.demande), resultat: c.resultat_id, adresse: c.adresse, version: VERSION };
 }
 
 // L'écran que l'adresse demande : ?piece=corps, ?achat=<id>, ?vue=talents, ?question=meurs
