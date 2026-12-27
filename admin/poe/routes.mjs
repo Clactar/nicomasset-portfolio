@@ -11,15 +11,16 @@
 // refus des deux côtés se rejoignent par POST /admin/api/poe/demandes et /admin/api/poe/refus.
 //
 // /admin/poe ouvre « Acheter » pour le build joué. Ses écrans (coquille.mjs) sont des adresses ordinaires ; avec l'en-tête
-// `x-vue`, la même adresse rend l'écran seul, en JSON, et 204 si rien n'a changé.
+// `x-vue`, la même adresse rend l'écran seul, en JSON, et 204 si rien n'a changé. Le guide, lui, est une page à part
+// (/admin/poe/g/<id>) : dans la fenêtre du Mac il s'affiche dans un cadre, sur le site il prend toute la page.
 
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { ETATS, pageAccueil, pageBuild, injecterRetour } from './vues.mjs';
+import { ETATS, injecterRetour, reponses } from './builds.mjs';
 import { creerEtat } from './upgrade/etat.mjs';
 import { lireVue, page, rendre } from './coquille.mjs';
-import { sujetDe } from './demander.mjs';
+import { sujetDe, surEcran } from './demander.mjs';
 
 const ID = /^[a-z0-9][a-z0-9-]{0,60}$/;
 const ESPACE_MAX = 4 * 1024 * 1024;
@@ -34,8 +35,9 @@ const POLICES = new URL('./polices/', import.meta.url);
 // Il ne peut ni appeler le réseau ni poster de formulaire : il partage l'origine de l'admin.
 const CSP_GUIDE =
   "default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'";
-const cspPage = (nonce, plus = '') =>
-  `default-src 'none'; ${plus}img-src data:; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'; font-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'`;
+const CSP_GUIDE_CADRE = CSP_GUIDE.replace("frame-ancestors 'none'", "frame-ancestors 'self'");
+const cspPage = (nonce, fenetre) =>
+  `default-src 'none'; ${fenetre ? "frame-src 'self'; " : ''}connect-src 'self'; img-src 'self' data:; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'; font-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'`;
 
 const empreinte = (octets) => crypto.createHash('sha256').update(octets).digest('hex');
 
@@ -86,9 +88,9 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
     maintenant,
   });
   const joue = () => espace.builds.find((b) => b.upgrade && b.etat === 'joue') || espace.builds.find((b) => b.upgrade);
-  const contenu = (build, etat, params) => ({
+  const contenu = (build, etat, vue) => ({
     ...etat, build, espace, demandes, fenetre, adresse: `/admin/poe/b/${build.id}/upgrade`,
-    perso: espace.persos.find((x) => x.id === build.perso), icones: espace.monnaies, gemmes: espace.gemmes, vue: lireVue(params, etat.resultat),
+    perso: espace.persos.find((x) => x.id === build.perso), icones: espace.monnaies, gemmes: espace.gemmes, vue,
   });
   // Les images arrivent dans le résultat, en `data:`. Servies à part et gardées par le navigateur, un écran pèse dix fois moins.
   const images = new Map();
@@ -99,8 +101,32 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
     if (images.size > IMAGES_MAX) images.delete(images.keys().next().value);
     return `src="/admin/poe/image/${cle}"`;
   });
-  const vueUpgrade = (build, params, plus) => {
-    const vue = rendre({ ...contenu(build, upgrade.pour(build.id), params), ...plus });
+  // L'écran qu'une adresse demande, ou rien. « Mes builds » garde en haut le perso et la bourse du build joué.
+  const AUCUN = { id: '', nom: '', perso: null };
+  const ouVa = ({ pathname, searchParams: q }) => {
+    if (/^\/admin\/poe(\/builds)?$/.test(pathname)) {
+      const perso = q.get('perso');
+      return { build: joue() || AUCUN, vue: () => ({ ecran: 'builds', fiche: ['nouveautes', 'demandes'].includes(q.get('voir')) ? q.get('voir') : null, perso: espace.persos.some((x) => x.id === perso) ? perso : null }) };
+    }
+    const [, id, suite] = /^\/admin\/poe\/b\/([^/]+)(\/upgrade|\/guide)?$/.exec(pathname) || [];
+    const build = espace.builds.find((b) => b.id === id);
+    if (!build) return null;
+    if (suite === '/upgrade') return build.upgrade ? { build, vue: (resultat) => lireVue(q, resultat) } : null;
+    if (suite === '/guide') return fenetre && build.guide ? { build: joue() || AUCUN, vue: () => ({ ecran: 'guide', fiche: id }) } : null;
+    return { build: joue() || AUCUN, vue: () => ({ ecran: 'builds', fiche: id, compare: q.get('comparer') === '1' }) };
+  };
+  // Une réponse d'Atlas affichée est lue : la pastille de « Mes builds » s'éteint, sur le Mac comme sur le site.
+  const marquerLues = (build, vue) => {
+    const ecran = vue.question?.ecran || (vue.ecran === 'piece' ? `piece-${vue.place}` : vue.ecran === 'builds' ? 'build' : vue.ecran);
+    const lues = reponses(demandes, maintenant()).filter((d) => vue.fiche === 'demandes' || surEcran(d, vue.fiche || build.id, ecran));
+    for (const d of lues) d.lue_le = maintenant().toISOString();
+    if (lues.length) sauverDemandes();
+  };
+  const vueDe = ({ build, vue: lire }, plus) => {
+    const etat = upgrade.pour(build.id);
+    const ici = lire(etat.resultat);
+    const vue = rendre({ ...contenu(build, etat, ici), ...plus });
+    marquerLues(build, ici);
     vue.html = sortirImages(vue.html);
     return { ...vue, cle: empreinte(JSON.stringify(vue)).slice(0, 16) };
   };
@@ -109,7 +135,7 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
     const build = { id: 'essai', nom: '' };
     const s = { ...etat, budget: etat.budget || {}, maintenant: maintenant() };
     const places = [...Object.keys(etat.resultat?.pieces || {}), ...(etat.resultat?.etapes || []).map((x) => x.place).filter(Boolean)];
-    for (const q of ['', 'vue=talents', ...places.map((x) => `piece=${x}`), ...(etat.resultat?.etapes || []).map((x) => `achat=${encodeURIComponent(x.id || `e${x.rang}`)}`)]) rendre(contenu(build, s, new URLSearchParams(q)));
+    for (const q of ['', 'vue=talents', ...places.map((x) => `piece=${x}`), ...(etat.resultat?.etapes || []).map((x) => `achat=${encodeURIComponent(x.id || `e${x.rang}`)}`)]) rendre(contenu(build, s, lireVue(new URLSearchParams(q), etat.resultat)));
   };
 
   // L'écran d'où part une demande : sa réponse y revient, et Atlas sait de quoi il parle.
@@ -128,7 +154,7 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
         demandes.push(d);
         n++;
       }
-      for (const k of ['transmise_le', 'faite_le', 'reponse']) if (!d[k] && r[k]) { d[k] = String(r[k]).slice(0, TEXTE_MAX); n++; }
+      for (const k of ['transmise_le', 'faite_le', 'reponse', 'lue_le']) if (!d[k] && r[k]) { d[k] = String(r[k]).slice(0, TEXTE_MAX); n++; }
     }
     if (n) {
       demandes.sort((a, b) => a.demandee_le.localeCompare(b.demandee_le));
@@ -215,12 +241,14 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
   // Pages : l'appelant a déjà vérifié la session.
   async function pages(req, res, p, url) {
     const m = req.method;
-    const montrer = (vue, donnees, csp = '') => {
-      const nonce = crypto.randomBytes(16).toString('base64');
-      return html(res, 200, vue({ espace, demandes, fenetre, maintenant: maintenant(), nonce, ...donnees }), { 'content-security-policy': cspPage(nonce, csp) });
-    };
     if (p === '/admin/poe' && m === 'GET' && joue()) return rediriger(res, `/admin/poe/b/${joue().id}/upgrade`);
-    if ((p === '/admin/poe' || p === '/admin/poe/builds') && m === 'GET') return montrer(pageAccueil, { perso: url.searchParams.get('perso') || '' });
+    const ecran = m === 'GET' && ouVa(url);
+    if (ecran) {
+      const vue = vueDe(ecran);
+      if ('x-vue' in req.headers) return vue.cle === req.headers['x-vue'] ? envoyer(res, 204) : json(res, 200, vue);
+      const nonce = crypto.randomBytes(16).toString('base64');
+      return html(res, 200, page(vue, nonce), { 'content-security-policy': cspPage(nonce, fenetre) });
+    }
 
     const mi = /^\/admin\/poe\/image\/([a-f0-9]{24})$/.exec(p);
     if (mi && m === 'GET') {
@@ -244,18 +272,10 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
     if (sorte === 'g' && !action && m === 'GET') {
       const guide = build.guide && lire(guideDe(id));
       if (!guide) return html(res, 404, pageErreur('Ce build n’a pas de guide.', `/admin/poe/b/${id}`, 'Retour au build'));
+      if (fenetre) return html(res, 200, guide, { 'content-security-policy': CSP_GUIDE_CADRE });
       return html(res, 200, injecterRetour(guide.toString('utf8'), build), { 'content-security-policy': CSP_GUIDE });
     }
-    if (sorte === 'b' && !action && m === 'GET') return montrer(pageBuild, { build, message: url.searchParams.get('ok') || '', upgrade: Boolean(build.upgrade) });
     if (sorte === 'b' && action?.startsWith('/upgrade') && build.upgrade) {
-      if (action === '/upgrade' && m === 'GET') {
-        const vue = vueUpgrade(build, url.searchParams);
-        if (!('x-vue' in req.headers)) {
-          const nonce = crypto.randomBytes(16).toString('base64');
-          return html(res, 200, page(vue, nonce), { 'content-security-policy': cspPage(nonce, "connect-src 'self'; ").replace('img-src data:', "img-src 'self' data:") });
-        }
-        return vue.cle === req.headers['x-vue'] ? envoyer(res, 204) : json(res, 200, vue);
-      }
       if (action === '/upgrade' && m === 'POST') {
         upgrade.demander(id, formulaire(await lireCorps(req, 4096)));
         return rediriger(res, `/admin/poe/b/${id}/upgrade`);
@@ -263,7 +283,9 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
       if (action === '/upgrade/geste' && m === 'POST') {
         const f = formulaire(await lireCorps(req, 4096));
         const compte = upgrade.geste(id, f);
-        return json(res, 200, vueUpgrade(build, url.searchParams, compte && f.geste !== 'bourse' ? { dernier: f.pas } : {}));
+        // Un geste fait depuis « Mes builds » (sa monnaie) laisse sur « Mes builds ».
+        const ici = ouVa(new URL(url.searchParams.get('ici') || '/', 'http://x')) || ouVa(new URL(`/admin/poe/b/${id}/upgrade`, 'http://x'));
+        return json(res, 200, vueDe(ici, compte && f.geste !== 'bourse' ? { dernier: f.pas } : {}));
       }
       // La page d'avant le 27/12 au soir, restée ouverte : 401 la fait se recharger.
       return envoyer(res, 401);
@@ -271,7 +293,7 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
     if (sorte === 'b' && action === '/demande' && m === 'POST') {
       const f = formulaire(await lireCorps(req, 64 * 1024));
       const texte = String(f.texte || '').trim().slice(0, TEXTE_MAX);
-      if (!texte) return rediriger(res, `/admin/poe/b/${id}?ok=vide#demande`);
+      if (!texte) return rediriger(res, `/admin/poe/b/${id}`);
       const t = maintenant();
       // Un double appui ne doit pas lancer deux fois le travail chez Atlas.
       const doublon = demandes.some((d) => d.build === id && d.texte === texte && t - new Date(d.demandee_le) < DOUBLON_MS);
@@ -282,8 +304,9 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
         });
         sauverDemandes();
       }
-      return rediriger(res, `/admin/poe/b/${id}?ok=demande#demande`);
+      return rediriger(res, `/admin/poe/b/${id}`);
     }
+    if (m === 'GET') return html(res, 404, pageErreur('Cette page n’existe pas pour ce build.', `/admin/poe/b/${id}`, 'Retour au build'));
     return html(res, 405, pageErreur('Méthode refusée.', '/admin/poe', 'Retour aux builds'));
   }
 

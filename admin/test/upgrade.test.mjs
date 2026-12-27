@@ -45,7 +45,7 @@ const mac = async (geste, corps = {}) => {
 const clair = (html) => html.replace(/[\u00a0\u202f]/g, ' ');
 const lire = async (r) => { const v = JSON.parse(r.texte); return { ...v, html: clair(v.html) }; };
 const etat = async (params = '') => lire(await appel(PAGE + params, { vue: '' }));
-const geste = async (corps, params = '') => lire(await appel(`${PAGE}/geste${params}`, { corps: new URLSearchParams({ resultat: (await etat()).resultat, ...corps }).toString() }));
+const geste = async (corps, params = '') => lire(await appel(`${PAGE}/geste?ici=${encodeURIComponent(params.startsWith('/') ? params : PAGE + params)}`, { corps: new URLSearchParams({ resultat: (await etat()).resultat, ...corps }).toString() }));
 const calculer = async (corps, r = resultat()) => {
   await appel(PAGE, { corps });
   const { demande } = await mac('prendre');
@@ -254,6 +254,15 @@ test('l’équipement : chaque pièce portée se voit, se touche, et se compare 
   await calculer('', { ...r, etapes: [], partiel: 'Le site n’a pas répondu pour la tiare.' });
   assert.match((await etat()).html, /pas répondu pour la tiare[\s\S]*Garde ta monnaie/);
   assert.doesNotMatch((await etat('?piece=casque')).html, /Rien ne vaut l’achat ici/, 'trade muet : on ne sait pas');
+});
+
+test('sa monnaie changée depuis Mes builds laisse sur Mes builds ; une adresse étrangère ramène à la liste', async () => {
+  await calculer('divine=2');
+  const avec = await geste({ geste: 'bourse', divine: '3' }, '/admin/poe/builds?voir=nouveautes');
+  assert.match(avec.html, /<h2>Nouveautés<\/h2>/);
+  assert.equal(avec.titre, 'Nouveautés');
+  assert.match((await etat()).html, /name="divine"[^>]*value="3"/);
+  assert.match((await geste({ geste: 'bourse', divine: '2' }, '//pirate.example/x')).html, /Ta liste|Refaire la liste|C’est fait/);
 });
 
 test('une question sans écran ouvre la demande à Atlas, déjà écrite ; la réponse revient au même endroit', async () => {

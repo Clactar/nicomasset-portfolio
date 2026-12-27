@@ -316,10 +316,11 @@ ${gratuits.length ? `<section class="A-prochain sans-img"><div class="A-dire"><h
 
 // ---------- la bourse, en haut de tous les écrans
 const saisi = (n) => dec(n, 2);
+const nombre = (v) => Number(v.replace(/\s/g, '').replace(',', '.')) || 0;
 export function bourse(c, dessous = '') {
   const fige = c.demande ? ' disabled' : '';
-  const champ = (k, v, nom, icone, vide = '0') => `<label class="champ" title="${nom}">${img(icone)}<input name="${k}" inputmode="decimal" autocomplete="off" maxlength="9" value="${e(v)}" placeholder="${vide}" style="--l:${Math.max(1.4, v.length + 0.4)}" aria-label="${nom}"${fige}><span>${nom}</span></label>`;
-  return `<form class="bourse-form" method="post" action="${c.adresse}" data-bourse><div class="bourse" role="group" aria-label="Ma monnaie">${MONNAIES.map(([k, , nom, ic]) => champ(k, c.budget[k] ? saisi(c.budget[k]) : '', nom, c.icones?.[ic])).join('')}${champ('or', c.budget.or == null ? '' : nb(c.budget.or), 'd’or', null, '?')}</div>${dessous}</form>`;
+  const champ = (k, v, nom, icone, vide = '0', un = nom) => `<label class="champ" title="${nom}">${img(icone)}<input name="${k}" inputmode="decimal" autocomplete="off" maxlength="9" value="${e(v)}" placeholder="${vide}" style="--l:${Math.max(1.4, v.length + 0.4)}" aria-label="${nom}"${fige}><span data-un="${un}" data-des="${nom}">${nombre(v) < 2 ? un : nom}</span></label>`;
+  return `<form class="bourse-form" method="post" action="${c.adresse}" data-bourse><div class="bourse" role="group" aria-label="Ma monnaie">${MONNAIES.map(([k, un, nom, ic]) => champ(k, c.budget[k] ? saisi(c.budget[k]) : '', nom, c.icones?.[ic], '0', un)).join('')}${champ('or', c.budget.or == null ? '' : nb(c.budget.or), 'd’or', null, '?')}</div>${dessous}</form>`;
 }
 
 // ---------- l'écran demandé : { ecran: 'acheter' | 'piece' | 'talents', place, achat }

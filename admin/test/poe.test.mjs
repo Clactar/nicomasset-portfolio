@@ -53,7 +53,7 @@ before(async () => {
 after(() => serveur.close());
 
 test('sans connexion, rien ne sort : ni page, ni guide, ni code, ni police, ni API', async () => {
-  for (const chemin of ['/admin/poe', '/admin/poe/', '/admin/poe/b/warp', '/admin/poe/g/warp', '/admin/poe/g/inconnu', '/admin/poe/police/grenze.woff2', '/admin/poe/../poe/g/warp', '/admin//poe/g/warp']) {
+  for (const chemin of ['/admin/poe', '/admin/poe/', '/admin/poe/b/warp', '/admin/poe/g/warp', '/admin/poe/g/inconnu', '/admin/poe/builds', '/admin/poe/police/archivo.woff2', '/admin/poe/../poe/g/warp', '/admin//poe/g/warp']) {
     const r = await appel(chemin);
     assert.equal(r.statut, 303, chemin);
     assert.match(r.entetes.get('location'), /^\/admin\/connexion/);
@@ -82,28 +82,44 @@ test('la connexion ramène au build demandé, jamais à une adresse étrangère'
   }
 });
 
-test('l’accueil range les builds par perso et montre les nouveautés de la semaine', async () => {
-  const r = await appel('/admin/poe', { session: true });
+test('Mes builds : rangés par état, celui qu’il joue ouvert, les nouveautés à part', async () => {
+  const r = await appel('/admin/poe/builds', { session: true });
   assert.equal(r.statut, 200);
-  assert.match(r.texte, /persodessai/);
-  assert.match(r.texte, /Pour un autre perso/);
-  assert.match(r.texte, /Build &lt;b&gt;Warp/);
-  assert.ok(r.texte.indexOf('Warp plus fort') < r.texte.indexOf('Les semaines d’avant'));
-  assert.ok(r.texte.indexOf('Vieille nouvelle') > r.texte.indexOf('Les semaines d’avant'));
-  assert.doesNotMatch(r.texte, /href="javascript:/);
+  assert.match(r.texte, /<title>Mes builds<\/title>/);
+  assert.ok(r.texte.indexOf('Tu le joues') < r.texte.indexOf('Jamais essayé en jeu'), 'un seul build : au singulier');
+  assert.match(r.texte, /bl defaut"[^>]*><b>Build &lt;b&gt;Warp/);
+  assert.match(r.texte, /persodessai, niveau 67 à 95/);
+  assert.match(r.texte, /sans perso, niveau 92/);
+  assert.match(r.texte, /Cette semaine.: Warp plus fort/);
   assert.equal(r.entetes.get('cache-control'), 'no-store');
-  const un = await appel('/admin/poe?perso=essai', { session: true });
-  assert.doesNotMatch(un.texte, /Pour un autre perso/);
+  assert.doesNotMatch(r.entetes.get('content-security-policy'), /frame-src/, 'sur le site, aucun cadre');
+  const n = (await appel('/admin/poe/builds?voir=nouveautes', { session: true })).texte;
+  assert.ok(n.lastIndexOf('Warp plus fort') < n.indexOf('Les semaines d’avant') && n.indexOf('Vieille nouvelle') > n.indexOf('Les semaines d’avant'));
+  assert.doesNotMatch(n, /href="javascript:/);
+  const un = await appel('/admin/poe/builds?perso=essai', { session: true });
+  assert.doesNotMatch(un.texte, /<b>Tornades/);
+  assert.match(un.texte, /Les builds de persodessai/);
+  assert.match((await appel('/admin/poe/builds?perso=inconnu', { session: true })).texte, /<b>Tornades/);
   assert.match((await appel('/admin', { session: true })).texte, /href="\/admin\/poe"/);
 });
 
 test('la fiche porte le code à copier, et seul son propre script peut tourner', async () => {
   const r = await appel('/admin/poe/b/warp', { session: true });
-  assert.match(r.texte, new RegExp(`<textarea id="code-0"[^>]*>${CODE}</textarea>`));
+  assert.match(r.texte, new RegExp(`<textarea readonly hidden id="code-0"[^>]*>${CODE}</textarea>`));
   assert.match(r.texte, /href="\/admin\/poe\/g\/warp"/);
   const nonce = /script-src 'nonce-([^']+)'/.exec(r.entetes.get('content-security-policy'))[1];
   assert.ok(r.texte.includes(`<script nonce="${nonce}">`));
-  assert.equal((await appel('/admin/poe/b/inconnu', { session: true })).statut, 404);
+  for (const x of ['/b/inconnu', '/b/warp/upgrade', '/b/warp/guide', '/b/tornades/guide']) assert.equal((await appel(`/admin/poe${x}`, { session: true })).statut, 404, x);
+});
+
+test('comparer met un build à côté de celui qu’il joue, sans inventer ce que ça coûte', async () => {
+  const ferme = (await appel('/admin/poe/b/tornades', { session: true })).texte;
+  assert.match(ferme, /Comparer au mien/);
+  assert.match(ferme, /Pas encore de guide/);
+  const r = (await appel('/admin/poe/b/tornades?comparer=1', { session: true })).texte;
+  assert.match(r, /Fermer la comparaison/);
+  assert.match(r, /deuxb cote[\s\S]*Build &lt;b&gt;Warp[\s\S]*21.364[\s\S]*Tornades[\s\S]*à confirmer/);
+  assert.doesNotMatch((await appel('/admin/poe/b/warp?comparer=1', { session: true })).texte, /deuxb cote|Comparer au mien/);
 });
 
 test('le guide sort intact, avec un retour, sans pouvoir appeler le réseau', async () => {
@@ -117,14 +133,15 @@ test('le guide sort intact, avec un retour, sans pouvoir appeler le réseau', as
 });
 
 test('une demande part une seule fois, se transmet, puis revient avec sa réponse', async () => {
-  assert.match((await appel('/admin/poe/b/warp/demande', { methode: 'POST', session: true, corps: 'texte=+' })).entetes.get('location'), /ok=vide/);
+  assert.match((await appel('/admin/poe/b/warp/demande', { methode: 'POST', session: true, corps: 'texte=+' })).entetes.get('location'), /\/b\/warp$/);
+  assert.deepEqual((await etatServeur()).demandes, [], 'une demande vide ne part pas');
   assert.equal((await appel('/admin/poe/b/warp/demande', { methode: 'POST', session: true, corps: 'texte=x', origine: 'https://pirate.example' })).statut, 403);
   const envoi = () => appel('/admin/poe/b/warp/demande', { methode: 'POST', session: true, corps: 'texte=Plus+de+<mana>' });
   assert.equal((await envoi()).statut, 303);
   await envoi(); // double appui
   let { demandes } = await etatServeur();
   assert.deepEqual(demandes.map((d) => [d.build, d.texte, d.transmise_le]), [['warp', 'Plus de <mana>', null]]);
-  let page = await appel('/admin/poe/b/warp?ok=demande', { session: true });
+  let page = await appel('/admin/poe/b/warp', { session: true });
   assert.match(page.texte, /Plus de &lt;mana&gt;/);
   assert.match(page.texte, /Atlas la reçoit dans quelques minutes/);
   instant = new Date(instant.getTime() + 30 * 60 * 1000);
@@ -134,7 +151,10 @@ test('une demande part une seule fois, se transmet, puis revient avec sa répons
   await appel('/admin/api/poe/ack', { methode: 'POST', jeton: true, corps: JSON.stringify({ transmises: [id] }) });
   assert.match((await appel('/admin/poe/b/warp', { session: true })).texte, /Atlas y travaille depuis/);
   await appel('/admin/api/poe/ack', { methode: 'POST', jeton: true, corps: JSON.stringify({ faites: [{ id, reponse: 'Ajout de Clarity' }] }) });
-  assert.match((await appel('/admin/poe/b/warp', { session: true })).texte, /Fait le .* : Ajout de Clarity/);
+  assert.match((await appel('/admin/poe/builds?voir=nouveautes', { session: true })).texte, /Atlas a répondu/);
+  assert.match((await appel('/admin/poe/b/warp', { session: true })).texte, /Atlas.:<\/b> Ajout de Clarity/);
+  assert.doesNotMatch((await appel('/admin/poe/builds', { session: true })).texte, /Atlas a répondu/, 'la réponse vue, la pastille s’éteint');
+  assert.match((await appel('/admin/poe/builds?voir=demandes', { session: true })).texte, /Plus de &lt;mana&gt;[\s\S]*Fait le .*.: Ajout de Clarity/);
   await appel('/admin/poe/b/warp/demande', { methode: 'POST', session: true, corps: 'texte=essai' });
   const essai = (await etatServeur()).demandes.find((d) => d.texte === 'essai');
   await appel('/admin/api/poe/ack', { methode: 'POST', jeton: true, corps: JSON.stringify({ retirees: [essai.id] }) });
@@ -182,13 +202,13 @@ test('la fenêtre de Jarvis : mêmes écrans, sans l’admin, et les demandes de
   try {
     const sans = ESPACE.builds.map((b) => ({ ...b, guide: false }));
     await jarvis(adresse, '/api/poe/espace', 'PUT', { ...ESPACE, builds: sans, avis: [{ build: 'warp', texte: 'Warp <illisible>' }] });
-    for (const chemin of ['/poe', '/poe/b/warp']) {
+    for (const chemin of ['/poe/builds', '/poe/b/warp']) {
       const vue = await page(chemin);
       assert.doesNotMatch(vue, /Pages refaites|Sortir/, chemin);
       assert.match(vue, /Warp &lt;illisible&gt;/, chemin);
     }
     assert.doesNotMatch(await page('/poe/b/tornades'), /illisible/);
-    assert.match((await appel('/admin/poe', { session: true })).texte, /Pages refaites[\s\S]*Sortir/);
+    assert.match((await appel('/admin/poe/builds', { session: true })).texte, /Pages refaites[\s\S]*Sortir/);
 
     await fetch(`${adresse}/poe/b/tornades/demande`, { method: 'POST', headers: { cookie }, body: 'texte=depuis+la+fen%C3%AAtre', redirect: 'manual' });
     const ici = (await jarvis(adresse, '/api/poe', 'GET')).demandes;
@@ -198,7 +218,17 @@ test('la fenêtre de Jarvis : mêmes écrans, sans l’admin, et les demandes de
     await jarvis(`${base}/admin`, '/api/poe/ack', 'POST', { faites: [{ id: ici[0].id, reponse: 'Voilà' }] });
     const retour = await jarvis(adresse, '/api/poe/demandes', 'POST', { demandes: (await etatServeur()).demandes });
     assert.equal(retour.demandes.length, avant.length + 1);
-    assert.match(await page('/poe/b/tornades'), /Fait le .* : Voilà/);
+    assert.match(await page('/poe/b/tornades'), /Atlas.:<\/b> Voilà/);
+
+    // Le guide s'ouvre dans la fenêtre, tel quel, dans un cadre que seule elle permet.
+    await fetch(`${adresse}/api/poe/guide/warp`, { method: 'PUT', headers: { authorization: `Bearer ${JETON}` }, body: GUIDE });
+    await jarvis(adresse, '/api/poe/espace', 'PUT', ESPACE);
+    const cadre = await fetch(`${adresse}/poe/b/warp/guide`, { headers: { cookie } });
+    assert.match(await cadre.text(), /<iframe src="\/admin\/poe\/g\/warp"/);
+    assert.match(cadre.headers.get('content-security-policy'), /frame-src 'self'/);
+    const g = await fetch(`${adresse}/poe/g/warp`, { headers: { cookie } });
+    assert.equal(await g.text(), GUIDE);
+    assert.match(g.headers.get('content-security-policy'), /connect-src 'none'; form-action 'none'; frame-ancestors 'self'/);
     assert.equal((await jarvis(adresse, '/api/poe/demandes', 'POST', { demandes: ici })).changees, 0, 'un état ancien ne fait rien reculer');
   } finally { autre.close(); }
 });
