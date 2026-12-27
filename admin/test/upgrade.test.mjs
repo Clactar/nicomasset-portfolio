@@ -143,3 +143,63 @@ test('Mac éteint : la page le dit à 30 s, la demande reste ; Mac coupé en rou
   passer(7 * 3600);
   assert.match((await etat()).html, /Ta liste a vieilli/);
 });
+
+test('la somme et « Recalculer » restent en haut, dans tous les états, avec l’heure du dernier calcul', async () => {
+  const enHaut = (html) => {
+    const haut = html.slice(0, html.indexOf('class="fil"'));
+    assert.match(haut, /<form class="monnaie"[\s\S]*Dernier calcul aujourd’hui à \d\dh/);
+    assert.doesNotMatch(html, /<details class="relance"/, 'plus rien de replié');
+    assert.equal(html.match(/<form class="monnaie"/g).length, 1);
+    return haut;
+  };
+  await appel(PAGE, { corps: 'divine=2' });
+  assert.match(enHaut((await etat()).html), /<button[^>]* disabled>Recalculer/, 'pendant le calcul : visible, mais pas de second appui');
+  let { demande } = await mac('prendre');
+  await mac('resultat', { id: demande.id, resultat: resultat() });
+  assert.match(enHaut((await etat()).html), /J’ai[\s\S]*value="2"[\s\S]*<button class="bouton second" type="submit">Recalculer/);
+  await appel(PAGE, { corps: '' });
+  ({ demande } = await mac('prendre'));
+  await mac('resultat', { id: demande.id, resultat: { etat: 'erreur', erreur: { code: 'prix', texte: 't' } } });
+  assert.match(enHaut((await etat()).html), />Réessayer</);
+});
+
+test('sans somme envoyée, la dernière sert, moins les achats cochés, comptés une seule fois', async () => {
+  const cours = { divine: 320, chaos: 10 };
+  const cocher = async (pas) => appel(`${PAGE}/fait`, { corps: new URLSearchParams({ pas, fait: '1', resultat: (await etat()).resultat }).toString() });
+  const calculer = async (corps, r) => {
+    await appel(PAGE, { corps });
+    const { demande } = await mac('prendre');
+    await mac('resultat', { id: demande.id, resultat: r });
+    return demande.budget;
+  };
+  const cher = resultat({ cours });
+  cher.etapes[1].prix = { exaltes: 170, texte: '170 exaltés' };
+  await calculer('divine=2&chaos=1', cher);
+  await cocher('talents');
+  assert.match((await etat()).html, /J’ai[\s\S]*value="2"[\s\S]*value="1"/, 'des talents placés ne coûtent rien');
+  await cocher('baton-1');
+  assert.match((await etat()).html, /Il me reste[\s\S]*value="1,5"/);
+  const rate = { etat: 'erreur', erreur: { code: 'prix', texte: 't' } };
+  assert.deepEqual(await calculer('', rate), { divine: 1.5, chaos: 0, exalte: 0 });
+  assert.equal((await calculer('', rate)).divine, 1.5, 'un calcul raté ne fait pas payer deux fois');
+  await appel(PAGE, { corps: '' });
+  await cocher('gemme');                             // achetée pendant que le calcul tourne
+  const { demande } = await mac('prendre');
+  await mac('resultat', { id: demande.id, resultat: resultat({ cours }) });
+  assert.deepEqual(await calculer('', cher), { divine: 1.5, chaos: 0, exalte: 0 }, '1 exalté sur 480 : arrondi au centième de divine');
+  await cocher('baton-1');
+  await cocher('gemme');
+  assert.deepEqual(await calculer('divine=3', cher), { divine: 3, chaos: 0, exalte: 0 }, 'ce qu’il écrit fait foi');
+});
+
+test('jamais aucune somme : ouvrir ne lance rien', async () => {
+  const { creerEtat, depenser } = await import('../poe/upgrade/etat.mjs');
+  let garde = null;
+  const e = creerEtat({ lire: () => garde, sauver: (x) => { garde = x; }, maintenant: () => instant });
+  e.demander('neuf', {});
+  assert.equal(e.pour({ id: 'neuf' }).demande, null);
+  e.demander('neuf', { divine: '', chaos: '', exalte: '' });
+  assert.ok(e.pour({ id: 'neuf' }).demande, 'un formulaire vide est une vraie demande : talents et gemmes se lisent sans monnaie');
+  assert.deepEqual(depenser({ divine: 1, chaos: 5, exalte: 30 }, 60, { divine: 320, chaos: 10 }), { divine: 1, chaos: 2, exalte: 0 });
+  assert.deepEqual(depenser({ divine: 1, chaos: 0, exalte: 0 }, 900, { divine: 320, chaos: 10 }), { divine: 0, chaos: 0, exalte: 0 });
+});

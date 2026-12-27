@@ -96,6 +96,8 @@ function ipDe(req) {
   );
 }
 
+export const signerSession = (secret, exp) => `${exp}.${crypto.createHmac('sha256', secret).update(`session:${exp}`).digest('base64url')}`;
+
 export function creerServeur(config) {
   const { utilisateur, empreinteMdp, secretSession, jetonSync, dossier } = config;
   if (!empreinteMdp || !secretSession || secretSession.length < 32 || !jetonSync || jetonSync.length < 32) {
@@ -111,10 +113,9 @@ export function creerServeur(config) {
   let manuel = lireJson(fichierManuel, {});
   const essais = new Map();
 
-  const signer = (exp) => crypto.createHmac('sha256', secretSession).update(`session:${exp}`).digest('base64url');
   const jetonSession = () => {
     const exp = Math.floor(maintenant().getTime() / 1000) + SESSION_DUREE_S;
-    return `${exp}.${signer(exp)}`;
+    return signerSession(secretSession, exp);
   };
   const sessionValide = (req) => {
     const v = cookies(req)[COOKIE];
@@ -122,7 +123,7 @@ export function creerServeur(config) {
     const [exp, sig] = v.split('.');
     if (!exp || !sig || !/^\d+$/.test(exp)) return false;
     if (Number(exp) * 1000 < maintenant().getTime()) return false;
-    return egalSur(sig, signer(exp));
+    return egalSur(v, signerSession(secretSession, exp));
   };
   const jetonValide = (req) => {
     const m = /^Bearer (.+)$/.exec(req.headers.authorization || '');

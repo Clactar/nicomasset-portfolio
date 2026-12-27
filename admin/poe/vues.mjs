@@ -218,7 +218,11 @@ ${siens.length ? `<ul class="passees">${siens.map((d) => `<li><span>${echapper(d
 const SUIVRE = `const z=document.getElementById('ecran'),ici=location.pathname;let minuteur,tour=0;
 const attend=()=>z.dataset.attend==='1';
 const suivre=()=>{clearTimeout(minuteur);if(attend()||!document.hidden)minuteur=setTimeout(relire,attend()?3000:15000)};
-const poser=d=>{z.innerHTML=d.html;z.dataset.cle=d.cle;z.dataset.attend=d.attend?'1':'';z.dataset.resultat=d.resultat;document.title=d.titre};
+const champs=()=>[...z.querySelectorAll('.monnaie input')];
+// Une somme en cours de frappe survit au changement d'écran.
+const poser=d=>{const tapes=champs().filter(i=>i.value!==i.defaultValue).map(i=>[i.name,i.value,i===document.activeElement]);z.innerHTML=d.html;
+for(const [n,v,la] of tapes){const i=champs().find(x=>x.name===n);if(i&&!i.disabled){i.value=v;if(la)i.focus()}}
+z.dataset.cle=d.cle;z.dataset.attend=d.attend?'1':'';z.dataset.resultat=d.resultat;document.title=d.titre};
 async function demander(chemin,options){const n=++tour,r=await fetch(ici+chemin,options);if(r.redirected||r.status===401){location.reload();return false}
 if(r.status===204||n!==tour)return false;if(!r.ok)throw new Error(r.status);const d=await r.json();if(n!==tour)return false;poser(d);return true}
 async function relire(){try{await demander('/etat?cle='+z.dataset.cle)}catch{}suivre()}
