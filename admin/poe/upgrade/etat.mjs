@@ -10,6 +10,8 @@
 //   refus    : ses « Pas d'accord », par sorte de pièce. `remis` garde la trace d'un refus levé, pour que la fenêtre
 //              du Mac et le site se mettent d'accord : le geste le plus récent gagne
 //   erreur   : pourquoi le dernier calcul a raté, ou null
+//   recu_le  : quand ce résultat est arrivé
+//   seule    : ce résultat vient d'une relecture que la page a lancée seule ; elle n'en lance pas une seconde
 
 import crypto from 'node:crypto';
 import { MONNAIES, dec, nb } from '../commun.mjs';
@@ -66,10 +68,10 @@ export const refuse = (refus, x) => {
 };
 
 // Les talents à prendre maintenant forment un seul pas, le premier. Puis un pas par achat.
-// Deux nœuds identiques qui se suivent s'écrivent une fois (« Cast Speed, 2 fois »).
+// Deux nœuds identiques qui se suivent s'écrivent une fois (« Cast Speed, 2 fois »), sauf s'ils ne sont pas au même endroit.
 export const regrouper = (l) => l.reduce((o, t) => {
   const d = o.at(-1);
-  if (d && d.nom === t.nom && d.effet === t.effet && d.quand === t.quand) d.points += t.points || 1;
+  if (d && ['nom', 'effet', 'quand', 'chemin', 'gain'].every((k) => d[k] === t[k])) d.points += t.points || 1;
   else o.push({ ...t, points: t.points || 1 });
   return o;
 }, []);
@@ -81,7 +83,14 @@ const cout = (r, id) => {
   return x ? { exaltes: x.prix.exaltes, or: x.or || 0 } : null;
 };
 
-const NEUF = { demande: null, resultat: null, resultat_id: '', faits: [], poses: [], payes: {}, refus: {}, change: null, erreur: null, budget: null };
+const NEUF = { demande: null, resultat: null, resultat_id: '', faits: [], poses: [], payes: {}, refus: {}, change: null, erreur: null, budget: null, recu_le: null, seule: false };
+
+// Quand la page peut relire seule un résultat partiel, ou null. Jamais s'il a coché des achats : la nouvelle liste les oublierait.
+function relance(e) {
+  const s = e.resultat?.partiel && Number(e.resultat.relire_dans);
+  if (!(s > 0) || !e.recu_le || e.seule || e.demande || e.erreur || e.faits.length) return null;
+  return new Date(Date.parse(e.recu_le) + s * 1000).toISOString();
+}
 
 export function creerEtat({ lire, sauver, maintenant }) {
   const etats = lire() || {};
@@ -136,20 +145,21 @@ export function creerEtat({ lire, sauver, maintenant }) {
       const e = etats[id] || NEUF;
       const d = e.demande;
       const muet = d && (d.prise_le ? perdue(d) : depuis(d.demandee_le) > MUET_MS);
-      return { ...e, budget: e.budget || {}, maintenant: maintenant(), demande: d && { ...d, muet } };
+      return { ...e, budget: e.budget || {}, maintenant: maintenant(), relance: relance(e), demande: d && { ...d, muet } };
     },
     // Un second appui pendant un calcul ne lance rien. Sans somme envoyée (la fenêtre de Jarvis qui s'ouvre), la bourse connue sert ;
     // s'il n'y en a jamais eu, il n'y a rien à lancer.
     demander(id, f) {
       const e = etat(id);
       if (e.demande) return;
+      if (f.seule && (f.resultat !== e.resultat_id || !relance(e))) return;
       const saisie = MONNAIES.some(([k]) => k in f);
       if (!saisie && !e.budget) return;
       const budget = saisie ? lireBourse(f) : e.budget;
       const t = maintenant();
       Object.assign(e, {
         budget, change: null, erreur: null,
-        demande: { id: `u-${t.getTime().toString(36)}-${crypto.randomBytes(3).toString('hex')}`, budget, texte: enTexte(budget), demandee_le: t.toISOString(), prise_le: null, avancement: [] },
+        demande: { id: `u-${t.getTime().toString(36)}-${crypto.randomBytes(3).toString('hex')}`, budget, texte: enTexte(budget), demandee_le: t.toISOString(), prise_le: null, avancement: [], ...(f.seule ? { seule: true } : {}) },
       });
       sauver(etats);
     },
@@ -212,7 +222,7 @@ export function creerEtat({ lire, sauver, maintenant }) {
       const [, e] = enCours(id) || [];
       if (!e) return false;
       const suite = r?.etat === 'ok'
-        ? { ...e, demande: null, erreur: null, resultat: r, resultat_id: id, faits: [], poses: [], payes: {}, change: null }
+        ? { ...e, demande: null, erreur: null, resultat: r, resultat_id: id, faits: [], poses: [], payes: {}, change: null, recu_le: maintenant().toISOString(), seule: Boolean(e.demande.seule) }
         : { ...e, demande: null, erreur: { code: String(r?.erreur?.code || 'calcul'), texte: String(r?.erreur?.texte || '') } };
       essayer(suite);
       Object.assign(e, suite);

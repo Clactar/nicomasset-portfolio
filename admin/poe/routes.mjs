@@ -135,7 +135,8 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
     const build = { id: 'essai', nom: '' };
     const s = { ...etat, budget: etat.budget || {}, maintenant: maintenant() };
     const places = [...Object.keys(etat.resultat?.pieces || {}), ...(etat.resultat?.etapes || []).map((x) => x.place).filter(Boolean)];
-    for (const q of ['', 'vue=talents', ...places.map((x) => `piece=${x}`), ...(etat.resultat?.etapes || []).map((x) => `achat=${encodeURIComponent(x.id || `e${x.rang}`)}`)]) rendre(contenu(build, s, lireVue(new URLSearchParams(q), etat.resultat)));
+    const reponses = [['farmer', 'but', etat.resultat?.farm], ['meurs', 'cause', etat.resultat?.meurs]].flatMap(([v, k, o]) => ['', ...Object.keys(o || {})].map((x) => `vue=${v}&${k}=${x}`));
+    for (const q of ['', 'vue=talents', ...reponses, ...places.map((x) => `piece=${x}`), ...(etat.resultat?.etapes || []).map((x) => `achat=${encodeURIComponent(x.id || `e${x.rang}`)}`)]) rendre(contenu(build, s, lireVue(new URLSearchParams(q), etat.resultat)));
   };
 
   // L'écran d'où part une demande : sa réponse y revient, et Atlas sait de quoi il parle.

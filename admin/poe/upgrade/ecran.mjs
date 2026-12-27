@@ -21,8 +21,12 @@ export function contexte(s) {
   const fini = (x) => fait(x) && !runeAttend(x);
   const restent = liste.filter((x) => !fait(x));
   const points = r ? aPlacer(r) : [];
+  const etape = (id) => (id && ((r && liste.find((x) => x.id === id)) || achats(r).find((x) => x.id === id))) || null;
+  // La case allumée à gauche : la pièce ouverte, ou celle qui répare ce qui le tue.
+  const repare = s.vue.ecran === 'meurs' && !r?.meurs?.[s.vue.cause]?.gratuit ? etape(r?.meurs?.[s.vue.cause]?.reparer) : null;
   return {
-    ...s, r, liste, fait, runeAttend, fini, restent, points,
+    ...s, r, liste, fait, runeAttend, fini, restent, points, etape,
+    place: repare ? liste.includes(repare) && !fini(repare) && repare.place : s.vue.place,
     pointLibre: points.length > 0 && !s.faits.includes('talents'),
     suivante: liste.find((x) => !fini(x)) || null,
     rang: (x) => liste.indexOf(x) + 1,
@@ -41,10 +45,10 @@ function enMonnaie(ex, cours) {
   if (cours?.chaos && ex >= 60) return `${Math.round(ex / cours.chaos)} chaos`;
   return `${Math.round(ex)} ${ex < 1.5 ? 'exalté' : 'exaltés'}`;
 }
-const poste = (geste, x, plus = {}) => `data-geste="${e(new URLSearchParams({ geste, pas: x, ...plus }).toString())}"`;
-const bouton = (texte, classe, plus) => `<button type="button" class="${classe}" ${plus}>${texte}</button>`;
-const relire = (texte, classe) => bouton(texte, classe, 'data-relire');
-const farmer = (c, classe) => vers(`${c.adresse}?question=farmer`, 'Demander quoi farmer', classe);
+export const poste = (geste, x, plus = {}) => `data-geste="${e(new URLSearchParams({ geste, pas: x, ...plus }).toString())}"`;
+export const bouton = (texte, classe, plus) => `<button type="button" class="${classe}" ${plus}>${texte}</button>`;
+export const relire = (texte, classe) => bouton(texte, classe, 'data-relire');
+const farmer = (c, classe) => vers(`${c.adresse}?vue=farmer`, 'Voir quoi farmer', classe);
 
 const orTexte = (x) => `<span class="or">${orInconnu(x) ? 'or à confirmer' : x.or ? `${nb(x.or)} d’or` : 'sans or'}</span>`;
 const ilReste = (c) => {
@@ -84,7 +88,7 @@ function uneCase(c, place) {
   if (!c.r?.pieces) return `<div class="case vide"><small>${CASES[place]}</small></div>`;
   const x = premier(c, place);
   const f = x && c.fini(x);
-  const classes = ['case', c.vue.place === place ? 'choisi' : '', x ? (f ? 'fini' : 'aacheter') : 'calme', x && x === c.suivante ? 'prochain' : '', p?.rarete || 'libre'].join(' ');
+  const classes = ['case', c.place === place ? 'choisi' : '', x ? (f ? 'fini' : 'aacheter') : 'calme', x && x === c.suivante ? 'prochain' : '', p?.rarete || 'libre'].join(' ');
   const dit = `${CASES[place]}${x ? (f ? ', fait' : `, achat ${c.rang(x)}, ${x.prix.texte}`) : ', rien à acheter'}`;
   return vers(`${c.adresse}?piece=${place}`, `${p ? img(p.icone) : `<small>${CASES[place]}</small>`}${x ? `<span class="rang">${f ? COCHE : c.rang(x)}</span>` : ''}${x && !f ? `<span class="cout">${prix(x.prix.texte, c.icones, 'mini')}</span>` : ''}`, classes, `aria-label="${e(dit)}" title="${e(dit)}"`);
 }
@@ -92,9 +96,11 @@ const tuile = (href, icone, titre, dessous, classes = '', rang = '') => vers(hre
 function gemme(c, [place, g]) {
   const x = premier(c, place);
   const f = x && c.fini(x);
-  const classes = [c.vue.place === place ? 'choisi' : '', x && x === c.suivante ? 'prochain' : '', f ? 'fini' : ''].join(' ');
+  const classes = [c.place === place ? 'choisi' : '', x && x === c.suivante ? 'prochain' : '', f ? 'fini' : ''].join(' ');
   return tuile(`${c.adresse}?piece=${place}`, img(g.icone), e(g.nom), x ? (f ? 'Fait' : e(x.prix.texte)) : 'Rien à acheter', classes, x && !f ? c.rang(x) : '');
 }
+// Où prendre ses points d'ascendance, si le calcul le dit.
+const ouAscendance = (c) => (c.r.perso.ascendance_libre && c.r.farm?.ascendance ? `${c.adresse}?vue=farmer&but=ascendance` : '');
 export function gauche(c) {
   const loin = ['acheter', 'piece'].includes(c.vue.ecran) ? '' : ' loin';
   const cases = `<div class="poupee">${Object.keys(CASES).map((k) => `<div class="case-${k}">${uneCase(c, k)}</div>`).join('')}</div>`;
@@ -105,7 +111,7 @@ export function gauche(c) {
   const asc = c.r.perso.ascendance_libre;
   const gemmes = c.r.pieces ? Object.entries(c.gemmes || {}).filter(([place, g]) => !g.si_achat || premier(c, place)) : [];
   return `<aside class="A-g${loin}" aria-label="Mon équipement">${cases}${c.r.pieces ? '' : '<p class="A-vide">Ton équipement s’affichera ici dès que ton perso sera relu.</p>'}
-<div class="A-hors">${gemmes.map((g) => gemme(c, g)).join('')}${tuile(`${c.adresse}?vue=talents`, `<i>${talents[0]}</i>`, 'Talents', talents[1], `${c.vue.ecran === 'talents' ? 'choisi' : ''}${c.pointLibre ? ' prochain' : ''}`)}${asc ? tuile(`${c.adresse}?vue=talents`, `<i>${asc}</i>`, 'Ascendance', pl(asc, 'point gratuit', 'points gratuits').replace(/^\d+ /, '')) : ''}</div></aside>`;
+<div class="A-hors">${gemmes.map((g) => gemme(c, g)).join('')}${tuile(`${c.adresse}?vue=talents`, `<i>${talents[0]}</i>`, 'Talents', talents[1], `${c.vue.ecran === 'talents' ? 'choisi' : ''}${c.pointLibre ? ' prochain' : ''}`)}${asc ? tuile(ouAscendance(c) || `${c.adresse}?vue=talents`, `<i>${asc}</i>`, 'Ascendance', pl(asc, 'point gratuit', 'points gratuits').replace(/^\d+ /, '')) : ''}</div></aside>`;
 }
 
 // ---------- agir sur un achat : chercher, acheter, refuser. Le même bloc partout.
@@ -132,12 +138,12 @@ const attention = (x) => (x.attention ? `<p class="stop"><b>Attention.</b> ${e(x
 const prixDe = (c, x) => `<div class="A-prix">${prix(x.prix.texte, c.icones, 'grand')}${orTexte(x)}</div>`;
 
 // ---------- la liste
-function rangee(c, x) {
+export function rangee(c, x) {
   const f = c.fini(x);
   return vers(c.lienDe(x), `<span class="r-n">${c.rang(x)}</span><span class="r-i">${img(x.icone)}</span><span class="r-t"><b>${e(x.titre)}</b>${x.base ? `<i class="jeu rare">${e(x.base)}</i>` : ''}</span><span class="r-g">${gainCourt(x.gain)}</span><span class="r-o">${orTexte(x)}</span><span class="r-p">${f ? '<span class="ok">fait</span>' : c.runeAttend(x) ? '<span class="ok">rune à poser</span>' : prix(x.prix.texte, c.icones)}</span>`, `rangee${f ? ' fini' : ''}`);
 }
 const liste = (c, sauf) => { const l = c.liste.filter((x) => x !== sauf); return l.length ? `<div class="liste">${l.map((x) => marque(c, x) + rangee(c, x)).join('')}</div>` : ''; };
-function carte(c, x) {
+export function carte(c, x) {
   return `<section class="A-prochain${x.icone ? '' : ' sans-img'}">${x.icone ? `<div class="A-gros">${img(x.icone)}</div>` : ''}<div class="A-dire"><h2>${vers(c.lienDe(x), e(x.titre))}</h2>${x.base ? `<p class="jeu rare">${e(x.base)}</p>` : ''}<p>${e(detail(x))}</p>${gains(x.gain)}</div>${prixDe(c, x)}${c.fait(x) ? '' : marque(c, x)}${attention(x)}${agir(c, x)}</section>`;
 }
 function bilan(c) {
@@ -177,12 +183,13 @@ const bande = (texte, geste) => `<div class="etat attention" role="status"><p>${
 const CHANGE = { bourse: 'Ta monnaie a changé. La liste date d’avant.', remis: 'Tu as remis un achat dans ta liste. Elle date d’avant.' };
 const bandeChange = (c) => (c.change ? bande(CHANGE[c.change.quoi], relire('Refaire la liste', 'texte')) : '');
 function bandes(c) {
-  return `${bandeChange(c)}${c.r.partiel ? bande(e(c.r.partiel), relire('Relire', 'texte')) : ''}`;
+  const seule = c.relance ? ` Si cette page reste ouverte, je relis ${quand(c.relance, c.maintenant)}.` : '';
+  return `${bandeChange(c)}${c.r.partiel ? bande(e(c.r.partiel) + seule, relire('Relire', 'texte')) : ''}`;
 }
 // « de 16h57 », « d’hier à 16h57 », « du 24 décembre à 16h57 »
 const datee = (c) => quand(c.r.prix_le, c.maintenant).replace(/^à /, 'de ').replace(/^hier/, 'd’hier').replace(/^le /, 'du ');
 // Sur une pièce, quand la liste affichée n'est pas celle du jour.
-function bandePiece(c) {
+export function bandePiece(c) {
   const dit = c.demande?.muet ? 'Le Mac ne répond pas.' : c.demande ? 'Je refais ta liste.' : c.erreur ? `${ARRETS[c.erreur.code]?.[0] || ARRETS.calcul[0]}.` : c.vieux ? 'Ta liste a vieilli.' : '';
   return dit ? bande(`${dit} Ce que tu vois date ${datee(c)}.`, vers(c.adresse, 'Voir', 'texte')) : bandeChange(c);
 }
@@ -240,7 +247,7 @@ function enCours(c) {
 }
 const jamais = (c) => `<section class="attente"><h2>Combien as-tu ?</h2><p>Écris ta monnaie. Je lis ton équipement, tes talents et tes gemmes, puis je te rends la liste à acheter, dans l’ordre.</p>${bourse(c, `<div class="actes"><button class="plein" type="submit">Faire ma liste</button></div>`)}<p class="bilan">Sans monnaie, tu auras quand même tes prochains points de talent. L’or est facultatif : vide, je ne compte pas de limite.</p></section>`;
 
-function acheter(c) {
+export function acheter(c) {
   if (c.demande?.muet) return arret(c, ['Le Mac ne répond pas', 'Il est sans doute en veille. Ta demande est gardée : elle partira toute seule à son réveil.', '']);
   if (c.demande) return enCours(c);
   if (c.erreur) return panne(c);
@@ -279,10 +286,11 @@ function piece(c) {
   const bas = demander(c, porte ? `piece-${place}` : 'acheter', porte ? '' : e(nom));
   return `${haut}${x ? unAchat(c, x, porte, nom) : sansAchat(c, place, porte)}${bas}`;
 }
+export const ecartee = ([sorte, r]) => `<section class="calme-p"><h3>${e(r.titre)}</h3><p>Je ne te le propose plus : ${RAISONS[r.raison]}.</p><div class="actes">${bouton('Remettre dans ma liste', 'second', poste('remettre', sorte))}</div></section>`;
 function sansAchat(c, place, porte) {
   const refus = Object.entries(c.refus || {}).find(([f, r]) => !r.remis && c.r.etapes.some((y) => y.place === place && y.id && famille(y.id) === f));
   const bulles = porte ? face(bullePortee(c, place)) : '';
-  if (refus) return `<section class="calme-p"><h3>${e(refus[1].titre)}</h3><p>Je ne te le propose plus : ${RAISONS[refus[1].raison]}.</p><div class="actes">${bouton('Remettre dans ma liste', 'second', poste('remettre', refus[0]))}</div></section>${bulles}`;
+  if (refus) return `${ecartee(refus)}${bulles}`;
   // Le trade muet sur certaines pièces : « rien ne vaut l'achat » serait peut-être faux.
   if (c.r.partiel) return `<section class="calme-p"><h3>Rien à te proposer ici pour l’instant</h3><p>${e(c.r.partiel)}</p></section>${bulles}`;
   return `<section class="calme-p"><h3>Rien ne vaut l’achat ici</h3><p>Avec ${e(c.r.budget.texte)}, ta monnaie rapporte plus ailleurs.${porte ? ` Garde ${LE[place]}.` : ''}</p></section>${bulles}`;
@@ -304,14 +312,17 @@ ${suite}${face(portes, f && ['objet', 'unique'].includes(x.genre) ? '' : bulleVi
 function talents(c) {
   const place = c.points.length && !c.pointLibre;
   const n = somme(c.points, (t) => t.points);
-  const ligne = (t, classe, dit) => `<li class="${classe}"><em>${dit}</em><div><b>${e(t.nom)}${t.points > 1 ? `, ${t.points} fois` : ''}</b><span>${e(effet(t))}</span>${t.chemin ? `<small>${e(t.chemin)}</small>` : ''}${t.retirer ? `<small>À la place de ${e(t.retirer)}</small>` : ''}${t.gain?.length ? gains([t.gain].flat()) : ''}${t.or ? `<small>${nb(t.or)} d’or</small>` : ''}</div></li>`;
+  const seul = c.pointLibre && c.points.length === 1;
+  const place1 = bouton('C’est placé', 'plein', poste('fait', 'talents', { fait: '1' }));
+  const gain = (t) => [t.gain || []].flat().map((g) => (/^[+−-]/.test(g) ? gains([g]) : `<small>${e(g)}</small>`)).join('');
+  const ligne = (t, classe, dit) => `<li class="${classe}"><em>${dit}</em><div><b>${e(t.nom)}${t.points > 1 ? `, ${t.points} fois` : ''}</b><span>${e(effet(t))}</span>${t.chemin ? `<small>${e(t.chemin)}</small>` : ''}${t.retirer ? `<small>À la place de ${e(t.retirer)}</small>` : ''}${gain(t)}${t.or ? `<small>${nb(t.or)} d’or</small>` : ''}</div>${seul && t === c.points[0] ? place1 : ''}</li>`;
   const apres = regrouper(c.r.talents.filter((t) => t.quand !== 'maintenant'));
   const gratuits = c.r.rappels || [];
   return `${bandePiece(c)}${tete(c.pointLibre ? (n > 1 ? 'Place tes points' : 'Place ton point') : 'Tes prochains points', vers(c.adresse, 'Toute la liste', 'texte'))}
 <p class="gros-p">${c.pointLibre ? `Tu as ${pl(n, 'point libre', 'points libres')}. ${n > 1 ? 'Prends-les dans cet ordre.' : ''}` : place ? 'C’est placé. Voici la suite.' : apres.length ? 'Tu n’as aucun point libre. Prends-les dans cet ordre.' : 'Tu n’as aucun point libre, et rien à prévoir pour l’instant.'}</p>
-<ol class="talents">${c.points.map((t) => ligne(t, place ? 'pris' : 'un', place ? 'placé' : 'maintenant')).join('')}${apres.map((t) => ligne(t, '', e(t.quand))).join('')}</ol>
-${c.pointLibre ? `${gains(c.r.gain_talents)}<div class="actes">${bouton('C’est placé', 'plein', poste('fait', 'talents', { fait: '1' }))}</div>` : place ? `<div class="actes">${bouton('Annuler', 'texte', poste('fait', 'talents', { fait: '0' }))}</div>` : ''}
-${gratuits.length ? `<section class="A-prochain sans-img"><div class="A-dire"><h2>Gratuit, et pas encore pris</h2>${gratuits.map((x) => `<p>${e(x)}</p>`).join('')}</div><div class="A-prix"><span class="prix grand">gratuit</span></div></section>` : ''}${demander(c, 'talents')}`;
+<ol class="talents">${c.points.map((t) => ligne(t, place ? 'pris' : 'un', place ? 'placé' : 'maintenant')).join('')}${apres.map((t, i) => ligne(t, i || c.points.length ? '' : 'un', e(t.quand))).join('')}</ol>
+${c.pointLibre ? `${gains(c.r.gain_talents)}${seul ? '' : `<div class="actes">${place1}</div>`}` : place ? `<div class="actes">${bouton('Annuler', 'texte', poste('fait', 'talents', { fait: '0' }))}</div>` : ''}
+${gratuits.length ? `<section class="A-prochain sans-img"><div class="A-dire"><h2>Gratuit, et pas encore pris</h2>${gratuits.map((x) => `<p>${e(x)}</p>`).join('')}</div><div class="A-prix"><span class="prix grand">gratuit</span></div>${ouAscendance(c) ? `<div class="actes">${vers(ouAscendance(c), 'Où prendre ces points', 'plein')}</div>` : ''}</section>` : ''}${demander(c, 'talents')}`;
 }
 
 // ---------- la bourse, en haut de tous les écrans

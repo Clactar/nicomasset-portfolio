@@ -266,18 +266,104 @@ test('sa monnaie changée depuis Mes builds laisse sur Mes builds ; une adresse 
 });
 
 test('une question sans écran ouvre la demande à Atlas, déjà écrite ; la réponse revient au même endroit', async () => {
-  for (const q of ['farmer', 'meurs', 'objet', 'crafter', 'creer', 'rune&piece=corps', 'craft&piece=corps', 'comparer&piece=corps']) assert.match((await etat(`?question=${q}`)).html, /pas encore prêt[\s\S]*<textarea[^>]*>[^<]{10}/, q);
+  for (const q of ['objet', 'crafter', 'creer', 'rune&piece=corps', 'craft&piece=corps', 'comparer&piece=corps']) assert.match((await etat(`?question=${q}`)).html, /pas encore prêt[\s\S]*<textarea[^>]*>[^<]{10}/, q);
   assert.doesNotMatch((await etat('?question=constructor')).html, /pas encore prêt/);
   const envoyer = (corps) => appel('/admin/poe/b/warp/demande', { corps: new URLSearchParams(corps).toString() });
-  assert.equal((await envoyer({ ecran: 'meurs', texte: 'Quoi ?' })).statut, 303);
+  assert.equal((await envoyer({ ecran: 'crafter', texte: 'Quoi ?' })).statut, 303);
   await envoyer({ ecran: '../x', texte: 'Ailleurs' });
   const { demandes } = JSON.parse((await appel('/admin/api/poe', { session: false, jeton: true })).texte);
-  assert.deepEqual(demandes.map((d) => [d.ecran, d.sujet]), [['meurs', 'ce qui te tue'], [undefined, undefined]]);
+  assert.deepEqual(demandes.map((d) => [d.ecran, d.sujet]), [['crafter', 'le craft'], [undefined, undefined]]);
   await appel('/admin/api/poe/ack', { session: false, jeton: true, corps: JSON.stringify({ faites: [{ id: demandes[0].id, reponse: 'Ton mana' }] }) });
-  assert.match((await etat('?question=meurs')).html, /Quoi \?[\s\S]*Fait le .* : Ton mana/);
+  assert.match((await etat('?question=crafter')).html, /Quoi \?[\s\S]*Fait le .* : Ton mana/);
   assert.doesNotMatch((await etat()).html, /Ton mana/);
   await envoyer({ ecran: 'acheter', texte: 'Et ma robe ?' });
   assert.match((await etat()).html, /tu as demandé : « Et ma robe \? »/);
+});
+
+const but = (nom, plus) => ({ but: nom, titre: `Activité ${nom}`, palier: 'T15', court: 'En court', pourquoi: 'Parce que.', entree: 'Un ticket', gain: 'À confirmer', geste: 'Le bon', porte: null, piege: 'Le <mauvais>', apres: null, ...plus });
+const cause = (choix, plus) => ({ choix, faible: `Faible : ${choix}`, dit: `Dit : ${choix}.`, attention: null, gratuit: null, reparer: null, pourquoi: null, attend: [], ...plus });
+const complet = (plus) => resultat({
+  farm: { divines: but('des divines', { apres: { titre: 'Le Roi', palier: 'T14', quand: 'Ensuite', court: 'Mieux', detail: 'Un détail.', piege: null } }), or: but('de l’or', { apres: { titre: 'Plus tard', palier: null, quand: 'Un jour', court: 'c', detail: 'd', piege: null } }), niveaux: but('des niveaux') },
+  paliers: [{ palier: 'T1', vie: 1, avant: 1, apres: 1 }, { palier: 'T15', vie: 9, avant: 5, apres: 2 }],
+  defense: [{ nom: 'Bouclier', a: 4000, apres: 6000, demande: 5000 }, { nom: 'Coup', a: null, apres: null, demande: 10 }],
+  meurs: { boss: cause('Boss', { reparer: 'baton-1', pourquoi: 'Le plus rentable.', attend: ['gemme', 'inconnu'] }), coup: cause('Coup'), carte: cause('Carte', { gratuit: { titre: 'Descends', texte: 'Reste bas.', but: 'niveaux' }, reparer: 'gemme' }), mana: cause('Mana', { gratuit: { titre: 'Points', texte: 'Prends-les.', but: 'ascendance' } }) },
+  ...plus,
+});
+test('Farmer : la réponse de chaque but, un but absent ne se propose pas, un vieux résultat invite à refaire la liste', async () => {
+  await calculer('divine=2');
+  for (const v of ['farmer', 'meurs']) assert.match((await etat(`?vue=${v}`)).html, /<h2>Refais ta liste<[\s\S]*data-relire/, v);
+  await calculer('divine=2', complet());
+  let { html } = await etat('?vue=farmer');
+  assert.match(html, /<small>Activité des divines<\/small>[\s\S]*class="actif"[^>]*>des divines<[\s\S]*T15[\s\S]*En court\.[\s\S]*Un ticket[\s\S]*Le &lt;mauvais&gt;[\s\S]*class="vise">T15<[\s\S]*k3">5<[\s\S]*Ensuite : Le Roi, T14/);
+  assert.doesNotMatch(html, /La quête d’abord|ascendance/);
+  assert.match((await etat('?vue=farmer&but=or')).html, /<h2>Activité de l’or<[\s\S]*Un jour : Plus tard</);
+  assert.match((await etat('?vue=farmer&but=ascendance')).html, /<h2>Activité des divines</);
+  assert.doesNotMatch((await etat('?vue=farmer&but=niveaux')).html, /class="apres"/);
+  assert.match((await etat('?question=farmer')).html, /<h2>Activité des divines</, 'l’adresse d’avant mène au même écran');
+  await calculer('divine=2', complet({ perso: { nom: 'x', niveau: 60, ascendance_libre: 2 }, rappels: ['Deux points.'], farm: { ascendance: but('l’ascendance') } }));
+  assert.match((await etat('?vue=talents')).html, /but=ascendance[\s\S]*Deux points\.[\s\S]*Où prendre ces points/);
+});
+
+test('Je meurs : la réparation est l’achat de la liste ; fait ou refusé, on n’y renvoie plus ; sans réparation, pas de bouton', async () => {
+  await calculer('divine=2', complet());
+  let { html } = await etat('?vue=meurs');
+  assert.match(html, /Faible : Boss[\s\S]*La réparation la moins chère[\s\S]*Le bâton[\s\S]*Chercher en vente[\s\S]*Le plus rentable\.[\s\S]*<h3>Ensuite<\/h3>[\s\S]*Gemme/);
+  html = (await etat('?vue=meurs&cause=coup')).html;
+  assert.match(html, /Dit : Coup\.[\s\S]*Bouclier[\s\S]*4 000[\s\S]*jauge bas[\s\S]*T15 demande 5 000, tu auras 6 000[\s\S]*à confirmer[\s\S]*froid, foudre : 75, 75, 75/);
+  assert.doesNotMatch(html, /La réparation la moins chère|class="actes"/);
+  assert.match((await etat('?vue=meurs&cause=carte')).html, /Descends[\s\S]*vue=farmer&amp;but=niveaux[^>]*>Voir quoi farmer<[\s\S]*Coups pour tuer[\s\S]*<h3>Ensuite<\/h3>[\s\S]*Gemme/);
+  html = (await etat('?vue=meurs&cause=mana')).html;
+  assert.match(html, /Prends-les\./);
+  assert.doesNotMatch(html, /class="actes"/, 'un but que Farmer ne propose pas n’a pas de bouton');
+  html = (await geste({ geste: 'fait', pas: 'baton-1', fait: '1' }, '?vue=meurs&cause=boss')).html;
+  assert.match(html, /Le bâton<\/h3><p>C’est fait[\s\S]*Relire mon perso/);
+  assert.doesNotMatch(html, /Chercher en vente|Le plus rentable/);
+  await geste({ geste: 'fait', pas: 'baton-1', fait: '0' });
+  html = (await geste({ geste: 'refus', pas: 'baton-1', raison: 'garde' }, '?vue=meurs&cause=boss')).html;
+  assert.match(html, /Je ne te le propose plus : tu gardes[\s\S]*Remettre dans ma liste/);
+  assert.doesNotMatch(html, /Chercher en vente/);
+  await geste({ geste: 'remettre', pas: 'baton' });
+});
+
+test('des pièces manquent : la page relit seule une fois, jamais deux, jamais par-dessus des achats cochés', async () => {
+  const troue = () => resultat({ partiel: 'Il manque la tiare.', relire_dans: 600 });
+  const seule = async () => { await appel(PAGE, { corps: `seule=1&resultat=${(await etat()).resultat}` }); return (await mac('prendre')).demande; };
+  await calculer('divine=2', resultat());
+  assert.deepEqual([(await etat()).relance, await seule()], ['', null], 'rien ne manque');
+  await calculer('divine=2', troue());
+  const vue = await etat();
+  assert.equal(vue.relance, new Date(instant.getTime() + 600e3).toISOString());
+  assert.match(vue.html, /Il manque la tiare\. Si cette page reste ouverte, je relis à \d\dh\d\d\./);
+  await geste({ geste: 'fait', pas: 'gemme', fait: '1' });
+  assert.deepEqual([(await etat()).relance, await seule()], ['', null], 'ses achats cochés seraient oubliés');
+  await geste({ geste: 'fait', pas: 'gemme', fait: '0' });
+  await appel(PAGE, { corps: 'seule=1&resultat=u-vieux' });
+  assert.equal((await mac('prendre')).demande, null, 'une vieille page ne relance rien');
+  const demande = await seule();
+  assert.equal(demande.budget.divine, 2);
+  await mac('resultat', { id: demande.id, resultat: troue() });
+  assert.deepEqual([(await etat()).relance, await seule()], ['', null], 'une fois, pas deux');
+  await calculer('divine=2', troue());
+  assert.notEqual((await etat()).relance, '', 'son propre clic redonne droit à une relecture');
+});
+
+test('Talents : le prochain point en tête, le côté de l’arbre sous chaque point ; un gain à virgule reste entier', async () => {
+  const t = (id, plus) => ({ id, nom: 'Flétrir', effet: '10% de plus', quand: 'maintenant', points: 1, chemin: `Près de ${id}.`, gain: '+1,2 % de dégâts', retirer: null, ...plus });
+  await calculer('divine=2', resultat({ talents: [t('A'), t('B', { gain: 'Rien seul : il ouvre le chemin.' })] }));
+  let { html } = await etat('?vue=talents');
+  assert.match(html, /Tu as 2 points libres[\s\S]*Près de A\.[\s\S]*<b>\+1,2 %<\/b> de dégâts[\s\S]*Près de B\.[\s\S]*<small>Rien seul/, 'deux points du même nom à deux endroits ne se confondent pas');
+  await calculer('divine=2', resultat({ talents: [t('A', { quand: 'niveau 79' }), t('B', { quand: 'niveau 80' })] }));
+  html = (await etat('?vue=talents')).html;
+  assert.match(html, /<li class="un"><em>niveau 79[\s\S]*<li class=""><em>niveau 80/);
+});
+
+test('Mes builds : le build joué montre les chiffres du dernier calcul, les autres gardent les leurs', async () => {
+  await calculer('divine=2');
+  const fiche = async (id, plus = '') => (await lire(await appel(`/admin/poe/b/${id}${plus}`, { vue: '' }))).html;
+  assert.match(await fiche('warp'), /aujourd’hui<\/dt><dd>100<[\s\S]*après ta liste<\/dt><dd>150</);
+  assert.doesNotMatch(await fiche('warp'), /CHIFFRE DU GUIDE/);
+  assert.match(await fiche('autre'), /CHIFFRE DU GUIDE/);
+  assert.equal((await fiche('autre', '?comparer=1')).match(/CHIFFRE DU GUIDE/g)?.length, 1);
 });
 
 test('jamais aucune somme : ouvrir ne lance rien', async () => {
