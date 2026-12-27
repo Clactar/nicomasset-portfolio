@@ -99,7 +99,7 @@ test('une demande : prise une fois, suivie ligne à ligne, un second appui ne la
   assert.equal((await mac('prendre')).demande, null, 'une demande prise ne se reprend pas');
   assert.equal((await mac('avancement', { id: demande.id, texte: 'Je lis ton perso' })).statut, 200);
   const vue = await etat();
-  assert.equal(vue.attend, true);
+  assert.equal(vue.attend, 3000);
   assert.match(vue.html, /Avec 2,5 divines[\s\S]*Je lis ton perso/);
   assert.equal((await appel(PAGE, { vue: vue.cle })).statut, 204, 'rien de neuf : rien à renvoyer');
   assert.equal((await mac('resultat', { id: 'u-autre', resultat: resultat() })).statut, 409);
@@ -178,7 +178,7 @@ test('la bourse baisse à l’achat, l’annulation la rend au centime, l’or c
 test('écrire sa monnaie ne lance rien : la liste propose de se refaire ; le même montant retapé, non', async () => {
   await calculer('divine=2');
   let vue = await geste({ geste: 'bourse', divine: '1', chaos: '', exalte: '', or: '' });
-  assert.equal(vue.attend, false);
+  assert.equal(vue.attend, 0);
   assert.match(vue.html, /Ta monnaie a changé[\s\S]*Refaire la liste/);
   vue = await geste({ geste: 'bourse', divine: '2', chaos: '', exalte: '', or: '' });
   assert.doesNotMatch(vue.html, /Ta monnaie a changé/);
@@ -266,7 +266,7 @@ test('sa monnaie changée depuis Mes builds laisse sur Mes builds ; une adresse 
 });
 
 test('une question sans écran ouvre la demande à Atlas, déjà écrite ; la réponse revient au même endroit', async () => {
-  for (const q of ['objet', 'crafter', 'creer', 'rune&piece=corps', 'craft&piece=corps', 'comparer&piece=corps']) assert.match((await etat(`?question=${q}`)).html, /pas encore prêt[\s\S]*<textarea[^>]*>[^<]{10}/, q);
+  for (const q of ['crafter', 'creer', 'rune&piece=corps', 'craft&piece=corps']) assert.match((await etat(`?question=${q}`)).html, /pas encore prêt[\s\S]*<textarea[^>]*>[^<]{10}/, q);
   assert.doesNotMatch((await etat('?question=constructor')).html, /pas encore prêt/);
   const envoyer = (corps) => appel('/admin/poe/b/warp/demande', { corps: new URLSearchParams(corps).toString() });
   assert.equal((await envoyer({ ecran: 'crafter', texte: 'Quoi ?' })).statut, 303);
@@ -376,4 +376,152 @@ test('jamais aucune somme : ouvrir ne lance rien', async () => {
   assert.ok(e.pour('neuf').demande, 'un formulaire vide est une vraie demande : talents et gemmes se lisent sans monnaie');
   assert.deepEqual(depenser({ divine: 1, chaos: 5, exalte: 30 }, 60, { divine: 320, chaos: 10 }).reste, { divine: 1, chaos: 2, exalte: 0 });
   assert.deepEqual(depenser({ divine: 1, chaos: 0, exalte: 0 }, 900, { divine: 320, chaos: 10 }).reste, { divine: 0, chaos: 0, exalte: 0 });
+});
+
+const OBJET = '/admin/poe/b/warp/objet';
+const trouve = (plus) => ({
+  etat: 'ok', place: 'corps', verdict: 'mieux', titre: 'Mets-la', dessous: '+28 % de dégâts', doutes: [], lu_le: instant.toISOString(), pourquoi: 'Ton mana tient.',
+  objet: { nom: 'Storm <i>Veil', base: 'Vile Robe', rarete: 'Rare', lignes: ['+71 to maximum Energy Shield'], bouclier: 412, niveau: 78, corrompu: true },
+  le_tien: { nom: 'Vieille robe', base: 'Vile Robe', rarete: 'Rare', icone: null, lignes: [], runes: [], emplacements: 1 },
+  mesures: [{ nom: 'Boss', avant: 120970, apres: 155136, ecart: '+28 %', sens: 'mieux' }, { nom: 'Résistances', avant: [75, 75, 70], apres: [75, 75, 75], ecart: 'au plafond', sens: 'mieux' }],
+  rune: { nom: 'Greater Iron Rune', nombre: 2, titre: 'Pose 2 Greater Iron Rune', texte: 'Elles sont comptées.' },
+  vente: { prix: null, texte: 'Son prix : dans le jeu.', lien: 'https://www.pathofexile.com/trade2/y', lien_texte: 'Voir les prix' }, ...plus,
+});
+const poser = async (r, corps = '') => {
+  assert.equal((await appel(OBJET, { corps })).statut, 303);
+  const { demande } = await mac('prendre');
+  assert.equal((await mac('resultat', { id: demande.id, resultat: r })).statut, 200);
+  return demande;
+};
+const disque = () => fs.readFileSync(path.join(dossier, 'poe', 'upgrade.json'), 'utf8');
+
+test('Objet trouvé : il appuie, le Mac lit le jeu, le verdict s’affiche ; sa liste et ses coches ne bougent pas', async () => {
+  await calculer('divine=2');
+  await geste({ geste: 'fait', pas: 'gemme', fait: '1' });
+  const avant = JSON.parse(disque()).warp;
+  passer(5);
+  for (const q of ['?vue=objet', '?question=objet']) assert.match((await etat(q)).html, /Lire l’objet dans le jeu/, q);
+  assert.equal((await appel(OBJET, { corps: '' })).statut, 303);
+  await appel(OBJET, { corps: 'texte=second' });
+  const { demande } = await mac('prendre');
+  assert.deepEqual({ ...demande, id: '' }, { id: '', type: 'objet', build: 'warp', objet: { texte: null, image: null } }, 'un second appui ne change rien');
+  assert.equal((await mac('prendre')).demande, null);
+  let vue = await etat('?vue=objet');
+  assert.deepEqual([vue.attend, vue.titre], [1000, 'Retourne dans le jeu et reste une seconde sur l’objet']);
+  await mac('avancement', { id: demande.id, texte: 'Retourne' });
+  await mac('avancement', { id: demande.id, texte: 'Je le pose sur ton perso' });
+  assert.match((await etat('?vue=objet')).html, /<h2>Je le pose sur ton perso<[\s\S]*Encore quelques secondes/);
+  assert.equal((await etat()).titre, 'Prêt : 2 choses à faire', 'la liste ne se croit pas en calcul');
+  for (const casse of [{ etat: 'ok' }, trouve({ mesures: null })]) assert.equal((await mac('resultat', { id: demande.id, resultat: casse })).statut, 400);
+  assert.equal((await mac('resultat', { id: demande.id, resultat: trouve() })).statut, 200);
+  vue = await etat('?vue=objet');
+  assert.deepEqual([vue.titre, vue.attend], ['Mets-la', 0]);
+  assert.match(vue.html, /<h2>Mets-la<[\s\S]*Je la mets[\s\S]*120 970[\s\S]*155 136[\s\S]*75, 75, 70[\s\S]*Pose 2 Greater[\s\S]*Si tu la vends[\s\S]*Vieille robe[\s\S]*Storm &lt;i&gt;Veil[\s\S]*412 de bouclier[\s\S]*Corrupted/);
+  assert.doesNotMatch(vue.html, /Lecture incomplète|à confirmer/);
+  const { objet, ...reste } = JSON.parse(disque()).warp;
+  delete avant.objet;
+  assert.deepEqual(reste, avant);
+  assert.equal(objet.demande, null);
+});
+
+test('« Je la mets » propose de relire le perso ; une liste plus récente efface la comparaison', async () => {
+  const { objet: { id } } = JSON.parse(disque()).warp;
+  await geste({ geste: 'mets', pas: 'o-autre' }, '?vue=objet');
+  assert.match((await etat('?vue=objet')).html, /Je la mets/);
+  assert.match((await geste({ geste: 'mets', pas: id }, '?vue=objet')).html, /C’est noté, tu la mets[\s\S]*Vends Vieille robe[\s\S]*data-relire>Relire mon perso/);
+  assert.match((await geste({ geste: 'mets', pas: id }, '?vue=objet')).html, /Je la mets/, 'annulé');
+  passer(5);
+  await calculer('divine=2');
+  assert.match((await etat('?vue=objet')).html, /Lire l’objet dans le jeu/);
+});
+
+test('un texte ou une capture : lus par le Mac, jamais écrits sur le disque ; illisible, refusé', async () => {
+  passer(5);
+  const image = `data:image/jpeg;base64,${'QUJD'.repeat(50000)}`;
+  for (const corps of [{ texte: 'Rarity: SECRET' }, { image }]) {
+    await appel(OBJET, { corps: new URLSearchParams(corps).toString() });
+    assert.doesNotMatch(disque(), /SECRET|QUJD/);
+    const { demande } = await mac('prendre');
+    assert.deepEqual(demande.objet, { texte: null, image: null, ...corps });
+    await mac('resultat', { id: demande.id, resultat: trouve() });
+    assert.doesNotMatch(disque(), /SECRET|QUJD/);
+  }
+  for (const faux of ['data:image/svg+xml;base64,AAAA', 'https://pirate.example/x.png']) assert.equal((await appel(OBJET, { corps: new URLSearchParams({ image: faux }).toString() })).statut, 400);
+  assert.equal((await appel('/admin/poe/b/autre/objet', { corps: '' })).statut, 405, 'un build qui ne se calcule pas');
+  assert.equal((await appel(OBJET, { session: false, corps: '' })).statut, 401);
+  await appel(OBJET, { corps: 'texte=perdu' });
+  serveur.close();
+  await lancer();
+  assert.equal((await mac('prendre', { reprise: true })).demande, null, 'son contenu est parti : on ne lit pas l’écran à la place');
+});
+
+test('les autres verdicts : pas mieux, pour plus tard, pas pour ce build, lecture incomplète', async () => {
+  passer(5);
+  await poser(trouve({ verdict: 'moins', titre: 'Garde la tienne', doutes: ['Ligne pas comprise : « xx <b> ».'] }));
+  let { html } = await etat('?vue=objet');
+  assert.match(html, /coin moins[\s\S]*Lecture incomplète[\s\S]*xx &lt;b&gt;[\s\S]*Je la mets quand même/);
+  await poser(trouve({ titre: 'Garde-la pour le niveau 82' }));
+  assert.doesNotMatch((await etat('?vue=objet')).html, /Je la mets/);
+  await poser(trouve({ place: null, verdict: 'inutile', titre: 'Pas pour ce build', le_tien: null, mesures: [], pourquoi: null, rune: null, vente: null }));
+  ({ html } = await etat('?vue=objet'));
+  assert.match(html, /coin inutile/);
+  assert.doesNotMatch(html, /<table|Ce que tu portes|deuxprix/);
+  await poser(trouve({ vente: { prix: { exaltes: 9, texte: '9 exaltés' }, texte: 't', lien: null } }));
+  assert.match((await etat('?vue=objet')).html, /<b>9<\/b> exaltés/);
+});
+
+test('un objet pas lu dit pourquoi et se relit ; l’accès perdu dit quoi faire', async () => {
+  await poser(rate('objet', 'Je vois 2 objets.'));
+  const vue = await etat('?vue=objet');
+  assert.equal(vue.titre, 'Objet pas lu');
+  assert.match(vue.html, /Je vois 2 objets\.[\s\S]*Lire l’objet dans le jeu/);
+  await poser(rate('acces'));
+  assert.match((await etat('?vue=objet')).html, /Path of Building[\s\S]*C’est importé, lis l’objet/);
+  assert.doesNotMatch((await etat()).html, /n’est plus relié/, 'la liste n’est pas en erreur');
+});
+
+test('Mac éteint : l’écran le dit à 30 s, et rien ne se lit des heures plus tard ; une liste en cours passe d’abord', async () => {
+  await appel(OBJET, { corps: '' });
+  passer(31);
+  assert.deepEqual([(await etat('?vue=objet')).titre, (await etat('?vue=objet')).attend], ['Le Mac ne répond pas', 0]);
+  passer(3600);
+  assert.equal((await mac('prendre')).demande, null);
+  await appel(PAGE, { corps: 'divine=2' });
+  const { demande } = await mac('prendre');
+  await appel(OBJET, { corps: '' });
+  passer(40);
+  assert.match((await etat('?vue=objet')).html, /Ta liste se termine d’abord/);
+  assert.equal((await mac('resultat', { id: demande.id, resultat: resultat() })).statut, 200);
+  assert.equal((await mac('prendre')).demande.type, 'objet');
+});
+
+test('comparer depuis une pièce : le verdict d’avant ne gêne pas, et l’écran bascule sur la pièce de l’objet', async () => {
+  const { objet: { demande } } = JSON.parse(disque()).warp;
+  await mac('resultat', { id: demande.id, resultat: trouve() });
+  passer(5);
+  await calculer('divine=2', resultat({ pieces: { corps: { nom: 'R', base: 'Vile Robe', rarete: 'Rare' }, gants: { nom: 'G', base: 'Gloves', rarete: 'Rare' } } }));
+  passer(5);
+  await poser(trouve());
+  const [, lien] = /href="([^"]*vue=objet[^"]*piece=gants[^"]*)"/.exec((await etat('?piece=gants')).html);
+  const ici = lien.replace(PAGE, '').replaceAll('&amp;', '&');
+  assert.match((await etat(ici)).html, /<h2>Gants<[\s\S]*Lire l’objet dans le jeu/);
+  await poser(trouve());
+  assert.match((await etat(ici)).html, /<h2>Robe<[\s\S]*Mets-la/);
+});
+
+test('Je meurs : un geste gratuit dans les talents y mène, puis invite à relire ; le palier en cause est marqué', async () => {
+  passer(5);
+  const carte = { choix: 'En carte', faible: 'f', dit: 'd', palier: 'T15', gratuit: { titre: 'Place ton point', texte: 't', but: 'talents' }, reparer: null, attend: [] };
+  await calculer('divine=2', resultat({ meurs: { carte }, paliers: ['T14', 'T15'].map((palier) => ({ palier, avant: 2, apres: 1 })) }));
+  const avant = (await etat('?vue=meurs&cause=carte')).html;
+  assert.match(avant, /href="[^"]*vue=talents"[^>]*>Voir mes talents/);
+  assert.match(avant, /class="vise">T15/);
+  assert.match((await geste({ geste: 'fait', pas: 'talents', fait: '1' }, '?vue=meurs&cause=carte')).html, /C’est fait, relis ton perso\.[\s\S]*Relire mon perso/);
+});
+
+test('deux points pareils dont le gain est une liste s’écrivent une fois', async () => {
+  passer(5);
+  const point = (id) => ({ id, nom: 'Vite', effet: 'x', quand: 'niveau 70', gain: ['+2 % de dégâts', '+1 % de vitesse'] });
+  await calculer('divine=2', resultat({ talents: [point('1'), point('2')] }));
+  assert.match((await etat('?vue=talents')).html, /Vite, 2 fois[\s\S]*\+1 %/);
 });

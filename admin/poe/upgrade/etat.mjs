@@ -11,6 +11,8 @@
 //              du Mac et le site se mettent d'accord : le geste le plus récent gagne
 //   erreur   : pourquoi le dernier calcul a raté, ou null
 //   recu_le  : quand ce résultat est arrivé
+//   objet    : « Objet trouvé », à part de la liste : { demande, id, resultat, recu_le, mis }. Le texte ou l'image qu'il donne
+//              ne s'écrit pas ici : gardé en mémoire le temps que le Mac le lise
 //   seule    : ce résultat vient d'une relecture que la page a lancée seule ; elle n'en lance pas une seconde
 
 import crypto from 'node:crypto';
@@ -20,6 +22,8 @@ export const MUET_MS = 30 * 1000;
 // Le Mac s'arrête de lui-même à trois minutes : au-delà, il s'est coupé en route et la demande est à reprendre.
 export const PERDUE_MS = 4 * 60 * 1000;
 const LIGNES_MAX = 30;
+const TEXTE_MAX = 8000;
+const IMAGE = /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/;
 export const RAISONS = {
   debloque: 'pas encore débloqué chez toi',
   cher: 'trop cher pour toi, j’en cherche un autre au prochain calcul',
@@ -71,7 +75,7 @@ export const refuse = (refus, x) => {
 // Deux nœuds identiques qui se suivent s'écrivent une fois (« Cast Speed, 2 fois »), sauf s'ils ne sont pas au même endroit.
 export const regrouper = (l) => l.reduce((o, t) => {
   const d = o.at(-1);
-  if (d && ['nom', 'effet', 'quand', 'chemin', 'gain'].every((k) => d[k] === t[k])) d.points += t.points || 1;
+  if (d && ['nom', 'effet', 'quand', 'chemin', 'gain'].every((k) => JSON.stringify(d[k]) === JSON.stringify(t[k]))) d.points += t.points || 1;
   else o.push({ ...t, points: t.points || 1 });
   return o;
 }, []);
@@ -83,7 +87,7 @@ const cout = (r, id) => {
   return x ? { exaltes: x.prix.exaltes, or: x.or || 0 } : null;
 };
 
-const NEUF = { demande: null, resultat: null, resultat_id: '', faits: [], poses: [], payes: {}, refus: {}, change: null, erreur: null, budget: null, recu_le: null, seule: false };
+const NEUF = { demande: null, resultat: null, resultat_id: '', faits: [], poses: [], payes: {}, refus: {}, change: null, erreur: null, budget: null, recu_le: null, seule: false, objet: null };
 
 // Quand la page peut relire seule un résultat partiel, ou null. Jamais s'il a coché des achats : la nouvelle liste les oublierait.
 function relance(e) {
@@ -94,12 +98,30 @@ function relance(e) {
 
 export function creerEtat({ lire, sauver, maintenant }) {
   const etats = lire() || {};
-  for (const id of Object.keys(etats)) etats[id] = { ...structuredClone(NEUF), ...etats[id] };
+  const apportes = new Map(); // demande → { texte, image }
+  for (const id of Object.keys(etats)) {
+    etats[id] = { ...structuredClone(NEUF), ...etats[id] };
+    // Ce qu'il avait donné est parti avec le serveur d'avant : sans lui, le Mac lirait l'écran à la place.
+    if (etats[id].objet?.demande?.apporte) etats[id].objet.demande = null;
+  }
   const etat = (id) => (etats[id] ||= structuredClone(NEUF));
   const depuis = (iso) => maintenant() - new Date(iso);
   const perdue = (d) => Boolean(d.prise_le) && depuis(d.prise_le) > PERDUE_MS;
   const enCours = (id) => Object.entries(etats).find(([, e]) => e.demande?.id === id);
+  const objetEnCours = (id) => Object.values(etats).map((e) => e.objet).find((o) => o?.demande?.id === id);
+  // Un objet se lit tout de suite ou jamais : au bout de quatre minutes, il n'est plus devant.
+  const passee = (d) => depuis(d.prise_le || d.demandee_le) > PERDUE_MS;
+  const libre = (d, reprise) => !passee(d) && (!d.prise_le || reprise);
   const refuser = (e, id, r) => { e.refus[famille(id)] = { ...r, le: maintenant().toISOString() }; };
+
+  // Une liste plus récente a relu ce qu'il porte : la comparaison d'avant ne vaut plus.
+  function objetDe(e) {
+    const { demande: d, ...o } = e.objet || {};
+    const vaut = o.resultat && !(e.recu_le > o.recu_le);
+    const attend = d && !d.prise_le && e.demande?.prise_le && !perdue(e.demande);
+    const muet = d && (passee(d) || (!d.prise_le && !attend && depuis(d.demandee_le) > MUET_MS));
+    return { ...o, resultat: vaut ? o.resultat : null, demande: d ? { ...d, attend: Boolean(attend), muet } : null };
+  }
 
   const GESTES = {
     fait(e, { pas, fait }) {
@@ -129,6 +151,9 @@ export function creerEtat({ lire, sauver, maintenant }) {
       refuser(e, pas, { ...r, remis: true });
       if (!e.resultat || !achats(e.resultat).some((x) => famille(x.id) === famille(pas))) e.change ||= { quoi: 'remis' };
     },
+    mets(e, { pas }) {
+      if (e.objet?.id === pas) e.objet.mis = !e.objet.mis;
+    },
     bourse(e, f) {
       const avant = e.budget;
       e.budget = lireBourse(f);
@@ -145,7 +170,22 @@ export function creerEtat({ lire, sauver, maintenant }) {
       const e = etats[id] || NEUF;
       const d = e.demande;
       const muet = d && (d.prise_le ? perdue(d) : depuis(d.demandee_le) > MUET_MS);
-      return { ...e, budget: e.budget || {}, maintenant: maintenant(), relance: relance(e), demande: d && { ...d, muet } };
+      return { ...e, budget: e.budget || {}, maintenant: maintenant(), relance: relance(e), demande: d && { ...d, muet }, objet: objetDe(e) };
+    },
+    // « Objet trouvé ». Rien dans `f` : le Mac lit la fiche affichée dans le jeu. Rend faux si ce qu'il donne n'est pas lisible.
+    demanderObjet(id, f) {
+      const e = etat(id);
+      const texte = String(f.texte || '').trim().slice(0, TEXTE_MAX) || null;
+      const image = texte ? null : f.image || null;
+      if (image && !IMAGE.test(image)) return false;
+      const o = (e.objet ||= { demande: null, id: '', resultat: null, recu_le: null, mis: false });
+      if (o.demande && !objetDe(e).demande.muet) return true;
+      const t = maintenant();
+      apportes.delete(o.demande?.id);
+      o.demande = { id: `o-${t.getTime().toString(36)}-${crypto.randomBytes(3).toString('hex')}`, demandee_le: t.toISOString(), prise_le: null, avancement: [], apporte: Boolean(texte || image) };
+      if (o.demande.apporte) apportes.set(o.demande.id, { texte, image });
+      sauver(etats);
+      return true;
     },
     // Un second appui pendant un calcul ne lance rien. Sans somme envoyée (la fenêtre de Jarvis qui s'ouvre), la bourse connue sert ;
     // s'il n'y en a jamais eu, il n'y a rien à lancer.
@@ -168,8 +208,7 @@ export function creerEtat({ lire, sauver, maintenant }) {
     geste(id, { geste, ...f }) {
       const e = etat(id);
       if (!Object.hasOwn(GESTES, geste)) return false;
-      const libre = geste === 'bourse' || geste === 'remettre';
-      if (!libre && (!e.resultat || f.resultat !== e.resultat_id)) return false;
+      if (!['bourse', 'remettre', 'mets'].includes(geste) && (!e.resultat || f.resultat !== e.resultat_id)) return false;
       if (geste === 'bourse' && e.demande) return false;
       GESTES[geste](e, f);
       sauver(etats);
@@ -196,12 +235,16 @@ export function creerEtat({ lire, sauver, maintenant }) {
 
     // Ce que le Mac appelle. `reprise` : il vient de démarrer, une demande déjà prise n'a donc plus personne.
     prendre({ reprise } = {}) {
-      const libres = Object.entries(etats).filter(([, e]) => e.demande && (!e.demande.prise_le || reprise || perdue(e.demande)));
-      const [choix] = libres.sort(([, a], [, b]) => a.demande.demandee_le.localeCompare(b.demande.demandee_le));
+      const libres = Object.entries(etats).flatMap(([build, { demande: d, objet: o, refus }]) => [
+        ...(d && (!d.prise_le || reprise || perdue(d)) ? [{ build, demande: d, refus }] : []),
+        ...(o?.demande && libre(o.demande, reprise) ? [{ build, demande: o.demande, objet: true }] : []),
+      ]);
+      const [choix] = libres.sort((a, b) => a.demande.demandee_le.localeCompare(b.demande.demandee_le));
       if (!choix) return null;
-      const [build, { demande, refus }] = choix;
+      const { build, demande, refus, objet } = choix;
       Object.assign(demande, { prise_le: maintenant().toISOString(), avancement: [] });
       sauver(etats);
+      if (objet) return { id: demande.id, type: 'objet', build, objet: apportes.get(demande.id) || { texte: null, image: null } };
       const { or, ...monnaie } = demande.budget;
       return {
         id: demande.id, build,
@@ -211,7 +254,7 @@ export function creerEtat({ lire, sauver, maintenant }) {
       };
     },
     avancer({ id, texte }) {
-      const [, e] = enCours(id) || [];
+      const e = objetEnCours(id) || enCours(id)?.[1];
       if (!e) return false;
       e.demande.avancement = [...e.demande.avancement, String(texte).slice(0, 200)].slice(-LIGNES_MAX);
       sauver(etats);
@@ -219,6 +262,15 @@ export function creerEtat({ lire, sauver, maintenant }) {
     },
     // `essayer` rend l'écran avant de garder : un résultat que la page ne sait pas afficher est refusé.
     rendre({ id, resultat: r }, essayer) {
+      const o = objetEnCours(id);
+      if (o) {
+        const suite = { demande: null, id, resultat: r, recu_le: maintenant().toISOString(), mis: false };
+        essayer({ ...structuredClone(NEUF), objet: suite });
+        apportes.delete(id);
+        Object.assign(o, suite);
+        sauver(etats);
+        return true;
+      }
       const [, e] = enCours(id) || [];
       if (!e) return false;
       const suite = r?.etat === 'ok'

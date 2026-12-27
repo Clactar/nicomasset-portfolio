@@ -52,8 +52,10 @@ function defense(c) {
 }
 function gratuit(c, { titre, texte, but }) {
   const f = c.r.farm?.[but];
+  const talents = but === 'talents';
+  const places = talents && c.points.length > 0 && !c.pointLibre;
   const ou = but === 'ascendance' ? 'Où prendre ces points' : 'Voir quoi farmer';
-  return `<section class="A-prochain sans-img"><div class="A-dire"><h2>${e(titre)}</h2><p>${e(texte)}</p></div><div class="A-prix">${prix('gratuit', c.icones, 'grand')}</div>${f ? `<div class="actes">${vers(versFarmer(c, but), ou, 'plein')}</div>` : ''}</section>`;
+  return `<section class="A-prochain sans-img"><div class="A-dire"><h2>${e(titre)}</h2><p>${e(texte)}</p></div><div class="A-prix">${prix('gratuit', c.icones, 'grand')}</div>${places ? `<div class="actes"><p class="ok">C’est fait, relis ton perso.</p>${relire('Relire mon perso', 'plein')}</div>` : talents ? `<div class="actes">${vers(`${c.adresse}?vue=talents`, 'Voir mes talents', 'plein')}</div>` : f ? `<div class="actes">${vers(versFarmer(c, but), ou, 'plein')}</div>` : ''}</section>`;
 }
 // L'achat qui répare : le même bloc que dans la liste. Déjà fait ou refusé, on le dit, sans y renvoyer.
 function reparation(c, m, x) {
@@ -72,6 +74,6 @@ export function meurs(c) {
   const suite = c.liste.filter((y) => aident.includes(y.id) && !c.fini(y));
   return `${bandePiece(c)}<div class="jeveux"><span>Où ça coince ?</span>${choix(causes, c.vue.cause, (k) => `${c.adresse}?vue=meurs&cause=${k}`, 'quatre')}</div>
 <section class="faible"><h2>${e(m.faible)}</h2><p class="gros-p">${e(m.dit)}</p>${m.attention ? `<p class="pq">${e(m.attention)}</p>` : ''}</section>
-${premier ? `<h3>La réparation la moins chère</h3>${premier}` : ''}${c.vue.cause === 'carte' ? paliers(c) : c.vue.cause === 'coup' ? defense(c) : ''}
+${premier ? `<h3>La réparation la moins chère</h3>${premier}` : ''}${c.vue.cause === 'carte' ? paliers(c, m.palier) : c.vue.cause === 'coup' ? defense(c) : ''}
 ${suite.length ? `<h3>${premier ? 'Ensuite' : 'Ce qui aide, dans ta liste'}</h3><div class="liste">${suite.map((y) => rangee(c, y)).join('')}</div>` : ''}${demander(c, 'meurs')}`;
 }
