@@ -2,8 +2,8 @@ const z = document.getElementById('ecran');
 let minuteur; let frappe; let relance; let tour = 0;
 const adresse = () => z.dataset.adresse;
 const ici = () => location.pathname + location.search;
-const attend = () => z.dataset.attend === '1';
-const suivre = () => { clearTimeout(minuteur); if (attend() || !document.hidden) minuteur = setTimeout(relire, attend() ? 3000 : 15000); };
+const attend = () => Number(z.dataset.attend);
+const suivre = () => { clearTimeout(minuteur); if (attend() || !document.hidden) minuteur = setTimeout(relire, attend() || 15000); };
 const champs = () => [...z.querySelectorAll('input:not([type=hidden]),textarea:not([readonly])')];
 const cleDe = (i) => `${i.closest('.A-h') ? 'h' : ''}${i.name}`;
 const large = (i) => {
@@ -32,7 +32,7 @@ function poser(d, ailleurs) {
     for (const id of ouverts) { const x = document.getElementById(id); if (x) x.open = true; }
   }
   remettre(ailleurs ? [0, y[1]] : y);
-  Object.assign(z.dataset, { cle: d.cle, attend: d.attend ? '1' : '', resultat: d.resultat, adresse: d.adresse, relance: d.relance });
+  Object.assign(z.dataset, { cle: d.cle, attend: d.attend, resultat: d.resultat, adresse: d.adresse, relance: d.relance });
   document.title = d.titre;
   prevoir();
 }
@@ -82,6 +82,14 @@ async function essayer(b, travail) {
   try { await travail(); } catch { if (b) { b.disabled = false; b.textContent = 'Pas enregistré, réessaie'; } }
   suivre();
 }
+// « Objet trouvé » : sans rien, le Mac lit la fiche affichée dans le jeu. Une capture part en JPEG, à sa taille.
+const lireObjet = (corps, formulaire) => envoyer(adresse().replace(/upgrade$/, 'objet'), corps, formulaire);
+async function capture(fichier) {
+  const i = await createImageBitmap(fichier);
+  const c = Object.assign(document.createElement('canvas'), { width: i.width, height: i.height });
+  c.getContext('2d').drawImage(i, 0, 0);
+  await lireObjet({ image: c.toDataURL('image/jpeg', 0.92) });
+}
 async function copier(b) {
   const code = document.getElementById(b.dataset.code);
   const dire = (t) => { b.textContent = t; clearTimeout(b.retour); b.retour = setTimeout(() => { b.textContent = 'Copier le code'; }, 2500); };
@@ -110,15 +118,17 @@ document.addEventListener('click', (ev) => {
     for (const id of b.dataset.bascule.split(' ')) { const x = document.getElementById(id); x.hidden = !x.hidden; }
     if (b.dataset.ouvre) document.getElementById(b.dataset.ouvre).hidden = false;
   } else if (b.dataset.code) copier(b);
+  else if ('objet' in b.dataset) essayer(b, () => lireObjet({}));
   else if (b.dataset.geste) essayer(b, async () => { await garder(); await geste(Object.fromEntries(new URLSearchParams(b.dataset.geste))); });
   else if ('relire' in b.dataset) essayer(b, () => { clearTimeout(frappe); frappe = 0; return envoyer(adresse(), lireBourse()); });
 });
 document.addEventListener('submit', (ev) => {
   const f = ev.target;
-  if (!f.matches('[data-bourse],[data-demande]')) return;
+  if (!f.matches('[data-bourse],[data-demande],[data-coller]')) return;
   ev.preventDefault();
   const b = ev.submitter || f.querySelector('button');
-  if ('demande' in f.dataset) essayer(b, () => envoyer(f.action, new FormData(f), f));
+  if ('coller' in f.dataset) essayer(b, () => lireObjet({ texte: f.elements.texte.value }, f));
+  else if ('demande' in f.dataset) essayer(b, () => envoyer(f.action, new FormData(f), f));
   else if (b) essayer(b, () => { clearTimeout(frappe); frappe = 0; return envoyer(adresse(), lireBourse(f)); });
   else garder().catch(() => {});
 });
@@ -128,6 +138,23 @@ document.addEventListener('input', (ev) => {
   if (ev.target.closest('.attente')) return;
   clearTimeout(frappe);
   frappe = setTimeout(() => garder().catch(() => {}).then(suivre), 700);
+});
+document.addEventListener('change', (ev) => {
+  const [fichier] = ev.target.files || [];
+  if (!fichier) return;
+  ev.target.value = '';
+  essayer(ev.target.form.querySelector('button'), () => capture(fichier));
+});
+// Une capture ou un texte se colle où qu'il soit dans l'écran ; un texte collé dans un champ y reste.
+document.addEventListener('paste', (ev) => {
+  const f = z.querySelector('[data-coller]');
+  if (!f) return;
+  const fichier = [...ev.clipboardData.files].find((x) => x.type.startsWith('image/'));
+  const texte = ev.target.closest?.('input,textarea') ? '' : ev.clipboardData.getData('text/plain').trim();
+  if (!fichier && !texte) return;
+  ev.preventDefault();
+  document.getElementById('coller').open = true;
+  essayer(f.querySelector('button'), () => (fichier ? capture(fichier) : lireObjet({ texte })));
 });
 addEventListener('popstate', async (ev) => {
   try { await demander(ici(), {}, true); remettre(ev.state?.y || []); } catch { location.reload(); }

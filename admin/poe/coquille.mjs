@@ -5,8 +5,9 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { e, quand, typo, vers } from './commun.mjs';
 import { guide, mesBuilds, reponses, resumeBuilds, titreBuilds } from './builds.mjs';
-import { QUESTIONS, pageQuestion, question } from './demander.mjs';
+import { LE, QUESTIONS, pageQuestion, question } from './demander.mjs';
 import { bourse, contexte, corps, gauche, resume, titre } from './upgrade/ecran.mjs';
+import { montre, objet, resumeObjet, titreObjet } from './upgrade/objet.mjs';
 import { farmer, meurs, resumeFarmer } from './upgrade/farmer-meurs.mjs';
 
 const STYLE = fs.readFileSync(new URL('./outil.css', import.meta.url), 'utf8');
@@ -21,14 +22,14 @@ const ICONES = {
 };
 const COURTS = { objet: 'Objet', creer: 'Créer' };
 
-const REPONSES = { farmer, meurs };
+const REPONSES = { farmer, meurs, objet };
 const chezLesBuilds = (c) => ['builds', 'guide'].includes(c.vue.ecran);
 
 function barre(c) {
   if (!c.build.id) return '';
-  const actif = c.vue.question ? c.vue.question.ecran.replace(/-.*/, '') : chezLesBuilds(c) ? 'builds' : Object.hasOwn(REPONSES, c.vue.ecran) ? c.vue.ecran : 'acheter';
+  const actif = c.vue.question ? c.vue.question.ecran.replace(/-.*/, '') : chezLesBuilds(c) ? 'builds' : c.vue.piece ? 'acheter' : Object.hasOwn(REPONSES, c.vue.ecran) ? c.vue.ecran : 'acheter';
   const une = (cle, long, dessous, href, plus = '') => `<a href="${e(href)}" ${plus} class="${actif === cle ? 'actif' : ''}"${actif === cle ? ' aria-current="page"' : ''} aria-label="${long}"><svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true">${ICONES[cle]}</svg><b class="long">${long}</b><b class="court" aria-hidden="true">${COURTS[cle] || long.replace('Mes builds', 'Builds')}</b><small>${dessous}</small>${cle === 'builds' && reponses(c.demandes, c.maintenant).length ? '<i class="pastille"></i>' : ''}</a>`;
-  return `<nav class="qs" aria-label="Que faire">${une('acheter', 'Acheter', resume(c), c.adresse, 'data-vue')}${une('farmer', 'Farmer', resumeFarmer(c), `${c.adresse}?vue=farmer`, 'data-vue')}${une('meurs', 'Je meurs', 'Où ça coince ?', `${c.adresse}?vue=meurs`, 'data-vue')}${Object.entries(QUESTIONS).map(([k, q]) => une(k, q.titre, 'Demande à Atlas', `${c.adresse}?question=${k}`, 'data-vue')).join('')}${une('builds', 'Mes builds', resumeBuilds(c), '/admin/poe/builds', 'data-vue')}</nav>`;
+  return `<nav class="qs" aria-label="Que faire">${une('acheter', 'Acheter', resume(c), c.adresse, 'data-vue')}${une('farmer', 'Farmer', resumeFarmer(c), `${c.adresse}?vue=farmer`, 'data-vue')}${une('meurs', 'Je meurs', 'Où ça coince ?', `${c.adresse}?vue=meurs`, 'data-vue')}${une('objet', 'Objet trouvé', resumeObjet(c), `${c.adresse}?vue=objet`, 'data-vue')}${Object.entries(QUESTIONS).map(([k, q]) => une(k, q.titre, 'Demande à Atlas', `${c.adresse}?question=${k}`, 'data-vue')).join('')}${une('builds', 'Mes builds', resumeBuilds(c), '/admin/poe/builds', 'data-vue')}</nav>`;
 }
 
 function haut(c) {
@@ -50,19 +51,25 @@ export function rendre(s) {
   const q = c.vue.question;
   const plein = { builds: mesBuilds, guide }[c.vue.ecran];
   const html = typo(`<div class="A e-${q ? 'question' : c.vue.ecran}${c.r ? '' : ' e-jamais'}">${haut(c)}${barre(c)}${plein ? plein(c) : `<div class="A-corps">${gauche(c)}<main class="A-d" tabindex="-1">${q ? pageQuestion(c, q) : (REPONSES[c.vue.ecran] || corps)(c)}</main></div>`}</div>`);
-  return { html, titre: q ? q.titre : plein ? titreBuilds(c) : titre(c), attend: Boolean(c.demande), resultat: c.resultat_id, adresse: c.adresse, relance: c.relance || '', version: VERSION };
+  return { html, titre: q ? q.titre : plein ? titreBuilds(c) : c.vue.ecran === 'objet' ? titreObjet(c) : titre(c), attend: c.objet.demande && !c.objet.demande.muet ? 1000 : c.demande ? 3000 : 0, resultat: c.resultat_id, adresse: c.adresse, relance: c.relance || '', version: VERSION };
 }
 
 // La clé demandée si le résultat y répond, sinon la première qui a une réponse.
 const parmi = (reponses, cle) => { const l = Object.keys(reponses || {}).filter((k) => reponses[k]); return l.includes(cle) ? cle : l[0] || null; };
-// L'écran que l'adresse demande : ?piece=corps, ?achat=<id>, ?vue=talents, ?vue=farmer&but=or, ?vue=meurs&cause=mana, ?question=objet
-export function lireVue(params, resultat) {
+// L'écran que l'adresse demande : ?piece=corps, ?achat=<id>, ?vue=talents, ?vue=farmer&but=or, ?vue=meurs&cause=mana, ?vue=objet&piece=corps, ?question=crafter
+export function lireVue(params, { resultat, objet: trouve }) {
   const q = question(params.get('question'), params.get('piece'));
   if (q) return { ecran: 'question', question: q };
   // ?question=farmer : l'adresse d'avant, dans une page restée ouverte.
   const vue = params.get('vue') || params.get('question');
   if (vue === 'farmer') return { ecran: vue, but: parmi(resultat?.farm, params.get('but')) };
   if (vue === 'meurs') return { ecran: vue, cause: parmi(resultat?.meurs, params.get('cause')) };
+  // Le verdict montre la pièce qu'il remplacerait, même si une autre était ouverte.
+  if (['objet', 'comparer'].includes(vue)) {
+    const piece = Object.hasOwn(LE, params.get('piece') || '') ? params.get('piece') : null;
+    const vu = params.get('vu');
+    return { ecran: 'objet', piece, vu, place: montre(trouve, vu) ? trouve.resultat.place : piece };
+  }
   const achat = params.get('achat');
   if (achat) {
     const x = resultat?.etapes.find((y) => (y.id || `e${y.rang}`) === achat);
@@ -77,4 +84,4 @@ export const page = (vue, nonce) => `<!doctype html><html lang="fr"><head><meta 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1a1c1f">
 <meta name="apple-mobile-web-app-title" content="Builds PoE2">
-<title>${e(vue.titre)}</title><style>${STYLE}</style></head><body><div class="corps" id="ecran" data-adresse="${e(vue.adresse)}" data-cle="${vue.cle}" data-attend="${vue.attend ? '1' : ''}" data-resultat="${e(vue.resultat)}" data-relance="${vue.relance}" data-version="${vue.version}">${vue.html}</div><script nonce="${nonce}">${SCRIPT}</script></body></html>`;
+<title>${e(vue.titre)}</title><style>${STYLE}</style></head><body><div class="corps" id="ecran" data-adresse="${e(vue.adresse)}" data-cle="${vue.cle}" data-attend="${vue.attend}" data-resultat="${e(vue.resultat)}" data-relance="${vue.relance}" data-version="${vue.version}">${vue.html}</div><script nonce="${nonce}">${SCRIPT}</script></body></html>`;

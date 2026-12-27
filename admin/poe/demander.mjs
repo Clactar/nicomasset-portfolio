@@ -10,22 +10,20 @@ const FRAICHE_MS = 24 * 3600 * 1000;
 
 // Les questions dont l'écran n'existe pas encore : la demande à Atlas, déjà écrite, qu'il corrige et envoie.
 export const QUESTIONS = {
-  objet: { titre: 'Objet trouvé', sujet: 'un objet trouvé', texte: 'J’ai trouvé cet objet. Je le mets ou je le vends ?\n' },
   crafter: { titre: 'Crafter', sujet: 'le craft', texte: 'Qu’est-ce que je peux crafter moi-même pour moins cher que de l’acheter ?' },
   creer: { titre: 'Créer un build', sujet: 'un nouveau build', texte: 'Propose-moi trois pistes de build.\nMon idée : \nMon budget, en divines : \nCe que je refuse : ' },
 };
 const DE_PIECE = {
   rune: { titre: 'Rune', sujet: (p) => `la rune sur ${p}`, texte: (p) => `Quelle rune je mets sur ${p} ?` },
   craft: { titre: 'Crafter', sujet: (p) => `crafter ${p}`, texte: (p) => `Je peux crafter mieux que ce que je porte, pour ${p} ? Ou je l’achète ?` },
-  comparer: { titre: 'Comparer un objet', sujet: (p) => `un objet à comparer avec ${p}`, texte: (p) => `Compare cet objet avec ${p} que je porte. Je le mets ou je le vends ?\n` },
 };
-const SUJETS = { acheter: 'ta liste d’achats', farmer: 'quoi farmer', meurs: 'ce qui te tue', talents: 'tes talents', build: 'ce build' };
+const SUJETS = { acheter: 'ta liste d’achats', farmer: 'quoi farmer', meurs: 'ce qui te tue', talents: 'tes talents', objet: 'un objet trouvé', build: 'ce build' };
 
 // « piece-corps », « rune-corps », « objet » : ce que la demande retient. null : un écran qu'on ne connaît pas.
 export function sujetDe(ecran) {
   if (Object.hasOwn(SUJETS, ecran)) return SUJETS[ecran];
   if (Object.hasOwn(QUESTIONS, ecran)) return QUESTIONS[ecran].sujet;
-  const [, quoi, piece] = /^(piece|rune|craft|comparer)-([a-z0-9]+)$/.exec(ecran || '') || [];
+  const [, quoi, piece] = /^(piece|rune|craft)-([a-z0-9]+)$/.exec(ecran || '') || [];
   if (!piece || !Object.hasOwn(LE, piece)) return null;
   return quoi === 'piece' ? LE[piece] : DE_PIECE[quoi].sujet(LE[piece]);
 }

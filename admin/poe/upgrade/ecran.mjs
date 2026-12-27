@@ -224,22 +224,26 @@ function duJour(c) {
 }
 
 // ---------- ce qui arrête la liste : ce qui s'est passé, quoi faire, et la liste d'avant dessous
-const ARRETS = {
+export const ARRETS = {
   acces: ['Ton perso n’est plus relié', 'L’accès dure dix heures après chaque import. Il faut le refaire une fois, puis tout repart.', 'C’est importé'],
   perso: ['Ton perso n’a pas pu être lu', 'Le site du jeu n’a pas répondu. Réessaie dans une minute.', 'Réessayer'],
   prix: ['Les prix n’ont pas pu être lus', 'Le site de trade n’a pas répondu. Réessaie dans une minute.', 'Réessayer'],
   calcul: ['Le calcul s’est arrêté', 'Il n’est pas allé au bout. Relance ; s’il s’arrête encore, Atlas est prévenu tout seul.', 'Relancer'],
 };
 const avant = (c, debut) => (c.liste.length ? `<h3 class="avant">${debut} ${datee(c)}</h3>${liste(c)}` : '');
-function arret(c, [titre, texte, geste, pas]) {
-  return `<section class="arret" role="status"><h2>${titre}</h2><p>${e(texte)}</p>${pas ? `<ol class="pas-a-pas">${pas.map((x) => `<li><span>${x}</span></li>`).join('')}</ol>` : ''}<div class="actes">${geste ? relire(geste, 'plein') : ''}${farmer(c, 'second')}</div></section>${c.r ? avant(c, 'Ta liste') : ''}${demander(c, 'acheter')}`;
+const pasAPas = (l) => `<ol class="pas-a-pas">${l.map((x) => `<li><span>${x}</span></li>`).join('')}</ol>`;
+function arret(c, [titre, texte, geste, pas = '']) {
+  return `<section class="arret" role="status"><h2>${titre}</h2><p>${e(texte)}</p>${pas}<div class="actes">${geste ? relire(geste, 'plein') : ''}${farmer(c, 'second')}</div></section>${c.r ? avant(c, 'Ta liste') : ''}${demander(c, 'acheter')}`;
 }
 function panne(c) {
   const { code, texte } = c.erreur;
   const [titre, defaut, geste] = ARRETS[code] || ARRETS.calcul;
   if (code !== 'acces') return arret(c, [titre, texte || defaut, geste]);
+  return arret(c, [titre, defaut, geste, importer(c)]);
+}
+export function importer(c) {
   const nom = c.perso?.nom || c.r?.perso.nom;
-  return arret(c, [titre, defaut, geste, ['Ouvre Path of Building sur ton Mac.', `Onglet Import : importe ${nom ? `<b>${e(nom)}</b>` : 'ton perso'}.`, 'Reviens ici et dis-le-moi : je relis tout.']]);
+  return pasAPas(['Ouvre Path of Building sur ton Mac.', `Onglet Import : importe ${nom ? `<b>${e(nom)}</b>` : 'ton perso'}.`, 'Reviens ici et dis-le-moi : je relis tout.']);
 }
 function enCours(c) {
   const dites = c.demande.avancement?.length ? c.demande.avancement : ['J’attends le Mac'];
@@ -267,22 +271,29 @@ function bullePortee(c, place) {
   if (!p) return '';
   const x = p.achat;
   if (x) return bulle({ tete: 'Ce que tu portes', nom: x.exemple || x.titre, base: x.base, rarete: p.rarete, icone: x.icone, lignes: x.cible });
-  const { nom, base, runes = [], emplacements = 0 } = p.piece;
+  return bullePiece(p.piece, 'Ce que tu portes');
+}
+export function bullePiece(p, tete) {
+  const { nom, base, runes = [], emplacements = 0 } = p;
   const vides = emplacements - runes.length;
   const pied = [runes.length ? `Rune${runes.length > 1 ? 's' : ''} : ${runes.map((r) => e(r.nom) + (r.liee ? ' (prise pour toujours)' : '')).join(', ')}` : '', vides > 0 ? pl(vides, 'emplacement vide', 'emplacements vides') : ''].filter(Boolean).join('. ');
-  return bulle({ tete: 'Ce que tu portes', nom: nom || base, base: nom ? base : '', rarete: p.rarete, icone: p.icone, lignes: lignesPortees(p.piece), pied });
+  return bulle({ tete, nom: nom || base, base: nom ? base : '', rarete: RARETES[p.rarete] || 'normal', icone: p.icone, lignes: lignesPortees(p), pied });
 }
 const bulleVisee = (x) => (x.genre === 'objet' || x.cible?.length ? bulle({ tete: 'Ce qu’il te faut', nom: x.exemple || x.titre, base: x.base, rarete: x.genre === 'unique' ? 'unique' : 'rare', icone: x.icone, lignes: x.cible, pied: x.genre === 'objet' ? 'S’il est parti, prends-en un du même niveau.' : '' }) : '');
-const face = (...bulles) => { const l = bulles.filter(Boolean); return l.length ? `<div class="face${l.length > 1 ? '' : ' seul'}">${l.join('')}</div>` : ''; };
-const VERBES = [['rune', 'Rune'], ['craft', 'Crafter'], ['comparer', 'Comparer un objet']];
+export const face = (...bulles) => { const l = bulles.filter(Boolean); return l.length ? `<div class="face${l.length > 1 ? '' : ' seul'}">${l.join('')}</div>` : ''; };
+// Ce qu'on peut faire d'une pièce : le même en-tête sur chacun de ces écrans.
+export function tetePiece(c, place, actif) {
+  const verbes = [['ameliorer', 'Améliorer', `?piece=${place}`], ['rune', 'Rune', `?question=rune&piece=${place}`], ['craft', 'Crafter', `?question=craft&piece=${place}`],
+    ['comparer', 'Comparer un objet', `?vue=objet&piece=${place}${c.objet.id ? `&vu=${c.objet.id}` : ''}`]];
+  return `<header class="A-tete"><h2>${CASES[place]}</h2><nav class="verbes" aria-label="Que faire de cette pièce">${verbes.map(([k, t, ou]) => (k === actif ? `<a class="actif" aria-current="page">${t}</a>` : vers(c.adresse + ou, t))).join('')}</nav>${vers(c.adresse, 'Toute la liste', 'texte')}</header>`;
+}
 
 function piece(c) {
   const { place } = c.vue;
   const x = c.liste.find((y) => y.id === c.vue.achat) || (place && premier(c, place));
   const porte = Object.hasOwn(CASES, place || '');
   const nom = porte ? CASES[place] : c.gemmes?.[place]?.nom || x?.titre;
-  const verbes = porte ? `<nav class="verbes" aria-label="Que faire de cette pièce"><a class="actif" aria-current="page">Améliorer</a>${VERBES.map(([k, t]) => vers(`${c.adresse}?question=${k}&piece=${place}`, t)).join('')}</nav>` : '';
-  const haut = `${bandePiece(c)}<header class="A-tete"><h2>${e(nom)}</h2>${verbes}${vers(c.adresse, 'Toute la liste', 'texte')}</header>`;
+  const haut = `${bandePiece(c)}${porte ? tetePiece(c, place, 'ameliorer') : tete(e(nom), vers(c.adresse, 'Toute la liste', 'texte'))}`;
   const bas = demander(c, porte ? `piece-${place}` : 'acheter', porte ? '' : e(nom));
   return `${haut}${x ? unAchat(c, x, porte, nom) : sansAchat(c, place, porte)}${bas}`;
 }

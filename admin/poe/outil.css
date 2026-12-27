@@ -199,6 +199,15 @@ body{margin:0}
 }
 @container f (max-width:400px){.corps .buts:not(.quatre) a{padding:0 7px}}
 
+/* Objet trouvé : la fenêtre est à côté du jeu, la phrase et le verdict se lisent du coin de l'œil */
+.coin{display:grid;gap:8px;background:var(--haut);border-radius:7px;padding:20px 22px;box-shadow:inset 6px 0 0 var(--plein)}.corps .coin h2{font-size:40px;line-height:1.08}
+.coin.mieux{box-shadow:inset 6px 0 0 var(--plus)}.coin.mieux h2{color:var(--plus)}.coin.moins{box-shadow:inset 6px 0 0 var(--moins)}.corps .coin.moins{color:var(--texte)}.coin.moins h2{color:var(--moins)}.coin:is(.pareil,.inutile){box-shadow:inset 6px 0 0 var(--gris)}
+.doutes{display:grid;gap:4px;background:var(--attention);color:var(--encre);border-radius:5px;padding:12px 14px;overflow-wrap:anywhere}
+.deuxprix{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.deuxprix>div{display:grid;gap:8px;align-content:start;background:var(--plan);border-radius:7px;padding:14px 16px}.deuxprix p{color:#c6cbd1}
+.coller form{display:grid;gap:10px;padding:4px 10px 10px}.coller textarea{width:100%;padding:12px 14px;line-height:1.4;resize:vertical}
+.fichier{position:relative;cursor:pointer}.fichier:focus-within{outline:2px solid var(--plein);outline-offset:2px}
+@container f (max-width:900px){.coin{padding:16px 16px 16px 20px}.corps .coin h2{font-size:32px}.e-objet .face>.bulle:last-child:not(:first-child){order:-1}}
+
 /* Mes builds */
 .pc li{padding-left:20px;position:relative;color:var(--texte)}.pc li:before{position:absolute;left:2px;top:-1px;font-weight:700}.pc .plus:before{content:"+";color:var(--plus)}.pc .moins:before{content:"−";color:var(--moins)}
 .site .actes{gap:4px}.site .texte{padding:0 12px}.corps .e-builds .lien{min-height:0}

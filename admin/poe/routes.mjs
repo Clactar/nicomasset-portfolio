@@ -25,6 +25,7 @@ import { sujetDe, surEcran } from './demander.mjs';
 const ID = /^[a-z0-9][a-z0-9-]{0,60}$/;
 const ESPACE_MAX = 4 * 1024 * 1024;
 const GUIDE_MAX = 8 * 1024 * 1024;
+const OBJET_MAX = 8 * 1024 * 1024;
 const DEMANDE = /^d-[a-z0-9]{1,16}-[a-f0-9]{6}$/;
 const TEXTE_MAX = 5000;
 const DOUBLON_MS = 60 * 1000;
@@ -111,7 +112,7 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
     const [, id, suite] = /^\/admin\/poe\/b\/([^/]+)(\/upgrade|\/guide)?$/.exec(pathname) || [];
     const build = espace.builds.find((b) => b.id === id);
     if (!build) return null;
-    if (suite === '/upgrade') return build.upgrade ? { build, vue: (resultat) => lireVue(q, resultat) } : null;
+    if (suite === '/upgrade') return build.upgrade ? { build, vue: (etat) => lireVue(q, etat) } : null;
     if (suite === '/guide') return fenetre && build.guide ? { build: joue() || AUCUN, vue: () => ({ ecran: 'guide', fiche: id }) } : null;
     return { build: joue() || AUCUN, vue: () => ({ ecran: 'builds', fiche: id, compare: q.get('comparer') === '1' }) };
   };
@@ -124,7 +125,7 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
   };
   const vueDe = ({ build, vue: lire }, plus) => {
     const etat = upgrade.pour(build.id);
-    const ici = lire(etat.resultat);
+    const ici = lire(etat);
     const vue = rendre({ ...contenu(build, etat, ici), ...plus });
     marquerLues(build, ici);
     vue.html = sortirImages(vue.html);
@@ -133,10 +134,10 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
   // Un résultat que la page ne sait pas afficher est refusé : chaque écran est rendu avant d'être gardé.
   const essayer = (etat) => {
     const build = { id: 'essai', nom: '' };
-    const s = { ...etat, budget: etat.budget || {}, maintenant: maintenant() };
+    const s = { ...etat, budget: etat.budget || {}, maintenant: maintenant(), objet: { resultat: null, ...etat.objet, demande: null } };
     const places = [...Object.keys(etat.resultat?.pieces || {}), ...(etat.resultat?.etapes || []).map((x) => x.place).filter(Boolean)];
     const reponses = [['farmer', 'but', etat.resultat?.farm], ['meurs', 'cause', etat.resultat?.meurs]].flatMap(([v, k, o]) => ['', ...Object.keys(o || {})].map((x) => `vue=${v}&${k}=${x}`));
-    for (const q of ['', 'vue=talents', ...reponses, ...places.map((x) => `piece=${x}`), ...(etat.resultat?.etapes || []).map((x) => `achat=${encodeURIComponent(x.id || `e${x.rang}`)}`)]) rendre(contenu(build, s, lireVue(new URLSearchParams(q), etat.resultat)));
+    for (const q of ['', 'vue=talents', 'vue=objet', ...reponses, ...places.map((x) => `piece=${x}`), ...(etat.resultat?.etapes || []).map((x) => `achat=${encodeURIComponent(x.id || `e${x.rang}`)}`)]) rendre(contenu(build, s, lireVue(new URLSearchParams(q), s)));
   };
 
   // L'écran d'où part une demande : sa réponse y revient, et Atlas sait de quoi il parle.
@@ -265,7 +266,7 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
       return envoyer(res, 200, police, 'font/woff2', { 'cache-control': 'private, max-age=31536000, immutable' });
     }
 
-    const mb = /^\/admin\/poe\/(b|g)\/([^/]+)(\/demande|\/upgrade(?:\/geste|\/etat|\/fait)?)?$/.exec(p);
+    const mb = /^\/admin\/poe\/(b|g)\/([^/]+)(\/demande|\/objet|\/upgrade(?:\/geste|\/etat|\/fait)?)?$/.exec(p);
     const build = mb && espace.builds.find((b) => b.id === mb[2]);
     if (!build) return html(res, 404, pageErreur('Ce build n’est pas dans la liste.', '/admin/poe', 'Retour aux builds'));
     const [, sorte, id, action] = mb;
@@ -275,6 +276,10 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
       if (!guide) return html(res, 404, pageErreur('Ce build n’a pas de guide.', `/admin/poe/b/${id}`, 'Retour au build'));
       if (fenetre) return html(res, 200, guide, { 'content-security-policy': CSP_GUIDE_CADRE });
       return html(res, 200, injecterRetour(guide.toString('utf8'), build), { 'content-security-policy': CSP_GUIDE });
+    }
+    if (sorte === 'b' && action === '/objet' && build.upgrade && m === 'POST') {
+      if (!upgrade.demanderObjet(id, formulaire(await lireCorps(req, OBJET_MAX)))) return envoyer(res, 400, '', 'text/plain');
+      return rediriger(res, `/admin/poe/b/${id}/upgrade?vue=objet`);
     }
     if (sorte === 'b' && action?.startsWith('/upgrade') && build.upgrade) {
       if (action === '/upgrade' && m === 'POST') {
