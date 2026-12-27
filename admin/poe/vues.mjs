@@ -112,9 +112,13 @@ function gabarit(titre, corps, nonce, script = COPIER) {
 <title>${echapper(titre)}</title><style>${STYLE}</style></head><body>${corps}<script nonce="${nonce}">${script}</script></body></html>`;
 }
 
-const barre = (gauche) => `<header class="barre"><div class="page">${gauche}
+// Dans la fenêtre de Jarvis il n'y a ni autre rubrique ni session à fermer.
+const barre = (gauche, fenetre) => `<header class="barre"><div class="page">${gauche}${fenetre ? '' : `
 <a href="/admin">Pages refaites</a>
-<form method="post" action="/admin/deconnexion"><button type="submit">Sortir</button></form></div></header>`;
+<form method="post" action="/admin/deconnexion"><button type="submit">Sortir</button></form>`}</div></header>`;
+
+// Ce que Jarvis n'a pas pu relire sur le Mac : la page montre la dernière version lisible et le dit.
+const avis = (liste = []) => (liste.length ? `<div class="flash" role="status">${liste.map((a) => `<p>${echapper(a.texte)}</p>`).join('')}</div>` : '');
 
 const etat = (b) => `<span class="etat ${b.etat}">${ETATS[b.etat]}</span>`;
 const parEtat = (builds) => [...builds].sort((a, b) => ORDRE.indexOf(a.etat) - ORDRE.indexOf(b.etat));
@@ -141,7 +145,7 @@ function listeBuilds(builds, recentes) {
 <p>${echapper(b.resume)}</p><span class="sous">${echapper(b.classe)}, niveau ${echapper(b.niveau)}</span>${neuf(b) ? `<span class="touche">Cette semaine : ${echapper(neuf(b).titre)}</span>` : ''}</a></li>`).join('')}</ul>`;
 }
 
-export function pageAccueil({ espace, perso, maintenant, nonce }) {
+export function pageAccueil({ espace, perso, maintenant, nonce, fenetre }) {
   const { persos, builds } = espace;
   const sansPerso = builds.filter((b) => !b.perso);
   const groupes = [
@@ -163,7 +167,7 @@ export function pageAccueil({ espace, perso, maintenant, nonce }) {
   const sections = (choisi ? [choisi] : groupes)
     .map((g) => `<section class="perso"><h1>${echapper(g.titre)}</h1><p class="sous">${g.sous}</p>${g.builds.length ? listeBuilds(g.builds, recentes) : '<p class="liste">Aucun build pour ce perso.</p>'}</section>`)
     .join('');
-  return gabarit('Mes builds Path of Exile 2', `${barre('<span class="ici">Mes builds</span>')}<main class="page">${choix}
+  return gabarit('Mes builds Path of Exile 2', `${barre('<span class="ici">Mes builds</span>', fenetre)}<main class="page">${choix}${avis(espace.avis)}
 <div class="accueil"><div class="persos">${sections || '<p>Aucun build publié pour l’instant.</p>'}</div>
 <section class="nouvelles"><h2>Nouveau cette semaine</h2>
 ${recentes.map((n) => nouvelle(n, builds)).join('') || '<p class="sous">Rien de noté ces sept derniers jours.</p>'}
@@ -176,21 +180,21 @@ const FLASH = {
   vide: 'Écris ce que tu veux changer avant d’envoyer.',
 };
 
-function suivi(d, maintenant) {
+function suivi(d, maintenant, fenetre) {
   if (d.faite_le) return `Fait le ${dateHeure(d.faite_le)}${d.reponse ? ` : ${echapper(d.reponse)}` : ''}`;
   if (d.transmise_le) return `Atlas y travaille depuis le ${dateHeure(d.transmise_le)}`;
-  if (maintenant - new Date(d.demandee_le) > ATTENTE_LONGUE_MS) return 'Pas encore partie chez Atlas : le Mac est sans doute éteint, elle partira à son réveil';
+  if (maintenant - new Date(d.demandee_le) > ATTENTE_LONGUE_MS) return `Pas encore partie chez Atlas : ${fenetre ? 'elle repart à ta prochaine visite de cette page' : 'le Mac est sans doute éteint, elle partira à son réveil'}`;
   return `Envoyée le ${dateHeure(d.demandee_le)}, Atlas la reçoit dans quelques minutes`;
 }
 
 // `upgrade` : l'état de « Comment upgrade ? » pour ce build, absent si le build ne sait pas se calculer.
-export function pageBuild({ espace, build: b, demandes, message, maintenant, nonce, upgrade }) {
+export function pageBuild({ espace, build: b, demandes, message, maintenant, nonce, upgrade, fenetre }) {
   const perso = espace.persos.find((p) => p.id === b.perso);
   const nouvelles = espace.nouveautes.filter((n) => (n.builds || []).includes(b.id)).sort((x, y) => String(y.date).localeCompare(String(x.date)));
   const siens = demandes.filter((d) => d.build === b.id).reverse();
   const points = (titre, classe, liste) => (liste?.length ? `<section class="${classe}"><h2>${titre}</h2><ul>${liste.map((x) => `<li>${echapper(x)}</li>`).join('')}</ul></section>` : '');
-  return gabarit(b.nom, `${barre('<a class="ici" href="/admin/poe">Mes builds</a>')}<main class="page">
-<nav class="choix" aria-label="Changer de build">${parEtat(espace.builds).map((x) => `<a href="${adresse(x)}"${x === b ? ' aria-current="page"' : ''}>${echapper(x.nom)}</a>`).join('')}</nav>
+  return gabarit(b.nom, `${barre('<a class="ici" href="/admin/poe">Mes builds</a>', fenetre)}<main class="page">
+<nav class="choix" aria-label="Changer de build">${parEtat(espace.builds).map((x) => `<a href="${adresse(x)}"${x === b ? ' aria-current="page"' : ''}>${echapper(x.nom)}</a>`).join('')}</nav>${avis(espace.avis?.filter((a) => a.build === b.id))}
 <div class="fiche">
 <div class="titre"><h1>${echapper(b.nom)}</h1>
 <p class="infos">${etat(b)}<span>${echapper(b.classe)}</span><span>Niveau ${echapper(b.niveau)}</span><span>${perso ? `Perso ${echapper(perso.nom)}` : 'Sans perso pour l’instant'}</span></p>
@@ -210,7 +214,7 @@ ${b.variantes?.length ? `<section class="codes"><h2>Path of Building</h2>${b.var
 ${FLASH[message] ? `<p class="flash" role="status">${FLASH[message]}</p>` : ''}
 <form method="post" action="${adresse(b)}/demande"><textarea name="texte" required maxlength="5000" aria-label="Ce que tu veux changer sur ce build" placeholder="Ex. : ${upgrade ? 'un build pour mon prochain perso, ou jouer sans tenir de touche' : 'plus de mana sans perdre de dégâts, avec 2 divines'}"></textarea>
 <button class="bouton" type="submit">Envoyer à Atlas</button></form>
-${siens.length ? `<ul class="passees">${siens.map((d) => `<li><span>${echapper(d.texte)}</span><span class="sous">${suivi(d, maintenant)}</span></li>`).join('')}</ul>` : ''}</section>
+${siens.length ? `<ul class="passees">${siens.map((d) => `<li><span>${echapper(d.texte)}</span><span class="sous">${suivi(d, maintenant, fenetre)}</span></li>`).join('')}</ul>` : ''}</section>
 </div></div></main>`, nonce);
 }
 
