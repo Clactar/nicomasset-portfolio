@@ -1,5 +1,5 @@
 const z = document.getElementById('ecran');
-let minuteur; let frappe; let tour = 0;
+let minuteur; let frappe; let relance; let tour = 0;
 const adresse = () => z.dataset.adresse;
 const ici = () => location.pathname + location.search;
 const attend = () => z.dataset.attend === '1';
@@ -32,8 +32,9 @@ function poser(d, ailleurs) {
     for (const id of ouverts) { const x = document.getElementById(id); if (x) x.open = true; }
   }
   remettre(ailleurs ? [0, y[1]] : y);
-  Object.assign(z.dataset, { cle: d.cle, attend: d.attend ? '1' : '', resultat: d.resultat, adresse: d.adresse });
+  Object.assign(z.dataset, { cle: d.cle, attend: d.attend ? '1' : '', resultat: d.resultat, adresse: d.adresse, relance: d.relance });
   document.title = d.titre;
+  prevoir();
 }
 // Une réponse partie avant un geste plus récent est écartée. Session perdue ou version changée : la page se recharge.
 async function demander(url, options = {}, ailleurs = false) {
@@ -50,6 +51,20 @@ async function demander(url, options = {}, ailleurs = false) {
 }
 // Un guide ouvert garde sa place et ses cases : rien ne le redessine dans son dos.
 async function relire() { try { if (!frappe && !z.querySelector('iframe')) await demander(ici()); } catch { /* serveur muet : on repasse */ } suivre(); }
+// Des pièces manquaient : si la page est encore ouverte à l'heure dite, elle relit seule. Le serveur n'en accepte qu'une.
+const VEILLE_MS = 5 * 60 * 1000;
+function prevoir() {
+  clearTimeout(relance);
+  const le = Date.parse(z.dataset.relance);
+  if (le > Date.now()) relance = setTimeout(async () => {
+    if (Date.now() - le > VEILLE_MS) return; // l'appareil dormait : personne n'attend
+    try {
+      await garder();
+      await fetch(adresse(), { method: 'POST', redirect: 'manual', body: new URLSearchParams({ seule: '1', resultat: z.dataset.resultat }) });
+    } catch { /* serveur muet : « Relire » reste là */ }
+    relire();
+  }, le - Date.now());
+}
 const geste = (corps) => demander(`${adresse()}/geste?ici=${encodeURIComponent(ici())}`, { method: 'POST', body: new URLSearchParams({ ...corps, resultat: z.dataset.resultat }) });
 const lireBourse = (f) => Object.fromEntries(new FormData(f || z.querySelector('[data-bourse]')));
 async function garder() { if (!frappe) return; clearTimeout(frappe); frappe = 0; await geste({ ...lireBourse(), geste: 'bourse' }); }
@@ -121,3 +136,4 @@ addEventListener('popstate', async (ev) => {
 document.addEventListener('visibilitychange', () => { if (!document.hidden) relire(); });
 addEventListener('pageshow', (ev) => { if (ev.persisted) relire(); });
 suivre();
+prevoir();

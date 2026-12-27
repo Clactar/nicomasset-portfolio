@@ -36,7 +36,7 @@ export function prix(texte, icones, classe = '') {
 }
 
 const perte = (g) => /^[−-]/.test(g);
-export const gains = (l) => (l?.length ? `<ul class="gains">${l.map((g) => `<li class="${perte(g) ? 'moins' : 'plus'}">${e(g).replace(/^([+−-][\d\s]+%?)/, '<b>$1</b>')}</li>`).join('')}</ul>` : '');
+export const gains = (l) => (l?.length ? `<ul class="gains">${l.map((g) => `<li class="${perte(g) ? 'moins' : 'plus'}">${e(g).replace(/^([+−-]\d[\d\s]*(?:[.,]\d+\s*)?%?)/, '<b>$1</b>')}</li>`).join('')}</ul>` : '');
 export const gainCourt = (l) => (l?.length ? `<span class="${perte(l[0]) ? 'moins' : 'plus'}">${e(l[0].replace(' de dégâts sur un boss', ' boss'))}</span>` : '');
 
 export const RARETES = { Rare: 'rare', Unique: 'unique', Magic: 'magique', Normal: 'normal' };
