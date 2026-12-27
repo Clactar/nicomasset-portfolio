@@ -1,6 +1,7 @@
 FROM node:22-alpine
 WORKDIR /app
 COPY package.json etats.mjs server.mjs vues.mjs ./
+COPY poe ./poe
 RUN mkdir -p /data && chown node:node /data
 USER node
 ENV NODE_ENV=production PORT=3000 DATA_DIR=/data
