@@ -22,11 +22,13 @@ const maintenantT = (t) => t.quand === 'maintenant';
 const adresse = (b) => `/admin/poe/b/${b.id}`;
 
 // ---------- la monnaie : trois champs et le bouton ----------
+const saisi = (n) => Number(n).toLocaleString('fr-FR', { maximumFractionDigits: 2 });
 const PIECES = [['divine', 'divines', 'Divine Orb'], ['chaos', 'chaos', 'Chaos Orb'], ['exalte', 'exaltés', 'Exalted Orb']];
-export function monnaie({ build, budget = {}, icones, legende = 'J’ai', allume = true }) {
+export function monnaie({ build, budget = {}, icones, legende = 'J’ai', texte = 'Comment upgrade ?', allume = true, bloque = false }) {
+  const fige = bloque ? ' disabled' : '';
   return `<form class="monnaie" method="post" action="${adresse(build)}/upgrade">
-<div class="somme" role="group" aria-label="${legende}"><b>${legende}</b>${PIECES.map(([k, nom, ic]) => `<label>${icones?.[ic] ? `<img src="${e(icones[ic])}" alt="">` : ''}<input name="${k}" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="0" value="${budget[k] ? e(dec(budget[k])) : ''}"><span>${nom}</span></label>`).join('')}</div>
-<button class="bouton${allume ? '' : ' second'}" type="submit">Comment upgrade ?</button></form>`;
+<div class="somme" role="group" aria-label="${legende}"><b>${legende}</b>${PIECES.map(([k, nom, ic]) => `<label>${icones?.[ic] ? `<img src="${e(icones[ic])}" alt="">` : ''}<input name="${k}" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="0" value="${budget[k] ? e(saisi(budget[k])) : ''}"${fige}><span>${nom}</span></label>`).join('')}</div>
+<button class="bouton${allume ? '' : ' second'}" type="submit"${fige}>${texte}</button></form>`;
 }
 
 // ---------- la liste ----------
@@ -108,36 +110,36 @@ ${t.length ? `<section class="suite"><h2>Tes prochains points</h2><ul class="poi
 
 const lu = (r, m) => {
   const p = r.perso, l = (n) => (n ? pl(n, 'point libre', 'points libres') : 'aucun point libre');
-  return `<p class="sous lu">${e(p.nom)}, niveau ${p.niveau}, ${l(p.points_libres)}. Perso lu ${quand(r.lu_le, m)}, prix ${quand(r.prix_le, m)}.</p>`;
+  return `<p class="sous"><strong class="dernier">Dernier calcul ${quand(r.prix_le, m)}.</strong> ${e(p.nom)}, niveau ${p.niveau}, ${l(p.points_libres)}.</p>`;
 };
 const enTete = (titre, dessous) => `<div class="annonce"><h1 aria-live="polite">${titre}</h1>${dessous}</div>`;
-const relance = (o, texte = 'Recalculer') => `<details class="relance"><summary class="bouton second">${texte}</summary>${monnaie({ ...o, legende: 'Il me reste', allume: true })}</details>`;
-
-// Dès qu'un achat est coché, l'ancienne somme est fausse : les champs repartent vides.
-const somme = (s) => ((s.faits || []).some((id) => id !== 'talents') ? {} : s.budget || {});
+// Dès qu'un achat est coché, la somme affichée est ce qu'il lui reste (etat.mjs l'a déjà retranché).
+const legende = (faits = []) => (faits.some((id) => id !== 'talents') ? 'Il me reste' : 'J’ai');
 
 // ---------- l'écran ----------
 // s = { build, resultat, faits, demande, erreur, icones, maintenant }
 export function ecran(s) {
   const { resultat: r, faits = [], maintenant: m, demande, erreur, icones, build } = s;
-  const o = { build, budget: demande?.budget || somme(s), icones };
+  const o = { build, budget: demande?.budget || s.budget, icones, legende: legende(faits) };
+  // La somme, « Recalculer » et l'heure du dernier calcul restent en haut dans tous les états : c'est ce qui dit si la liste est à jour.
+  const haut = (plus) => `${monnaie({ ...o, texte: 'Recalculer', ...plus })}${r ? lu(r, m) : ''}`;
   const ancien = r && m - new Date(r.prix_le) > VIEUX_MS;
-  const precedent = (titre) => (r ? `<section class="precedent"><h2>${titre}</h2>${lu(r, m)}${liste(r, faits, false)}</section>` : '');
+  const precedent = (titre) => (r ? `<section class="precedent"><h2>${titre}</h2>${liste(r, faits, false)}</section>` : '');
 
   // Le Mac n'a pas pris la demande
-  if (demande?.muet) return `${enTete('Le Mac ne répond pas', `<p class="dire">Il est sans doute éteint ou en veille. Ta demande est gardée : le calcul partira tout seul à son réveil.</p>`)}${precedent('En attendant, ton dernier calcul')}`;
+  if (demande?.muet) return `${enTete('Le Mac ne répond pas', `<p class="dire">Il est sans doute éteint ou en veille. Ta demande est gardée : le calcul partira tout seul à son réveil.</p>${haut({ allume: false, bloque: true })}`)}${precedent('En attendant, ton dernier calcul')}`;
 
   // En cours
   if (demande) {
     const dites = demande.avancement?.length ? demande.avancement : ['J’attends le Mac'];
-    return `${enTete('Calcul en cours', `<p class="dire">Environ une minute, avec ${e(demande.texte)}. Tu peux retourner jouer : la page se met à jour toute seule, et son onglet affichera « Prêt ».</p>`)}
+    return `${enTete('Calcul en cours', `<p class="dire">Environ une minute, avec ${e(demande.texte)}. Tu peux retourner jouer : la liste se met à jour toute seule, et le titre affichera « Prêt ».</p>${haut({ allume: false, bloque: true })}`)}
 <ol class="attente" aria-live="polite">${dites.map((t, i) => `<li class="${i < dites.length - 1 ? 'ok' : 'la'}"><i></i><span>${e(t)}</span></li>`).join('')}</ol>${precedent('En attendant, ton dernier calcul')}`;
   }
 
   // Raté
   if (erreur) {
     const T = { acces: 'Ton compte n’est plus relié', perso: 'Ton perso n’a pas pu être lu', prix: 'Les prix n’ont pas pu être lus', calcul: 'Le calcul a échoué' };
-    return `${enTete(T[erreur.code] || T.calcul, `<p class="dire">${e(erreur.texte)}</p><form method="post" action="${adresse(build)}/upgrade" data-relance><button class="bouton" type="submit">Réessayer</button></form>`)}${precedent('En attendant, ton dernier calcul')}`;
+    return `${enTete(T[erreur.code] || T.calcul, `<p class="dire">${e(erreur.texte)}</p>${haut({ texte: 'Réessayer' })}`)}${precedent('En attendant, ton dernier calcul')}`;
   }
 
   // Jamais demandé
@@ -147,14 +149,14 @@ export function ecran(s) {
   const cote = `<div class="cote">${tous.length ? avantApres(r) : ''}${alertes(r)}${suite(r)}</div>`;
 
   // Prix trop vieux : d'abord recalculer, la liste reste lisible dessous
-  if (ancien) return `${enTete('Ta liste a vieilli', `<p class="dire">Ses prix ont été lus ${quand(r.prix_le, m)}. Relance avant d’acheter.</p>${monnaie(o)}`)}
+  if (ancien) return `${enTete('Ta liste a vieilli', `<p class="dire">Ses prix ont été lus ${quand(r.prix_le, m)}. Relance avant d’acheter.</p>${haut()}`)}
 <div class="deux"><div><h2 class="avant">Ta liste d’avant</h2>${liste(r, faits, false)}</div>${cote}</div>`;
 
   // Rien à acheter, rien à placer
-  if (!tous.length) return `${enTete(`Rien à acheter avec ${e(r.budget.texte)}`, `<p class="dire">À ce prix, rien ne fait mieux que ton stuff. Garde ta monnaie.</p>${lu(r, m)}${relance(o)}`)}<div class="cote">${suite(r)}${alertes(r)}</div>`;
+  if (!tous.length) return `${enTete(`Rien à acheter avec ${e(r.budget.texte)}`, `<p class="dire">À ce prix, rien ne fait mieux que ton stuff. Garde ta monnaie.</p>${haut()}`)}<div class="cote">${suite(r)}${alertes(r)}</div>`;
 
   // Tout est fait
-  if (!reste.length) return `${enTete('Tout est fait', `<p class="dire">Écris ce qu’il te reste et relance : ton nouveau stuff sera relu tout seul.</p>${monnaie({ ...o, legende: 'Il me reste' })}`)}<div class="deux"><div>${liste(r, faits, false)}</div>${cote}</div>`;
+  if (!reste.length) return `${enTete('Tout est fait', `<p class="dire">Vérifie ce qu’il te reste et relance : ton nouveau stuff sera relu tout seul.</p>${haut({ legende: 'Il me reste' })}`)}<div class="deux"><div>${liste(r, faits, false)}</div>${cote}</div>`;
 
   // La liste du jour
   const n = reste.length, encore = faits.length ? 'Encore ' : '';
@@ -162,16 +164,16 @@ export function ecran(s) {
     ? `${e(r.total.texte)}${r.total.or ? ` et ${nb(r.total.or)} d’or` : ''} en tout${r.reste?.exaltes > 0 ? `, il te restera ${e(r.reste.texte)}` : ''}. Suis l’ordre : chaque achat compte sur ceux d’avant.`
     : `Rien à acheter avec ${e(r.budget.texte)} : à ce prix, rien ne fait mieux que ton stuff.`;
   const partiel = r.partiel ? `<p class="partiel">${e(r.partiel)}</p>` : '';
-  return `${enTete(`${encore}${pl(n, 'chose', 'choses')} à faire`, `<p class="dire">${argent}</p>${partiel}`)}
-<div class="deux"><div>${liste(r, faits, true)}<div class="fin">${lu(r, m)}${relance(o)}</div></div>${cote}</div>`;
+  return `${enTete(`${encore}${pl(n, 'chose', 'choses')} à faire`, `<p class="dire">${argent}</p>${partiel}${haut({ allume: false })}`)}
+<div class="deux"><div>${liste(r, faits, true)}</div>${cote}</div>`;
 }
 
 // ---------- l'entrée, sur la page du build ----------
 export function entree(s) {
   const { resultat: r, faits = [], maintenant: m, demande, icones, build } = s;
-  const o = { build, budget: somme(s), icones };
+  const o = { build, budget: s.budget, icones, legende: legende(faits) };
   const aller = (t) => `<a class="bouton" href="${adresse(build)}/upgrade">${t}</a>`;
-  const autre = `<details class="relance"><summary>Recalculer avec une autre somme</summary>${monnaie({ ...o, legende: 'Il me reste', allume: false })}</details>`;
+  const autre = `<details class="relance"><summary>Recalculer avec une autre somme</summary>${monnaie({ ...o, texte: 'Recalculer', allume: false })}</details>`;
   if (demande) return `<section class="entree"><h2>Comment upgrade ?</h2><p>${demande.muet ? 'Le Mac ne répond pas : le calcul partira à son réveil.' : 'Calcul en cours, environ une minute.'}</p>${aller('Suivre le calcul')}</section>`;
   if (r && m - new Date(r.prix_le) <= VIEUX_MS) {
     const reste = pas(r).filter((p) => !faits.includes(p.id));
