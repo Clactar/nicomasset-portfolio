@@ -4,12 +4,14 @@
 // (scripts/poe2-publier.py) avec le jeton de synchro et rangé sur le volume :
 //   poe/espace.json       : persos, builds, codes Path of Building, nouveautés
 //   poe/guides/<id>.html  : le guide autonome d'un build, à une adresse stable (/admin/poe/g/<id>)
+//   poe/upgrade.json      : « Comment upgrade ? », voir upgrade/etat.mjs
 //   poe/demandes.json     : ce que Nicolas demande ici ; Jarvis le relève, le confie à Atlas et l'acquitte
 
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { ETATS, pageAccueil, pageBuild, injecterRetour } from './vues.mjs';
+import { ETATS, pageAccueil, pageBuild, pageUpgrade, rendreUpgrade, injecterRetour } from './vues.mjs';
+import { creerEtat } from './upgrade/etat.mjs';
 
 const ID = /^[a-z0-9][a-z0-9-]{0,60}$/;
 const ESPACE_MAX = 4 * 1024 * 1024;
@@ -22,8 +24,8 @@ const POLICES = new URL('./polices/', import.meta.url);
 // Il ne peut ni appeler le réseau ni poster de formulaire : il partage l'origine de l'admin.
 const CSP_GUIDE =
   "default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'";
-const cspPage = (nonce) =>
-  `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'; font-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'`;
+const cspPage = (nonce, plus = '') =>
+  `default-src 'none'; ${plus}img-src data:; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'; font-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'`;
 
 const empreinte = (octets) => crypto.createHash('sha256').update(octets).digest('hex');
 
@@ -66,6 +68,19 @@ export function creerPoe({ dossier, maintenant, lireCorps, formulaire, html, jso
   let espace = JSON.parse(lire(fichierEspace) || 'null') || vide;
   let demandes = JSON.parse(lire(fichierDemandes) || '[]');
   const sauverDemandes = () => ecrire(fichierDemandes, JSON.stringify(demandes, null, 1));
+
+  const fichierUpgrade = path.join(racine, 'upgrade.json');
+  const upgrade = creerEtat({
+    lire: () => JSON.parse(lire(fichierUpgrade) || 'null'),
+    sauver: (etats) => ecrire(fichierUpgrade, JSON.stringify(etats)),
+    maintenant,
+  });
+  const etatUpgrade = (build) => upgrade.pour(build, espace.monnaies);
+  const vueUpgrade = (build) => {
+    const s = etatUpgrade(build);
+    const vue = { ...rendreUpgrade(s), attend: Boolean(s.demande), resultat: s.resultat_id };
+    return { ...vue, cle: empreinte(JSON.stringify(vue)).slice(0, 16) };
+  };
 
   const guideDe = (id) => path.join(dossierGuides, `${id}.html`);
   const guides = () => fs.readdirSync(dossierGuides).filter((f) => f.endsWith('.html')).map((f) => f.slice(0, -5));
@@ -119,15 +134,32 @@ export function creerPoe({ dossier, maintenant, lireCorps, formulaire, html, jso
       sauverDemandes();
       return json(res, 200, { ok: true, acquittes: n });
     }
+    const mu = /^\/admin\/api\/poe\/upgrade\/(prendre|avancement|resultat)$/.exec(p);
+    if (mu && m === 'POST') {
+      const corps = JSON.parse((await lireCorps(req)).toString('utf8'));
+      if (mu[1] === 'prendre') return json(res, 200, { demande: upgrade.prendre(corps) });
+      if (mu[1] === 'avancement') return json(res, upgrade.avancer(corps) ? 200 : 409, {});
+      let connue;
+      try {
+        connue = upgrade.rendre(corps, (etat) => {
+          const s = { ...etat, build: { id: 'essai', nom: '' }, icones: {}, maintenant: maintenant() };
+          rendreUpgrade(s);
+          pageBuild({ espace, build: { id: 'essai', etat: 'joue' }, demandes: [], maintenant: maintenant(), upgrade: s });
+        });
+      } catch (e) {
+        return json(res, 400, { erreur: `résultat impossible à afficher : ${e.message}` });
+      }
+      return json(res, connue ? 200 : 409, {});
+    }
     return json(res, 404, { erreur: 'route inconnue' });
   }
 
   // Pages : l'appelant a déjà vérifié la session.
   async function pages(req, res, p, url) {
     const m = req.method;
-    const montrer = (vue, donnees) => {
+    const montrer = (vue, donnees, csp = '') => {
       const nonce = crypto.randomBytes(16).toString('base64');
-      return html(res, 200, vue({ espace, demandes, maintenant: maintenant(), nonce, ...donnees }), { 'content-security-policy': cspPage(nonce) });
+      return html(res, 200, vue({ espace, demandes, maintenant: maintenant(), nonce, ...donnees }), { 'content-security-policy': cspPage(nonce, csp) });
     };
     if (p === '/admin/poe' && m === 'GET') return montrer(pageAccueil, { perso: url.searchParams.get('perso') || '' });
 
@@ -138,7 +170,7 @@ export function creerPoe({ dossier, maintenant, lireCorps, formulaire, html, jso
       return envoyer(res, 200, police, 'font/woff2', { 'cache-control': 'private, max-age=31536000, immutable' });
     }
 
-    const mb = /^\/admin\/poe\/(b|g)\/([^/]+)(\/demande)?$/.exec(p);
+    const mb = /^\/admin\/poe\/(b|g)\/([^/]+)(\/demande|\/upgrade(?:\/etat|\/fait)?)?$/.exec(p);
     const build = mb && espace.builds.find((b) => b.id === mb[2]);
     if (!build) return html(res, 404, pageErreur('Ce build n’est pas dans la liste.', '/admin/poe', 'Retour aux builds'));
     const [, sorte, id, action] = mb;
@@ -148,8 +180,23 @@ export function creerPoe({ dossier, maintenant, lireCorps, formulaire, html, jso
       if (!guide) return html(res, 404, pageErreur('Ce build n’a pas de guide.', `/admin/poe/b/${id}`, 'Retour au build'));
       return html(res, 200, injecterRetour(guide.toString('utf8'), build), { 'content-security-policy': CSP_GUIDE });
     }
-    if (sorte === 'b' && !action && m === 'GET') return montrer(pageBuild, { build, message: url.searchParams.get('ok') || '' });
-    if (sorte === 'b' && action && m === 'POST') {
+    if (sorte === 'b' && !action && m === 'GET') return montrer(pageBuild, { build, message: url.searchParams.get('ok') || '', upgrade: build.upgrade ? etatUpgrade(build) : null });
+    if (sorte === 'b' && action?.startsWith('/upgrade') && build.upgrade) {
+      if (action === '/upgrade' && m === 'GET') return montrer(pageUpgrade, { build, vue: vueUpgrade(build) }, "connect-src 'self'; ");
+      if (action === '/upgrade' && m === 'POST') {
+        upgrade.demander(id, formulaire(await lireCorps(req, 4096)));
+        return rediriger(res, `/admin/poe/b/${id}/upgrade`);
+      }
+      if (action === '/upgrade/etat' && m === 'GET') {
+        const vue = vueUpgrade(build);
+        return vue.cle === url.searchParams.get('cle') ? envoyer(res, 204) : json(res, 200, vue);
+      }
+      if (action === '/upgrade/fait' && m === 'POST') {
+        upgrade.cocher(id, formulaire(await lireCorps(req, 4096)));
+        return json(res, 200, vueUpgrade(build));
+      }
+    }
+    if (sorte === 'b' && action === '/demande' && m === 'POST') {
       const texte = String(formulaire(await lireCorps(req, 64 * 1024)).texte || '').trim().slice(0, TEXTE_MAX);
       if (!texte) return rediriger(res, `/admin/poe/b/${id}?ok=vide#demande`);
       const t = maintenant();
