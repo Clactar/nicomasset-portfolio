@@ -16,7 +16,7 @@ import { pageConnexion, pageListe, pageFiche, pageErreur } from './vues.mjs';
 import { creerPoe } from './poe/routes.mjs';
 
 const SESSION_DUREE_S = 30 * 24 * 3600;
-const COOKIE = 'nm_admin';
+export const COOKIE = 'nm_admin';
 const ESSAIS_MAX = 10;
 const ESSAIS_FENETRE_MS = 15 * 60 * 1000;
 const VIGNETTE_MAX = 600 * 1024;
