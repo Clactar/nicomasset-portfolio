@@ -15,12 +15,42 @@ const defilants = () => [...z.querySelectorAll('.A-g,.A-d')];
 const hauteurs = () => [scrollY, ...defilants().map((x) => x.scrollTop)];
 const remettre = ([page, ...l]) => { scrollTo(0, page || 0); defilants().forEach((x, i) => { x.scrollTop = l[i] || 0; }); };
 
+// Les fiches de son perso arrivent avec l'écran ; celles du jeu, communes à tous, une seule fois, une fois la page affichée.
+let bullesLues = '';
+async function chargerBulles() {
+  const { bulles } = z.dataset;
+  if (!bulles || bulles === bullesLues) return;
+  bullesLues = bulles;
+  try {
+    const r = await fetch(`/admin/poe/bulles/${bulles}.json`);
+    if (!r.ok) throw new Error(r.status);
+    const { cadres, ...jeu } = await r.json();
+    document.head.append(Object.assign(document.createElement('style'), { textContent: cadres }));
+    Bulles.charger(jeu);
+  } catch { bullesLues = ''; /* pas d'infobulle cette fois : le prochain écran réessaie */ }
+}
+// Les deux colonnes défilent dans la page : une fiche ouverte ne reste pas en l'air.
+document.addEventListener('scroll', (ev) => { if (!Bulles.figee && !ev.target.closest?.('.bulle')) Bulles.fermer(); }, { capture: true, passive: true });
+
+// Au doigt : l'iPhone n'envoie de clic qu'à un élément qui en attend un, donc chaque fiche en attend un, pour elle et pour ses mots.
+// Une fiche longue remplit l'écran du téléphone : la toucher hors d'un mot la ferme aussi.
+let auDoigt = false;
+document.addEventListener('pointerdown', (ev) => { auDoigt = ev.pointerType === 'touch'; }, true);
+const toucherFiche = (ev) => {
+  if (!auDoigt || ev.target.closest('.mot') || document.querySelectorAll('.bulle').length > 1) return;
+  ev.stopPropagation();
+  Bulles.fermer();
+};
+new MutationObserver(() => document.querySelectorAll('body>.bulle').forEach((x) => { x.onclick = toucherFiche; })).observe(document.body, { childList: true });
+
 // Ce qu'il est en train d'écrire et ce qu'il a déplié survivent à la mise à jour du même écran.
 function poser(d, ailleurs) {
   const tapes = champs().filter((i) => i.value !== i.defaultValue || i === document.activeElement).map((i) => [cleDe(i), i.value, i === document.activeElement, i.selectionStart, i.selectionEnd]);
   const ouverts = [...z.querySelectorAll('details[open][id]')].map((x) => x.id);
   const y = hauteurs();
+  if (ailleurs || !Bulles.figee) Bulles.fermer();
   z.innerHTML = d.html;
+  Bulles.charger({ fiches: d.fiches });
   if (!ailleurs) {
     for (const [cle, valeur, la, a, b] of tapes) {
       const i = champs().find((x) => cleDe(x) === cle);
@@ -32,9 +62,10 @@ function poser(d, ailleurs) {
     for (const id of ouverts) { const x = document.getElementById(id); if (x) x.open = true; }
   }
   remettre(ailleurs ? [0, y[1]] : y);
-  Object.assign(z.dataset, { cle: d.cle, attend: d.attend, resultat: d.resultat, adresse: d.adresse, relance: d.relance });
+  Object.assign(z.dataset, { cle: d.cle, attend: d.attend, resultat: d.resultat, adresse: d.adresse, relance: d.relance, bulles: d.bulles });
   document.title = d.titre;
   prevoir();
+  chargerBulles();
 }
 // Une réponse partie avant un geste plus récent est écartée. Session perdue ou version changée : la page se recharge.
 async function demander(url, options = {}, ailleurs = false) {
@@ -164,3 +195,5 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) reli
 addEventListener('pageshow', (ev) => { if (ev.persisted) relire(); });
 suivre();
 prevoir();
+Bulles.charger({ fiches: JSON.parse(document.getElementById('fiches').textContent) });
+chargerBulles();

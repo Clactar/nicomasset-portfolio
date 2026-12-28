@@ -53,14 +53,14 @@ before(async () => {
 after(() => serveur.close());
 
 test('sans connexion, rien ne sort : ni page, ni guide, ni code, ni police, ni API', async () => {
-  for (const chemin of ['/admin/poe', '/admin/poe/', '/admin/poe/b/warp', '/admin/poe/g/warp', '/admin/poe/g/inconnu', '/admin/poe/builds', '/admin/poe/police/archivo.woff2', '/admin/poe/../poe/g/warp', '/admin//poe/g/warp']) {
+  for (const chemin of ['/admin/poe', '/admin/poe/', '/admin/poe/b/warp', '/admin/poe/g/warp', '/admin/poe/g/inconnu', '/admin/poe/builds', '/admin/poe/police/archivo.woff2', '/admin/poe/bulles/x.json', '/admin/poe/../poe/g/warp', '/admin//poe/g/warp']) {
     const r = await appel(chemin);
     assert.equal(r.statut, 303, chemin);
     assert.match(r.entetes.get('location'), /^\/admin\/connexion/);
     assert.equal(r.texte, '', chemin);
   }
   assert.equal((await appel('/admin/poe/b/warp/demande', { methode: 'POST', corps: 'texte=x' })).statut, 401);
-  for (const [chemin, methode] of [['/admin/api/poe', 'GET'], ['/admin/api/poe/espace', 'PUT'], ['/admin/api/poe/guide/warp', 'PUT'], ['/admin/api/poe/ack', 'POST'], ['/admin/api/poe/demandes', 'POST']]) {
+  for (const [chemin, methode] of [['/admin/api/poe', 'GET'], ['/admin/api/poe/espace', 'PUT'], ['/admin/api/poe/guide/warp', 'PUT'], ['/admin/api/poe/bulles', 'PUT'], ['/admin/api/poe/ack', 'POST'], ['/admin/api/poe/demandes', 'POST']]) {
     const r = await appel(chemin, { methode, corps: methode === 'GET' ? undefined : '{}' });
     assert.equal(r.statut, 401, chemin);
     assert.doesNotMatch(r.texte, /SECRET/);
@@ -184,7 +184,7 @@ test('les empreintes prouvent ce qui est en ligne ; un guide retiré disparaît 
   await appel('/admin/api/poe/espace', { methode: 'PUT', jeton: true, corps: JSON.stringify(sans) });
   e = await etatServeur();
   assert.deepEqual(e.guides, {});
-  const autre = creerServeur({ utilisateur: 'nicolas', empreinteMdp: hacherMotDePasse(MDP), secretSession: 's'.repeat(40), jetonSync: JETON, dossier });
+  const autre = creerServeur({ utilisateur: 'nicolas', empreinteMdp: hacherMotDePasse(MDP), secretSession: 's'.repeat(40), jetonSync: JETON, dossier, maintenant: () => instant });
   await new Promise((ok) => autre.listen(0, '127.0.0.1', ok));
   const r = await fetch(`http://127.0.0.1:${autre.address().port}/admin/poe/b/warp`, { headers: { cookie } });
   const texte = await r.text();
