@@ -50,6 +50,7 @@ function verdict(c, r) {
   const quand = r.verdict === 'moins' ? bouton(`Je ${le} mets quand même`, 'texte', poste('mets', c.objet.id)) : '';
   const cote = `${r.rune ? `<div><h3>${e(r.rune.titre)}</h3><p>${e(r.rune.texte)}</p></div>` : ''}${vendre(c, r.vente, le)}`;
   const trouve = bulle({
+    cle: 'x:trouve',
     tete: 'L’objet trouvé', nom: o.nom || o.base, base: o.nom === o.base ? '' : o.base, rarete: RARETES[o.rarete] || 'normal',
     lignes: [o.bouclier == null ? null : `${nb(o.bouclier)} de bouclier`, ...o.lignes, o.corrompu ? { classe: 'moins', texte: 'Corrupted' } : null], pied: o.niveau ? `Niveau demandé : ${nb(o.niveau)}` : '',
   });
@@ -57,7 +58,7 @@ function verdict(c, r) {
 ${r.doutes?.length ? `<div class="doutes" role="alert"><h3>Lecture incomplète</h3>${r.doutes.map((x) => `<p>${e(x)}</p>`).join('')}</div>` : ''}
 ${c.objet.mis ? mis(c, r, le) : `<div class="actes">${met}${lire('Lire un autre objet', met ? 'second' : 'plein')}${quand}</div>`}
 ${mesures(r.mesures)}${r.pourquoi ? `<p class="pq">${e(r.pourquoi)}</p>` : ''}${cote ? `<div class="deuxprix">${cote}</div>` : ''}
-${face(r.le_tien ? bullePiece(r.le_tien, 'Ce que tu portes') : '', trouve)}${coller(c)}`;
+${face(r.le_tien ? bullePiece(r.le_tien, 'Ce que tu portes', 'x:tien') : '', trouve)}${coller(c)}`;
 }
 
 // Venu d'une pièce, il voit d'abord de quoi en comparer une ; `vu` est le verdict qui était déjà là.

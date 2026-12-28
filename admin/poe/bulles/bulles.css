@@ -1,0 +1,22 @@
+/* infobulles du jeu : cadres et couleurs du jeu, police de l'app */
+.bulle{position:fixed;z-index:60;width:max-content;max-width:min(470px,calc(100vw - 16px));overflow:auto;background:#0b0c0d;border:1px solid #37342c;border-radius:3px;box-shadow:0 10px 34px #000a;color:#c9ccd0;font:400 17px/1.35 Archivo,system-ui,sans-serif;font-stretch:92%;text-align:center;pointer-events:none;scrollbar-width:thin}
+.bulle.fige{pointer-events:auto;border-color:#a9925a}
+.bulle header{display:grid;align-content:center;min-height:44px;padding:4px 62px;font-size:19px;line-height:1.22;font-weight:600}.bulle header.double{min-height:64px}
+.bulle .t-gem{color:#1ba29b;color:#3fc7ba}.bulle .t-rare{color:#ffff77}.bulle .t-unique{color:#e0793a}.bulle .t-magic{color:#9b9bff}.bulle .t-white{color:#e4e4e4}
+.bulle :is(.t-normal,.t-notable,.t-keystone,.t-jewel,.t-ascendancy){color:#f1e3b8;min-height:58px}
+.bulle .t-gem.double span+span{font-weight:400;font-size:17px;color:#8fb5b2}
+.bulle .t-mot{color:#f1e3b8;padding:12px 20px 0;min-height:0}.bulle:has(>.t-mot){max-width:min(420px,calc(100vw - 16px))}
+.bulle .corps{padding:10px 20px 14px;display:grid;gap:10px}
+.bulle .corps>div{display:grid;gap:2px}.bulle .corps>div+div{border-top:1px solid #2f2d28;padding-top:10px}
+.bulle .corps[class*=" s-"]:not(.s-mot)>div+div{border-top:0;background:var(--filet,none) top center/min(100%,364px) 12px no-repeat;padding-top:14px}
+.bulle :is(.s-normal,.s-notable,.s-keystone,.s-jewel,.s-ascendancy)>div+div{border-top:1px solid #2f2d28!important;padding-top:10px!important}
+.bulle .l-g,.bulle .l-p,.bulle .l-e{color:#9a9da2}.bulle .l-p b,.bulle .l-e b{color:#fff;font-weight:500}
+.bulle .l-m{color:#9797ff}.bulle .l-c,.bulle .l-r{color:#b8daf1}.bulle .l-f{color:#b8a56b}.bulle .l-s{color:#6fc870}.bulle .l-x{color:#ec4b42}
+.bulle .l-q{color:#c4b48e}.bulle .s-mot .l-q{color:#d6d8db;text-align:left}.bulle .s-mot>div+div{border:0;padding:0}.bulle .l-w{color:#c07a45;font-style:italic}.bulle .l-h{color:#3fc7ba;font-size:19px;font-weight:600}
+.bulle.large{max-width:min(660px,calc(100vw - 16px))}
+.bulle .l-a:not(:first-child){margin-top:7px}.bulle .l-a{color:#9a9da2;font-size:16px}
+.bulle footer{border-top:1px solid #2f2d28;padding:8px 16px 9px;color:#9a9da2;font-size:16px}.bulle kbd{font:inherit;font-weight:600;color:#e4e6e8;background:#2a2d31;border-radius:4px;padding:1px 7px}
+.bulle.fige .mot{text-decoration:underline dotted 1.5px;text-underline-offset:3px;cursor:help}.bulle.fige .mot:hover{color:#fff}
+[data-i]{cursor:help}a [data-i],button[data-i]{cursor:pointer}
+[data-i]:focus-visible{outline:2px solid var(--plein,#f0f2f4);outline-offset:3px;border-radius:4px}
+html.alt [data-i]{cursor:help}

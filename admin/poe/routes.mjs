@@ -5,6 +5,7 @@
 //   poe/espace.json       : persos, builds, codes Path of Building, nouveautés
 //   poe/guides/<id>.html  : le guide autonome d'un build, à une adresse stable (/admin/poe/g/<id>)
 //   poe/upgrade.json      : l'écran « Acheter », voir upgrade/etat.mjs
+//   poe/bulles.json       : les fiches du jeu pour les infobulles, voir bulles.mjs
 //   poe/demandes.json     : ce que Nicolas demande ici ; Jarvis le relève, le confie à Atlas et l'acquitte
 //
 // Jarvis sert ces mêmes écrans dans sa fenêtre sur le Mac (`fenetre: true`), avec son propre volume. Les demandes et les
@@ -18,6 +19,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ETATS, injecterRetour, reponses } from './builds.mjs';
+import { lireBulles } from './bulles.mjs';
 import { creerEtat } from './upgrade/etat.mjs';
 import { lireVue, page, rendre } from './coquille.mjs';
 import { sujetDe, surEcran } from './demander.mjs';
@@ -75,11 +77,13 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
   const dossierGuides = path.join(racine, 'guides');
   const fichierEspace = path.join(racine, 'espace.json');
   const fichierDemandes = path.join(racine, 'demandes.json');
+  const fichierBulles = path.join(racine, 'bulles.json');
   fs.mkdirSync(dossierGuides, { recursive: true });
 
   const vide = { maj: null, patch: null, persos: [], builds: [], nouveautes: [] };
   let espace = JSON.parse(lire(fichierEspace) || 'null') || vide;
   let demandes = JSON.parse(lire(fichierDemandes) || '[]');
+  let bulles = lireBulles(lire(fichierBulles));
   const sauverDemandes = () => ecrire(fichierDemandes, JSON.stringify(demandes, null, 1));
 
   const fichierUpgrade = path.join(racine, 'upgrade.json');
@@ -91,7 +95,7 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
   const joue = () => espace.builds.find((b) => b.upgrade && b.etat === 'joue') || espace.builds.find((b) => b.upgrade);
   const contenu = (build, etat, vue) => ({
     ...etat, build, espace, demandes, fenetre, adresse: `/admin/poe/b/${build.id}/upgrade`,
-    perso: espace.persos.find((x) => x.id === build.perso), icones: espace.monnaies, gemmes: espace.gemmes, vue,
+    perso: espace.persos.find((x) => x.id === build.perso), icones: espace.monnaies, gemmes: espace.gemmes, bulles, vue,
   });
   // Les images arrivent dans le résultat, en `data:`. Servies à part et gardées par le navigateur, un écran pèse dix fois moins.
   const images = new Map();
@@ -172,6 +176,7 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
       const octets = lire(fichierEspace);
       return json(res, 200, {
         espace: octets && empreinte(octets),
+        bulles: (lire(fichierBulles) || null) && empreinte(lire(fichierBulles)),
         guides: Object.fromEntries(guides().map((id) => [id, empreinte(lire(guideDe(id)))])),
         demandes,
       });
@@ -188,6 +193,18 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
       const cites = new Set(recu.builds.filter((b) => b.guide).map((b) => b.id));
       for (const id of guides()) if (!cites.has(id)) fs.rmSync(guideDe(id));
       return json(res, 200, { ok: true, builds: recu.builds.length });
+    }
+    if (p === '/admin/api/poe/bulles' && m === 'PUT') {
+      const octets = await lireCorps(req, ESPACE_MAX);
+      let neuves;
+      try {
+        neuves = lireBulles(octets);
+      } catch (e) {
+        return json(res, 400, { erreur: `infobulles illisibles : ${e.message}` });
+      }
+      ecrire(fichierBulles, octets);
+      bulles = neuves;
+      return json(res, 200, { ok: true, fiches: bulles.cles.size });
     }
     const mg = /^\/admin\/api\/poe\/guide\/([^/]+)$/.exec(p);
     if (mg && m === 'PUT') {
@@ -257,6 +274,11 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
       const image = images.get(mi[1]);
       if (!image) return envoyer(res, 404, '', 'text/plain');
       return envoyer(res, 200, Buffer.from(image.donnees, 'base64'), image.type, { 'cache-control': 'private, max-age=31536000, immutable' });
+    }
+
+    // L'adresse porte l'empreinte du contenu : le navigateur ne le demande qu'une fois par version.
+    if (p === `/admin/poe/bulles/${bulles.cle}.json` && bulles.gz && m === 'GET') {
+      return envoyer(res, 200, bulles.gz, 'application/json; charset=utf-8', { 'content-encoding': 'gzip', 'cache-control': 'private, max-age=31536000, immutable' });
     }
 
     const mf = /^\/admin\/poe\/police\/([a-z0-9-]+\.woff2)$/.exec(p);

@@ -3,6 +3,7 @@
 
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import { AUCUNE, lier, siennes } from './bulles.mjs';
 import { e, quand, typo, vers } from './commun.mjs';
 import { guide, mesBuilds, reponses, resumeBuilds, titreBuilds } from './builds.mjs';
 import { LE, QUESTIONS, pageQuestion, question } from './demander.mjs';
@@ -10,8 +11,9 @@ import { bourse, contexte, corps, gauche, resume, titre } from './upgrade/ecran.
 import { montre, objet, resumeObjet, titreObjet } from './upgrade/objet.mjs';
 import { farmer, meurs, resumeFarmer } from './upgrade/farmer-meurs.mjs';
 
-const STYLE = fs.readFileSync(new URL('./outil.css', import.meta.url), 'utf8');
-const SCRIPT = fs.readFileSync(new URL('./coquille.client.js', import.meta.url), 'utf8');
+const fichiers = (...l) => l.map((f) => fs.readFileSync(new URL(f, import.meta.url), 'utf8')).join('\n');
+const STYLE = fichiers('./outil.css', './bulles/bulles.css');
+const SCRIPT = fichiers('./bulles/bulles.js', './coquille.client.js');
 // Une page restée ouverte pendant une mise en ligne se recharge au lieu de mélanger deux versions.
 export const VERSION = crypto.createHash('sha256').update(STYLE + SCRIPT).digest('hex').slice(0, 12);
 
@@ -50,8 +52,9 @@ export function rendre(s) {
   const c = contexte(s);
   const q = c.vue.question;
   const plein = { builds: mesBuilds, guide }[c.vue.ecran];
-  const html = typo(`<div class="A e-${q ? 'question' : c.vue.ecran}${c.r ? '' : ' e-jamais'}">${haut(c)}${barre(c)}${plein ? plein(c) : `<div class="A-corps">${gauche(c)}<main class="A-d" tabindex="-1">${q ? pageQuestion(c, q) : (REPONSES[c.vue.ecran] || corps)(c)}</main></div>`}</div>`);
-  return { html, titre: q ? q.titre : plein ? titreBuilds(c) : c.vue.ecran === 'objet' ? titreObjet(c) : titre(c), attend: c.objet.demande && !c.objet.demande.muet ? 1000 : c.demande ? 3000 : 0, resultat: c.resultat_id, adresse: c.adresse, relance: c.relance || '', version: VERSION };
+  const bulles = s.bulles || AUCUNE;
+  const { html, fiches } = lier(typo(`<div class="A e-${q ? 'question' : c.vue.ecran}${c.r ? '' : ' e-jamais'}">${haut(c)}${barre(c)}${plein ? plein(c) : `<div class="A-corps">${gauche(c)}<main class="A-d" tabindex="-1">${q ? pageQuestion(c, q) : (REPONSES[c.vue.ecran] || corps)(c)}</main></div>`}</div>`), bulles, siennes(c, bulles));
+  return { html, titre: q ? q.titre : plein ? titreBuilds(c) : c.vue.ecran === 'objet' ? titreObjet(c) : titre(c), attend: c.objet.demande && !c.objet.demande.muet ? 1000 : c.demande ? 3000 : 0, resultat: c.resultat_id, adresse: c.adresse, relance: c.relance || '', version: VERSION, bulles: bulles.cle, fiches };
 }
 
 // La clé demandée si le résultat y répond, sinon la première qui a une réponse.
@@ -84,4 +87,4 @@ export const page = (vue, nonce) => `<!doctype html><html lang="fr"><head><meta 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1a1c1f">
 <meta name="apple-mobile-web-app-title" content="Builds PoE2">
-<title>${e(vue.titre)}</title><style>${STYLE}</style></head><body><div class="corps" id="ecran" data-adresse="${e(vue.adresse)}" data-cle="${vue.cle}" data-attend="${vue.attend}" data-resultat="${e(vue.resultat)}" data-relance="${vue.relance}" data-version="${vue.version}">${vue.html}</div><script nonce="${nonce}">${SCRIPT}</script></body></html>`;
+<title>${e(vue.titre)}</title><style>${STYLE}</style></head><body><div class="ecran" id="ecran" data-adresse="${e(vue.adresse)}" data-cle="${vue.cle}" data-attend="${vue.attend}" data-resultat="${e(vue.resultat)}" data-relance="${vue.relance}" data-version="${vue.version}" data-bulles="${vue.bulles}">${vue.html}</div><script type="application/json" id="fiches">${JSON.stringify(vue.fiches).replace(/</g, '\\u003c')}</script><script nonce="${nonce}">${SCRIPT}</script></body></html>`;
