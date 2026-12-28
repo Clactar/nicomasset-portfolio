@@ -3,7 +3,7 @@
 
 import { e, nb, prix, bulle, tete, vers, RARETES } from '../commun.mjs';
 import { LE, demander } from '../demander.mjs';
-import { ARRETS, bouton, bullePiece, face, importer, poste, relire, tetePiece } from './ecran.mjs';
+import { ARRETS, bouton, bullePiece, face, poste, relire, tetePiece } from './ecran.mjs';
 
 const RETOURNE = 'Retourne dans le jeu et reste une seconde sur l’objet';
 const SANS_ARTICLE = { amulette: 'la', anneau1: 'le', anneau2: 'le' };
@@ -21,10 +21,10 @@ function lecture(d) {
   const suite = d.attend ? 'Attends avant de retourner sur l’objet : je te le dis ici.' : d.apporte || d.avancement.length > 1 ? 'Encore quelques secondes.' : 'Tu as 20 secondes. La réponse s’affiche ici toute seule.';
   return `<section class="coin" role="status"><h2>${e(phrase(d))}</h2><p class="gros-p">${suite}</p></section>`;
 }
-const arret = (titre, texte, geste, dessous = '') => `<section class="arret" role="status"><h2>${titre}</h2><p>${e(texte)}</p>${dessous}<div class="actes">${lire(geste, 'plein')}</div></section>`;
+const arret = (titre, texte, geste) => `<section class="arret" role="status"><h2>${titre}</h2><p>${e(texte)}</p><div class="actes">${lire(geste, 'plein')}</div></section>`;
 function rate(c, { code, texte }) {
   const [titre, defaut] = ARRETS[code] || ARRETS.calcul;
-  if (code === 'acces') return arret(titre, defaut, 'C’est importé, lis l’objet', importer(c));
+  if (code === 'acces') return arret(titre, defaut, 'C’est fait, lis l’objet');
   return `${arret(MANQUE[code] || titre, texte || defaut, 'Lire l’objet dans le jeu')}${coller(c)}`;
 }
 

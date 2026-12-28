@@ -122,7 +122,7 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
   };
   // Une réponse d'Atlas affichée est lue : la pastille de « Mes builds » s'éteint, sur le Mac comme sur le site.
   const marquerLues = (build, vue) => {
-    const ecran = vue.question?.ecran || (vue.ecran === 'piece' ? `piece-${vue.place}` : vue.ecran === 'builds' ? 'build' : vue.ecran);
+    const ecran = vue.question?.ecran || (['piece', 'mieux'].includes(vue.ecran) ? `piece-${vue.place}` : vue.ecran === 'builds' ? 'build' : vue.ecran);
     const lues = reponses(demandes, maintenant()).filter((d) => vue.fiche === 'demandes' || surEcran(d, vue.fiche || build.id, ecran));
     for (const d of lues) d.lue_le = maintenant().toISOString();
     if (lues.length) sauverDemandes();
@@ -138,10 +138,10 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
   // Un résultat que la page ne sait pas afficher est refusé : chaque écran est rendu avant d'être gardé.
   const essayer = (etat) => {
     const build = { id: 'essai', nom: '' };
-    const s = { ...etat, budget: etat.budget || {}, maintenant: maintenant(), objet: { resultat: null, ...etat.objet, demande: null } };
+    const s = { ...etat, budget: etat.budget || {}, maintenant: maintenant(), objet: { resultat: null, ...etat.objet, demande: null }, mieux: { resultats: {}, ...etat.mieux, demande: null }, lecture: { acces: false, enCours: false } };
     const places = [...Object.keys(etat.resultat?.pieces || {}), ...(etat.resultat?.etapes || []).map((x) => x.place).filter(Boolean)];
     const reponses = [['farmer', 'but', etat.resultat?.farm], ['meurs', 'cause', etat.resultat?.meurs]].flatMap(([v, k, o]) => ['', ...Object.keys(o || {})].map((x) => `vue=${v}&${k}=${x}`));
-    for (const q of ['', 'vue=talents', 'vue=objet', ...reponses, ...places.map((x) => `piece=${x}`), ...(etat.resultat?.etapes || []).map((x) => `achat=${encodeURIComponent(x.id || `e${x.rang}`)}`)]) rendre(contenu(build, s, lireVue(new URLSearchParams(q), s)));
+    for (const q of ['', 'vue=talents', 'vue=objet', ...reponses, ...places.flatMap((x) => [`piece=${x}`, `vue=mieux&piece=${x}`]), ...(etat.resultat?.etapes || []).map((x) => `achat=${encodeURIComponent(x.id || `e${x.rang}`)}`)]) rendre(contenu(build, s, lireVue(new URLSearchParams(q), s)));
   };
 
   // L'écran d'où part une demande : sa réponse y revient, et Atlas sait de quoi il parle.
@@ -288,7 +288,7 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
       return envoyer(res, 200, police, 'font/woff2', { 'cache-control': 'private, max-age=31536000, immutable' });
     }
 
-    const mb = /^\/admin\/poe\/(b|g)\/([^/]+)(\/demande|\/objet|\/upgrade(?:\/geste|\/etat|\/fait)?)?$/.exec(p);
+    const mb = /^\/admin\/poe\/(b|g)\/([^/]+)(\/demande|\/objet|\/mieux|\/lecture|\/upgrade(?:\/geste|\/etat|\/fait)?)?$/.exec(p);
     const build = mb && espace.builds.find((b) => b.id === mb[2]);
     if (!build) return html(res, 404, pageErreur('Ce build n’est pas dans la liste.', '/admin/poe', 'Retour aux builds'));
     const [, sorte, id, action] = mb;
@@ -303,6 +303,13 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
       if (!upgrade.demanderObjet(id, formulaire(await lireCorps(req, OBJET_MAX)))) return envoyer(res, 400, '', 'text/plain');
       return rediriger(res, `/admin/poe/b/${id}/upgrade?vue=objet`);
     }
+    if (sorte === 'b' && action === '/mieux' && build.upgrade && m === 'POST') {
+      const { place } = formulaire(await lireCorps(req, 4096));
+      if (!upgrade.demanderMieux(id, place)) return envoyer(res, 400, '', 'text/plain');
+      return rediriger(res, `/admin/poe/b/${id}/upgrade?vue=mieux&piece=${place}`);
+    }
+    // Son perso relu seul : 202 si une lecture part, 204 s'il est assez frais.
+    if (sorte === 'b' && action === '/lecture' && build.upgrade && m === 'POST') return envoyer(res, upgrade.demanderLecture(id) ? 202 : 204);
     if (sorte === 'b' && action?.startsWith('/upgrade') && build.upgrade) {
       if (action === '/upgrade' && m === 'POST') {
         upgrade.demander(id, formulaire(await lireCorps(req, 4096)));

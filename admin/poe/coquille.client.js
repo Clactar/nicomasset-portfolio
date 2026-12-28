@@ -96,6 +96,11 @@ function prevoir() {
     relire();
   }, le - Date.now());
 }
+// Son perso se relit seul quand il ouvre la page ou y revient. Le serveur refuse s'il est assez frais.
+async function relirePerso() {
+  if (document.hidden) return;
+  try { if ((await fetch(adresse().replace(/upgrade$/, 'lecture'), { method: 'POST', redirect: 'manual' })).status === 202) relire(); } catch { /* serveur muet : au prochain retour */ }
+}
 const geste = (corps) => demander(`${adresse()}/geste?ici=${encodeURIComponent(ici())}`, { method: 'POST', body: new URLSearchParams({ ...corps, resultat: z.dataset.resultat }) });
 const lireBourse = (f) => Object.fromEntries(new FormData(f || z.querySelector('[data-bourse]')));
 async function garder() { if (!frappe) return; clearTimeout(frappe); frappe = 0; await geste({ ...lireBourse(), geste: 'bourse' }); }
@@ -150,6 +155,7 @@ document.addEventListener('click', (ev) => {
     if (b.dataset.ouvre) document.getElementById(b.dataset.ouvre).hidden = false;
   } else if (b.dataset.code) copier(b);
   else if ('objet' in b.dataset) essayer(b, () => lireObjet({}));
+  else if (b.dataset.mieux) essayer(b, async () => { await garder(); await envoyer(adresse().replace(/upgrade$/, 'mieux'), { place: b.dataset.mieux }); });
   else if (b.dataset.geste) essayer(b, async () => { await garder(); await geste(Object.fromEntries(new URLSearchParams(b.dataset.geste))); });
   else if ('relire' in b.dataset) essayer(b, () => { clearTimeout(frappe); frappe = 0; return envoyer(adresse(), lireBourse()); });
 });
@@ -191,9 +197,11 @@ addEventListener('popstate', async (ev) => {
   try { await demander(ici(), {}, true); remettre(ev.state?.y || []); } catch { location.reload(); }
   suivre();
 });
-document.addEventListener('visibilitychange', () => { if (!document.hidden) relire(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { relire(); relirePerso(); } });
+addEventListener('focus', relirePerso);
 addEventListener('pageshow', (ev) => { if (ev.persisted) relire(); });
 suivre();
 prevoir();
+relirePerso();
 Bulles.charger({ fiches: JSON.parse(document.getElementById('fiches').textContent) });
 chargerBulles();

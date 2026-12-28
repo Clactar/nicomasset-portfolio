@@ -5,7 +5,7 @@
 
 import { e, nb, dec, pl, quand, prix, gains, gainCourt, bulle, img, mot, sur, tete, vers, MONNAIES, RARETES } from '../commun.mjs';
 import { LE, demander } from '../demander.mjs';
-import { RAISONS, achats, aPlacer, regrouper, refuse, famille, monnaieTexte } from './etat.mjs';
+import { RAISONS, achats, aPlacer, enExaltes, regrouper, refuse, famille, monnaieTexte, PIECES } from './etat.mjs';
 
 export const VIEUX_MS = 6 * 3600 * 1000;
 const CASES = { arme: 'Bâton', casque: 'Tiare', focus: 'Focus', corps: 'Robe', amulette: 'Amulette', anneau1: 'Anneau', anneau2: 'Anneau', gants: 'Gants', ceinture: 'Ceinture', bottes: 'Bottes' };
@@ -39,8 +39,7 @@ const cher = (l) => somme(l, (x) => x.prix.exaltes);
 const orDe = (l) => somme(l, (x) => x.or);
 // Les gemmes brutes n'ont jamais de frais connus ; un ancien résultat les écrivait à zéro.
 const orInconnu = (x) => x.or == null || (!x.or && ['gemme', 'soutien'].includes(x.genre));
-const enExaltes = (c) => (c.budget.divine || 0) * (c.r?.cours?.divine || 0) + (c.budget.chaos || 0) * (c.r?.cours?.chaos || 0) + (c.budget.exalte || 0);
-function enMonnaie(ex, cours) {
+export function enMonnaie(ex, cours) {
   if (cours?.divine && ex >= cours.divine) return `${dec(ex / cours.divine)} ${ex >= 2 * cours.divine ? 'divines' : 'divine'}`;
   if (cours?.chaos && ex >= 60) return `${Math.round(ex / cours.chaos)} chaos`;
   return `${Math.round(ex)} ${ex < 1.5 ? 'exalté' : 'exaltés'}`;
@@ -64,7 +63,7 @@ const detail = (x) => (x.base && x.detail?.startsWith(`${x.base}.`) ? x.detail.s
 function coupure(c) {
   let ex = 0;
   let or = 0;
-  const bourse = enExaltes(c);
+  const bourse = enExaltes(c.budget, c.r.cours);
   for (const x of c.restent) {
     ex += x.prix.exaltes;
     or += x.or || 0;
@@ -155,7 +154,7 @@ function bilan(c) {
   const intacte = !c.faits.some((id) => id !== 'talents') && l.length === c.r.etapes.length && !c.change;
   const total = intacte ? c.r.total.texte : enMonnaie(cher(l), c.r.cours);
   const or = orDe(l);
-  const reste = enExaltes(c) - cher(l);
+  const reste = enExaltes(c.budget, c.r.cours) - cher(l);
   const garde = intacte ? (c.r.reste?.exaltes > 0 ? c.r.reste.texte : '') : reste >= 1 ? enMonnaie(reste, c.r.cours) : '';
   return `${c.liste.length > l.length ? 'Encore ' : ''}${pl(l.length, 'achat', 'achats')}, ${e(total)}${or ? ` et ${nb(or)} d’or` : ''} en tout${l.some(orInconnu) && or ? ', sans compter l’or des gemmes' : ''}.${garde ? ` Il te restera ${e(garde)}.` : ''}`;
 }
@@ -183,18 +182,20 @@ function ecartees(c) {
 
 // ---------- les bandes : la liste est là, mais quelque chose cloche
 const bande = (texte, geste) => `<div class="etat attention" role="status"><p>${texte}</p>${geste}</div>`;
-const CHANGE = { bourse: 'Ta monnaie a changé. La liste date d’avant.', remis: 'Tu as remis un achat dans ta liste. Elle date d’avant.' };
+const CHANGE = { perso: 'Ton perso a changé. La liste date d’avant.', relie: 'Ton perso est de nouveau relié. La liste date d’avant.', bourse: 'Ta monnaie a changé. La liste date d’avant.', remis: 'Tu as remis un achat dans ta liste. Elle date d’avant.' };
+// Le reste de l'écran tient toujours : seule la lecture de son perso attend.
+const bandeAcces = (c) => (c.lecture.acces ? bande(`${ARRETS.acces[0]}. ${ARRETS.acces[1]}`, '') : '');
 const bandeChange = (c) => (c.change ? bande(CHANGE[c.change.quoi], relire('Refaire la liste', 'texte')) : '');
 function bandes(c) {
   const seule = c.relance ? ` Si cette page reste ouverte, je relis ${quand(c.relance, c.maintenant)}.` : '';
-  return `${bandeChange(c)}${c.r.partiel ? bande(e(c.r.partiel) + seule, relire('Relire', 'texte')) : ''}`;
+  return `${bandeAcces(c)}${bandeChange(c)}${c.r.partiel ? bande(e(c.r.partiel) + seule, relire('Relire', 'texte')) : ''}`;
 }
 // « de 16h57 », « d’hier à 16h57 », « du 24 décembre à 16h57 »
 const datee = (c) => quand(c.r.prix_le, c.maintenant).replace(/^à /, 'de ').replace(/^hier/, 'd’hier').replace(/^le /, 'du ');
 // Sur une pièce, quand la liste affichée n'est pas celle du jour.
 export function bandePiece(c) {
   const dit = c.demande?.muet ? 'Le Mac ne répond pas.' : c.demande ? 'Je refais ta liste.' : c.erreur ? `${ARRETS[c.erreur.code]?.[0] || ARRETS.calcul[0]}.` : c.vieux ? 'Ta liste a vieilli.' : '';
-  return dit ? bande(`${dit} Ce que tu vois date ${datee(c)}.`, vers(c.adresse, 'Voir', 'texte')) : bandeChange(c);
+  return dit ? bande(`${dit} Ce que tu vois date ${datee(c)}.`, vers(c.adresse, 'Voir', 'texte')) : bandeAcces(c) + bandeChange(c);
 }
 
 // ---------- 1. Acheter
@@ -228,25 +229,19 @@ function duJour(c) {
 
 // ---------- ce qui arrête la liste : ce qui s'est passé, quoi faire, et la liste d'avant dessous
 export const ARRETS = {
-  acces: ['Ton perso n’est plus relié', 'L’accès dure dix heures après chaque import. Il faut le refaire une fois, puis tout repart.', 'C’est importé'],
+  acces: ['Ton perso n’est plus relié', 'Ouvre l’onglet Import de Path of Building, puis reviens ici.', 'C’est fait'],
   perso: ['Ton perso n’a pas pu être lu', 'Le site du jeu n’a pas répondu. Réessaie dans une minute.', 'Réessayer'],
   prix: ['Les prix n’ont pas pu être lus', 'Le site de trade n’a pas répondu. Réessaie dans une minute.', 'Réessayer'],
   calcul: ['Le calcul s’est arrêté', 'Il n’est pas allé au bout. Relance ; s’il s’arrête encore, Atlas est prévenu tout seul.', 'Relancer'],
 };
 const avant = (c, debut) => (c.liste.length ? `<h3 class="avant">${debut} ${datee(c)}</h3>${liste(c)}` : '');
-const pasAPas = (l) => `<ol class="pas-a-pas">${l.map((x) => `<li><span>${x}</span></li>`).join('')}</ol>`;
-function arret(c, [titre, texte, geste, pas = '']) {
-  return `<section class="arret" role="status"><h2>${titre}</h2><p>${e(texte)}</p>${pas}<div class="actes">${geste ? relire(geste, 'plein') : ''}${farmer(c, 'second')}</div></section>${c.r ? avant(c, 'Ta liste') : ''}${demander(c, 'acheter')}`;
+function arret(c, [titre, texte, geste]) {
+  return `<section class="arret" role="status"><h2>${titre}</h2><p>${e(texte)}</p><div class="actes">${geste ? relire(geste, 'plein') : ''}${farmer(c, 'second')}</div></section>${c.r ? avant(c, 'Ta liste') : ''}${demander(c, 'acheter')}`;
 }
 function panne(c) {
   const { code, texte } = c.erreur;
   const [titre, defaut, geste] = ARRETS[code] || ARRETS.calcul;
-  if (code !== 'acces') return arret(c, [titre, texte || defaut, geste]);
-  return arret(c, [titre, defaut, geste, importer(c)]);
-}
-export function importer(c) {
-  const nom = c.perso?.nom || c.r?.perso.nom;
-  return pasAPas(['Ouvre Path of Building sur ton Mac.', `Onglet Import : importe ${nom ? `<b>${e(nom)}</b>` : 'ton perso'}.`, 'Reviens ici et dis-le-moi : je relis tout.']);
+  return arret(c, [titre, code === 'acces' ? defaut : texte || defaut, geste]);
 }
 function enCours(c) {
   const dites = c.demande.avancement?.length ? c.demande.avancement : ['J’attends le Mac'];
@@ -286,7 +281,8 @@ const bulleVisee = (x) => (x.genre === 'objet' || x.cible?.length ? bulle({ tete
 export const face = (...bulles) => { const l = bulles.filter(Boolean); return l.length ? `<div class="face${l.length > 1 ? '' : ' seul'}">${l.join('')}</div>` : ''; };
 // Ce qu'on peut faire d'une pièce : le même en-tête sur chacun de ces écrans.
 export function tetePiece(c, place, actif) {
-  const verbes = [['ameliorer', 'Améliorer', `?piece=${place}`], ['rune', 'Rune', `?question=rune&piece=${place}`], ['craft', 'Crafter', `?question=craft&piece=${place}`],
+  const cherche = PIECES[place] && c.r?.pieces?.[place] ? [['mieux', 'Chercher mieux', `?vue=mieux&piece=${place}`]] : [];
+  const verbes = [['ameliorer', 'Améliorer', `?piece=${place}`], ...cherche, ['rune', 'Rune', `?question=rune&piece=${place}`], ['craft', 'Crafter', `?question=craft&piece=${place}`],
     ['comparer', 'Comparer un objet', `?vue=objet&piece=${place}${c.objet.id ? `&vu=${c.objet.id}` : ''}`]];
   return `<header class="A-tete"><h2>${CASES[place]}</h2><nav class="verbes" aria-label="Que faire de cette pièce">${verbes.map(([k, t, ou]) => (k === actif ? `<a class="actif" aria-current="page">${t}</a>` : vers(c.adresse + ou, t))).join('')}</nav>${vers(c.adresse, 'Toute la liste', 'texte')}</header>`;
 }
@@ -307,7 +303,7 @@ function sansAchat(c, place, porte) {
   if (refus) return `${ecartee(refus)}${bulles}`;
   // Le trade muet sur certaines pièces : « rien ne vaut l'achat » serait peut-être faux.
   if (c.r.partiel) return `<section class="calme-p"><h3>Rien à te proposer ici pour l’instant</h3><p>${e(c.r.partiel)}</p></section>${bulles}`;
-  return `<section class="calme-p"><h3>Rien ne vaut l’achat ici</h3><p>Avec ${e(c.r.budget.texte)}, ta monnaie rapporte plus ailleurs.${porte ? ` Garde ${LE[place]}.` : ''}</p></section>${bulles}`;
+  return `<section class="calme-p"><h3>Rien ne vaut l’achat ici</h3><p>Avec ${e(c.r.budget.texte)}, ta monnaie rapporte plus ailleurs.${porte ? ` Garde ${LE[place]}.` : ''}</p>${porte && PIECES[place] && c.r.pieces?.[place] ? `<div class="actes">${vers(`${c.adresse}?vue=mieux&piece=${place}`, 'Chercher mieux', 'second')}</div>` : ''}</section>${bulles}`;
 }
 function unAchat(c, x, porte, nom) {
   const f = c.fait(x);
@@ -354,7 +350,7 @@ export const corps = (c) => (c.r && c.vue.ecran === 'piece' ? piece(c) : c.r && 
 // Sous « Acheter », dans la barre : la réponse du moment.
 export function resume(c) {
   if (c.demande) return c.demande.muet ? 'Le Mac ne répond pas' : 'Calcul en cours';
-  if (c.erreur?.code === 'acces') return 'Perso à réimporter';
+  if (c.erreur?.code === 'acces') return 'Perso à relier';
   if (!c.r) return c.erreur ? 'Calcul arrêté' : 'Dis ta monnaie';
   if (!c.r.etapes.length) return 'Rien aujourd’hui';
   if (!c.liste.length) return 'Liste vide';
