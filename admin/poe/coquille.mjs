@@ -7,8 +7,10 @@ import { AUCUNE, lier, siennes } from './bulles.mjs';
 import { e, quand, typo, vers } from './commun.mjs';
 import { guide, mesBuilds, reponses, resumeBuilds, titreBuilds } from './builds.mjs';
 import { LE, QUESTIONS, pageQuestion, question } from './demander.mjs';
+import { PIECES } from './upgrade/etat.mjs';
 import { bourse, contexte, corps, gauche, resume, titre } from './upgrade/ecran.mjs';
 import { montre, objet, resumeObjet, titreObjet } from './upgrade/objet.mjs';
+import { mieux, titreMieux } from './upgrade/mieux.mjs';
 import { farmer, meurs, resumeFarmer } from './upgrade/farmer-meurs.mjs';
 
 const fichiers = (...l) => l.map((f) => fs.readFileSync(new URL(f, import.meta.url), 'utf8')).join('\n');
@@ -24,7 +26,7 @@ const ICONES = {
 };
 const COURTS = { objet: 'Objet', creer: 'Créer' };
 
-const REPONSES = { farmer, meurs, objet };
+const REPONSES = { farmer, meurs, objet, mieux };
 const chezLesBuilds = (c) => ['builds', 'guide'].includes(c.vue.ecran);
 
 function barre(c) {
@@ -44,7 +46,7 @@ function haut(c) {
   }).join('');
   const lu = c.r ? [quand(c.r.lu_le, c.maintenant), quand(c.r.prix_le, c.maintenant)] : null;
   const geste = c.demande ? '' : '<button type="button" class="lien" data-relire>Relire</button>';
-  return `<header class="A-h"><div class="persos">${persos}</div>${lu ? `<p class="lu"><em>Lu ${lu[0]}${lu[1] === lu[0] ? '' : `<span>, prix ${lu[1].replace(/^à /, 'de ')}</span>`}</em>${geste}</p>` : ''}${c.r || c.erreur ? bourse(c) : ''}</header>`;
+  return `<header class="A-h"><div class="persos">${persos}</div>${lu ? `<p class="lu"><em>${c.lecture.enCours ? 'Je relis ton perso, lu' : 'Lu'} ${lu[0]}${lu[1] === lu[0] ? '' : `<span>, prix ${lu[1].replace(/^à /, 'de ')}</span>`}</em>${geste}</p>` : ''}${c.r || c.erreur ? bourse(c) : ''}</header>`;
 }
 
 // Tout ce qui change quand l'écran change. `cle` : rien de neuf, rien à renvoyer.
@@ -54,12 +56,12 @@ export function rendre(s) {
   const plein = { builds: mesBuilds, guide }[c.vue.ecran];
   const bulles = s.bulles || AUCUNE;
   const { html, fiches } = lier(typo(`<div class="A e-${q ? 'question' : c.vue.ecran}${c.r ? '' : ' e-jamais'}">${haut(c)}${barre(c)}${plein ? plein(c) : `<div class="A-corps">${gauche(c)}<main class="A-d" tabindex="-1">${q ? pageQuestion(c, q) : (REPONSES[c.vue.ecran] || corps)(c)}</main></div>`}</div>`), bulles, siennes(c, bulles));
-  return { html, titre: q ? q.titre : plein ? titreBuilds(c) : c.vue.ecran === 'objet' ? titreObjet(c) : titre(c), attend: c.objet.demande && !c.objet.demande.muet ? 1000 : c.demande ? 3000 : 0, resultat: c.resultat_id, adresse: c.adresse, relance: c.relance || '', version: VERSION, bulles: bulles.cle, fiches };
+  return { html, titre: q ? q.titre : plein ? titreBuilds(c) : c.vue.ecran === 'objet' ? titreObjet(c) : c.vue.ecran === 'mieux' ? titreMieux(c) : titre(c), attend: c.objet.demande && !c.objet.demande.muet ? 1000 : (c.mieux.demande && !c.mieux.demande.muet) || c.lecture.enCours ? 2000 : c.demande ? 3000 : 0, resultat: c.resultat_id, adresse: c.adresse, relance: c.relance || '', version: VERSION, bulles: bulles.cle, fiches };
 }
 
 // La clé demandée si le résultat y répond, sinon la première qui a une réponse.
 const parmi = (reponses, cle) => { const l = Object.keys(reponses || {}).filter((k) => reponses[k]); return l.includes(cle) ? cle : l[0] || null; };
-// L'écran que l'adresse demande : ?piece=corps, ?achat=<id>, ?vue=talents, ?vue=farmer&but=or, ?vue=meurs&cause=mana, ?vue=objet&piece=corps, ?question=crafter
+// L'écran que l'adresse demande : ?piece=corps, ?achat=<id>, ?vue=talents, ?vue=farmer&but=or, ?vue=meurs&cause=mana, ?vue=objet&piece=corps, ?vue=mieux&piece=corps, ?question=crafter
 export function lireVue(params, { resultat, objet: trouve }) {
   const q = question(params.get('question'), params.get('piece'));
   if (q) return { ecran: 'question', question: q };
@@ -72,6 +74,10 @@ export function lireVue(params, { resultat, objet: trouve }) {
     const piece = Object.hasOwn(LE, params.get('piece') || '') ? params.get('piece') : null;
     const vu = params.get('vu');
     return { ecran: 'objet', piece, vu, place: montre(trouve, vu) ? trouve.resultat.place : piece };
+  }
+  if (vue === 'mieux') {
+    const place = params.get('piece') || '';
+    if (Object.hasOwn(PIECES, place) && resultat?.pieces?.[place]) return { ecran: vue, piece: place, place };
   }
   const achat = params.get('achat');
   if (achat) {

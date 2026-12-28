@@ -13,6 +13,9 @@
 //   recu_le  : quand ce résultat est arrivé
 //   objet    : « Objet trouvé », à part de la liste : { demande, id, resultat, recu_le, mis }. Le texte ou l'image qu'il donne
 //              ne s'écrit pas ici : gardé en mémoire le temps que le Mac le lise
+//   mieux    : « Chercher mieux », une pièce à la fois : { demande, resultats: { place: { id, resultat, recu_le, avec } } }
+//   lecture  : son perso relu seul, à l'ouverture et au retour sur la page : { demande, le, acces }. `acces` : Path of Building
+//              ne le relie plus au jeu. Une lecture met à jour ce qu'il porte, jamais la liste ni les prix
 //   seule    : ce résultat vient d'une relecture que la page a lancée seule ; elle n'en lance pas une seconde
 
 import crypto from 'node:crypto';
@@ -21,6 +24,12 @@ import { MONNAIES, dec, nb } from '../commun.mjs';
 export const MUET_MS = 30 * 1000;
 // Le Mac s'arrête de lui-même à trois minutes : au-delà, il s'est coupé en route et la demande est à reprendre.
 export const PERDUE_MS = 4 * 60 * 1000;
+// Son perso ne se relit pas seul plus souvent ; accès perdu, chaque retour réessaie (rien ne part vers le jeu tant qu'il l'est).
+const LECTURE_MS = 5 * 60 * 1000;
+const RETOUR_MS = 10 * 1000;
+const APARTES = ['objet', 'mieux', 'lecture'];
+// Ce que « Chercher mieux » sait remplacer (CONTRAT.md). L'anneau de gauche n'en est pas : le calcul remplace celui de droite.
+export const PIECES = { arme: 'baton', casque: 'tiare', focus: 'focus', corps: 'robe', amulette: 'amulette', anneau2: 'anneau', gants: 'gants', ceinture: 'ceinture', bottes: 'bottes' };
 const LIGNES_MAX = 30;
 const TEXTE_MAX = 8000;
 const IMAGE = /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/;
@@ -44,6 +53,7 @@ const lireBourse = (f) => ({
 });
 export const monnaieTexte = (b) =>
   MONNAIES.filter(([k]) => b?.[k]).map(([k, un, des]) => `${dec(b[k], 2)} ${b[k] >= 2 ? des : un}`).join(' et ');
+export const enExaltes = (b, cours) => (b?.divine || 0) * (cours?.divine || 0) + (b?.chaos || 0) * (cours?.chaos || 0) + (b?.exalte || 0);
 const enTexte = (b) => [monnaieTexte(b) || 'ta monnaie', ...(b.or ? [`${nb(b.or)} d’or`] : [])].join(' et ');
 
 // Ce que prend une dépense en exaltés : la petite monnaie part la première.
@@ -87,7 +97,10 @@ const cout = (r, id) => {
   return x ? { exaltes: x.prix.exaltes, or: x.or || 0 } : null;
 };
 
-const NEUF = { demande: null, resultat: null, resultat_id: '', faits: [], poses: [], payes: {}, refus: {}, change: null, erreur: null, budget: null, recu_le: null, seule: false, objet: null };
+const NEUF = { demande: null, resultat: null, resultat_id: '', faits: [], poses: [], payes: {}, refus: {}, change: null, erreur: null, budget: null, recu_le: null, seule: false, objet: null, mieux: null, lecture: null };
+// Ce qu'il porte, sans ce qui change d'une lecture à l'autre pour la même pièce (image, fiche).
+const porte = (pieces) => JSON.stringify(Object.entries(pieces || {}).sort(([a], [b]) => a.localeCompare(b)).map(([k, p]) => [k, p.nom, p.base, p.implicites, p.lignes, p.enchantements, (p.runes || []).map((r) => r.nom)]));
+const nomDe = (p) => (p.nom && p.nom !== p.base ? `${p.nom} ${p.base}` : p.base);
 
 // Quand la page peut relire seule un résultat partiel, ou null. Jamais s'il a coché des achats : la nouvelle liste les oublierait.
 function relance(e) {
@@ -108,7 +121,8 @@ export function creerEtat({ lire, sauver, maintenant }) {
   const depuis = (iso) => maintenant() - new Date(iso);
   const perdue = (d) => Boolean(d.prise_le) && depuis(d.prise_le) > PERDUE_MS;
   const enCours = (id) => Object.entries(etats).find(([, e]) => e.demande?.id === id);
-  const objetEnCours = (id) => Object.values(etats).map((e) => e.objet).find((o) => o?.demande?.id === id);
+  const aparte = (id) => Object.values(etats).flatMap((e) => APARTES.map((k) => [k, e])).find(([k, e]) => e[k]?.demande?.id === id);
+  const neuve = (lettre) => { const t = maintenant(); return { id: `${lettre}-${t.getTime().toString(36)}-${crypto.randomBytes(3).toString('hex')}`, demandee_le: t.toISOString(), prise_le: null, avancement: [] }; };
   // Un objet se lit tout de suite ou jamais : au bout de quatre minutes, il n'est plus devant.
   const passee = (d) => depuis(d.prise_le || d.demandee_le) > PERDUE_MS;
   const libre = (d, reprise) => !passee(d) && (!d.prise_le || reprise);
@@ -121,6 +135,37 @@ export function creerEtat({ lire, sauver, maintenant }) {
     const attend = d && !d.prise_le && e.demande?.prise_le && !perdue(e.demande);
     const muet = d && (passee(d) || (!d.prise_le && !attend && depuis(d.demandee_le) > MUET_MS));
     return { ...o, resultat: vaut ? o.resultat : null, demande: d ? { ...d, attend: Boolean(attend), muet } : null };
+  }
+
+  const sansReponse = (d) => passee(d) || (!d.prise_le && depuis(d.demandee_le) > MUET_MS);
+  // Une réponse ne vaut que face à la pièce qu'elle a mesurée : il en a changé, elle s'efface.
+  function mieuxDe({ mieux, resultat }) {
+    const d = mieux?.demande;
+    const valent = Object.entries(mieux?.resultats || {}).filter(([place, { resultat: r }]) => {
+      const p = resultat?.pieces?.[place];
+      return p && (r.etat === 'erreur' || [nomDe(p), `${p.nom} ${p.base}`].includes(r.porte));
+    });
+    return { demande: d ? { ...d, muet: sansReponse(d) } : null, resultats: Object.fromEntries(valent) };
+  }
+  const lectureDe = ({ lecture: l }) => ({ acces: Boolean(l?.acces), enCours: Boolean(l?.demande) && !sansReponse(l.demande) });
+  // Toute réponse du Mac dit au passage si son perso est encore relié. Relié de nouveau, ce que la coupure avait arrêté se relance d'un appui.
+  function relier(e, r) {
+    if (r?.erreur?.code === 'acces') return { lecture: { demande: null, le: null, ...e.lecture, acces: true } };
+    if (r?.etat === 'erreur' || !e.lecture) return {};
+    return { lecture: { ...e.lecture, acces: false } };
+  }
+  function relu(e, r) {
+    const suite = { ...e, lecture: { demande: null, le: maintenant().toISOString(), acces: Boolean(e.lecture.acces) } };
+    if (r?.etat !== 'ok') return { ...suite, ...relier(suite, r) };
+    suite.lecture.acces = false;
+    if (e.erreur?.code === 'acces') Object.assign(suite, { erreur: null, change: e.resultat ? { quoi: 'relie' } : null });
+    if (e.objet?.resultat?.erreur?.code === 'acces') suite.objet = { ...e.objet, resultat: null };
+    if (e.mieux) suite.mieux = { ...e.mieux, resultats: Object.fromEntries(Object.entries(e.mieux.resultats).filter(([, x]) => x.resultat.erreur?.code !== 'acces')) };
+    if (!e.resultat || e.demande) return suite;
+    const { pieces, perso } = e.resultat;
+    if ((pieces && porte(pieces) !== porte(r.pieces)) || perso.niveau !== r.perso.niveau) suite.change ||= { quoi: 'perso' };
+    suite.resultat = { ...e.resultat, pieces: r.pieces, perso: { ...perso, niveau: r.perso.niveau }, lu_le: r.lu_le };
+    return suite;
   }
 
   const GESTES = {
@@ -170,7 +215,7 @@ export function creerEtat({ lire, sauver, maintenant }) {
       const e = etats[id] || NEUF;
       const d = e.demande;
       const muet = d && (d.prise_le ? perdue(d) : depuis(d.demandee_le) > MUET_MS);
-      return { ...e, budget: e.budget || {}, maintenant: maintenant(), relance: relance(e), demande: d && { ...d, muet }, objet: objetDe(e) };
+      return { ...e, budget: e.budget || {}, maintenant: maintenant(), relance: relance(e), demande: d && { ...d, muet }, objet: objetDe(e), mieux: mieuxDe(e), lecture: lectureDe(e) };
     },
     // « Objet trouvé ». Rien dans `f` : le Mac lit la fiche affichée dans le jeu. Rend faux si ce qu'il donne n'est pas lisible.
     demanderObjet(id, f) {
@@ -180,10 +225,31 @@ export function creerEtat({ lire, sauver, maintenant }) {
       if (image && !IMAGE.test(image)) return false;
       const o = (e.objet ||= { demande: null, id: '', resultat: null, recu_le: null, mis: false });
       if (o.demande && !objetDe(e).demande.muet) return true;
-      const t = maintenant();
       apportes.delete(o.demande?.id);
-      o.demande = { id: `o-${t.getTime().toString(36)}-${crypto.randomBytes(3).toString('hex')}`, demandee_le: t.toISOString(), prise_le: null, avancement: [], apporte: Boolean(texte || image) };
+      o.demande = { ...neuve('o'), apporte: Boolean(texte || image) };
       if (o.demande.apporte) apportes.set(o.demande.id, { texte, image });
+      sauver(etats);
+      return true;
+    },
+    // « Chercher mieux » : une pièce portée, avec toute sa bourse. Faux si ça n'a pas de sens ; une recherche ou une liste en cours passe d'abord.
+    demanderMieux(id, place) {
+      const e = etats[id];
+      const budget = Math.floor(enExaltes(e?.budget, e?.resultat?.cours));
+      if (!Object.hasOwn(PIECES, place || '') || !e?.resultat?.pieces?.[place] || !budget) return false;
+      const m = (e.mieux ||= { demande: null, resultats: {} });
+      if (e.demande || (m.demande && !sansReponse(m.demande))) return true;
+      m.demande = { ...neuve('m'), place, budget, texte: monnaieTexte(e.budget) };
+      sauver(etats);
+      return true;
+    },
+    // Son perso, relu sans qu'il le demande. Vrai si une lecture part.
+    demanderLecture(id) {
+      const e = etats[id];
+      if (!e || e.demande || (!e.resultat && e.erreur?.code !== 'acces') || lectureDe(e).enCours) return false;
+      const acces = e.lecture?.acces || e.erreur?.code === 'acces';
+      const [dernieres, delai] = acces ? [[e.lecture?.le], RETOUR_MS] : [[e.lecture?.le, e.recu_le], LECTURE_MS];
+      if (dernieres.some((le) => le && depuis(le) < delai)) return false;
+      e.lecture = { le: null, acces: false, ...e.lecture, demande: neuve('l') };
       sauver(etats);
       return true;
     },
@@ -235,16 +301,18 @@ export function creerEtat({ lire, sauver, maintenant }) {
 
     // Ce que le Mac appelle. `reprise` : il vient de démarrer, une demande déjà prise n'a donc plus personne.
     prendre({ reprise } = {}) {
-      const libres = Object.entries(etats).flatMap(([build, { demande: d, objet: o, refus }]) => [
+      const libres = Object.entries(etats).flatMap(([build, { demande: d, refus, ...e }]) => [
         ...(d && (!d.prise_le || reprise || perdue(d)) ? [{ build, demande: d, refus }] : []),
-        ...(o?.demande && libre(o.demande, reprise) ? [{ build, demande: o.demande, objet: true }] : []),
+        ...APARTES.filter((k) => e[k]?.demande && libre(e[k].demande, reprise)).map((k) => ({ build, demande: e[k].demande, sorte: k })),
       ]);
       const [choix] = libres.sort((a, b) => a.demande.demandee_le.localeCompare(b.demande.demandee_le));
       if (!choix) return null;
-      const { build, demande, refus, objet } = choix;
+      const { build, demande, refus, sorte } = choix;
       Object.assign(demande, { prise_le: maintenant().toISOString(), avancement: [] });
       sauver(etats);
-      if (objet) return { id: demande.id, type: 'objet', build, objet: apportes.get(demande.id) || { texte: null, image: null } };
+      if (sorte === 'lecture') return { id: demande.id, type: 'perso', build };
+      if (sorte === 'mieux') return { id: demande.id, type: 'mieux', build, piece: PIECES[demande.place], budget: demande.budget };
+      if (sorte === 'objet') return { id: demande.id, type: 'objet', build, objet: apportes.get(demande.id) || { texte: null, image: null } };
       const { or, ...monnaie } = demande.budget;
       return {
         id: demande.id, build,
@@ -254,28 +322,36 @@ export function creerEtat({ lire, sauver, maintenant }) {
       };
     },
     avancer({ id, texte }) {
-      const e = objetEnCours(id) || enCours(id)?.[1];
-      if (!e) return false;
-      e.demande.avancement = [...e.demande.avancement, String(texte).slice(0, 200)].slice(-LIGNES_MAX);
+      const [sorte, a] = aparte(id) || [];
+      const d = sorte ? a[sorte].demande : enCours(id)?.[1].demande;
+      if (!d) return false;
+      d.avancement = [...d.avancement, String(texte).slice(0, 200)].slice(-LIGNES_MAX);
       sauver(etats);
       return true;
     },
     // `essayer` rend l'écran avant de garder : un résultat que la page ne sait pas afficher est refusé.
     rendre({ id, resultat: r }, essayer) {
-      const o = objetEnCours(id);
-      if (o) {
-        const suite = { demande: null, id, resultat: r, recu_le: maintenant().toISOString(), mis: false };
-        essayer({ ...structuredClone(NEUF), objet: suite });
+      const recu_le = maintenant().toISOString();
+      const [sorte, a] = aparte(id) || [];
+      if (sorte) {
+        const { place, texte } = a[sorte].demande;
+        const suite = {
+          objet: () => ({ ...a, ...relier(a, r), objet: { demande: null, id, resultat: r, recu_le, mis: false } }),
+          mieux: () => ({ ...a, ...relier(a, r), mieux: { demande: null, resultats: { ...a.mieux.resultats, [place]: { id, resultat: r, recu_le, avec: texte } } } }),
+          lecture: () => relu(a, r),
+        }[sorte]();
+        essayer(sorte === 'objet' ? { ...structuredClone(NEUF), objet: suite.objet } : suite);
         apportes.delete(id);
-        Object.assign(o, suite);
+        Object.assign(a, suite);
         sauver(etats);
         return true;
       }
       const [, e] = enCours(id) || [];
       if (!e) return false;
       const suite = r?.etat === 'ok'
-        ? { ...e, demande: null, erreur: null, resultat: r, resultat_id: id, faits: [], poses: [], payes: {}, change: null, recu_le: maintenant().toISOString(), seule: Boolean(e.demande.seule) }
+        ? { ...e, demande: null, erreur: null, resultat: r, resultat_id: id, faits: [], poses: [], payes: {}, change: null, recu_le, seule: Boolean(e.demande.seule) }
         : { ...e, demande: null, erreur: { code: String(r?.erreur?.code || 'calcul'), texte: String(r?.erreur?.texte || '') } };
+      Object.assign(suite, relier(e, r));
       essayer(suite);
       Object.assign(e, suite);
       sauver(etats);

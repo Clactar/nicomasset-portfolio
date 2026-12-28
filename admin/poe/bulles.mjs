@@ -4,7 +4,7 @@
 // il se change là-bas. Les fiches, le glossaire et les cadres du jeu sont privés : Jarvis les envoie (PUT /admin/api/poe/bulles),
 // ils vivent sur le volume et la page les charge une fois, après s'être affichée.
 //
-// Un écran pose `data-i="clé"` partout où une fiche est possible : o: pièce portée, e: achat conseillé, x: objet trouvé, g: gemme, t: talent,
+// Un écran pose `data-i="clé"` partout où une fiche est possible : o: pièce portée, e: achat conseillé, x: objet trouvé, v: annonce de « Chercher mieux », g: gemme, t: talent,
 // r: rune, c: charme, m: monnaie, k: mot du glossaire. `lier` passe derrière : il retire les clés sans fiche et relie les noms du jeu cités dans les phrases.
 
 import crypto from 'node:crypto';
@@ -30,7 +30,7 @@ function ficheDe(p, objets) {
   const dites = new Set(f.b.flat().map(([, t]) => nu(t)));
   return (p.lignes || []).every((l) => dites.has(l)) ? f : null;
 }
-export function siennes({ r, objet: trouve }, { objets }) {
+export function siennes({ r, objet: trouve, mieux }, { objets }) {
   const f = {};
   const noms = new Map();
   for (const [place, p] of Object.entries(r?.pieces || {})) {
@@ -38,6 +38,7 @@ export function siennes({ r, objet: trouve }, { objets }) {
     if (p.nom) noms.set(p.nom, `o:${place}`);
   }
   for (const x of r?.etapes || []) f[`e:${x.id || `e${x.rang}`}`] = x.fiche;
+  for (const [place, { resultat: m }] of Object.entries(mieux?.resultats || {})) [...(m.mieux || []), ...(m.reste || [])].forEach((x, i) => { f[`v:${place}:${i}`] = x.fiche; });
   const o = trouve?.resultat;
   if (o?.objet) f['x:trouve'] = o.objet.fiche;
   if (o?.le_tien) f['x:tien'] = ficheDe(o.le_tien, objets);
