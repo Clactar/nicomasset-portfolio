@@ -130,9 +130,9 @@ body{margin:0}
 /* Talents */
 .talents>li{display:grid;grid-template-columns:110px 1fr auto;gap:4px 16px;padding:12px 14px;border-top:1px solid var(--trait);align-items:baseline}.talents>li>div>b{font:560 20px/1.2 Archivo;display:block}.talents>li span{color:var(--magique)}.talents em{font-style:normal;color:var(--gris)}.talents .un{background:var(--haut);border-radius:7px;border:0;padding:18px 14px}.talents .un em{color:var(--texte);font-weight:620}.talents .un+li{border:0}.talents .pris{opacity:.55}.talents .pris em{color:var(--plus)}
 
-/* Huit onglets : le guide farming garde la place de son sous-titre, les autres se partagent le reste. */
-.ecran .qs a[href$="/farming"]{min-width:max-content}
-@container f (max-width:1060px){.ecran .qs a{padding:5px 6px}.qs b{font-size:14.5px}.qs small{font-size:13px}}
+/* Huit onglets : le guide farming a une place fixe, tenue par « Toutes les mécaniques ». Plus long, son sous-titre se coupe : il ne serre pas les autres. */
+.ecran .qs a[href$="/farming"]{min-width:158px}
+@container f (max-width:1060px){.ecran .qs a{padding:5px 6px}.ecran .qs a[href$="/farming"]{min-width:136px}.qs b{font-size:14.5px}.qs small{font-size:13px}}
 
 /* Fenêtre étroite et iPhone : la réponse, puis l'équipement ; les questions sous le pouce */
 @container f (max-width:900px){
