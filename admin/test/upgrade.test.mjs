@@ -93,7 +93,7 @@ test('l’espace s’ouvre sur « Acheter » du build joué ; un build qui ne sa
 test('une demande : prise une fois, suivie ligne à ligne, un second appui ne lance rien', async () => {
   assert.equal((await mac('prendre')).demande, null);
   assert.equal((await appel(PAGE, { corps: 'divine=2%2C5&chaos=&exalte=abc&or=' })).entetes.get('location'), PAGE);
-  await appel(PAGE, { corps: 'divine=9' });
+  await appel(PAGE, { corps: 'divine=2%2C5' });
   const { demande } = await mac('prendre');
   assert.deepEqual([demande.build, demande.budget, demande.ecartes], ['warp', { divine: 2.5, chaos: 0, exalte: 0 }, []], 'or vide : aucune limite n’est envoyée');
   assert.equal((await mac('prendre')).demande, null, 'une demande prise ne se reprend pas');
@@ -179,15 +179,62 @@ test('écrire sa monnaie ne lance rien : la liste propose de se refaire ; le mê
   await calculer('divine=2');
   let vue = await geste({ geste: 'bourse', divine: '1', chaos: '', exalte: '', or: '' });
   assert.equal(vue.attend, 0);
-  assert.match(vue.html, /Ta monnaie a changé[\s\S]*Refaire la liste/);
+  assert.match(vue.html, /Ton budget a changé[\s\S]*Refaire la liste/);
   vue = await geste({ geste: 'bourse', divine: '2', chaos: '', exalte: '', or: '' });
-  assert.doesNotMatch(vue.html, /Ta monnaie a changé/);
+  assert.doesNotMatch(vue.html, /Ton budget a changé/);
   const cher = resultat({ cours: { divine: 320, chaos: 10 } });
   cher.etapes[1] = { ...cher.etapes[1], or: 5000 };
   await calculer('divine=2', cher);
   assert.match((await geste({ geste: 'bourse', divine: '', chaos: '', exalte: '4', or: '' })).html, /Ta monnaie s’arrête ici : il manque 6 exaltés/);
   assert.match((await geste({ geste: 'bourse', divine: '2', chaos: '', exalte: '', or: '3000' })).html, /Ton or s’arrête ici : il manque 2 000 d’or/);
   assert.equal((await calculer('divine=1&or=0')).budget.or, 1, 'zéro d’or n’est pas « sans limite »');
+});
+
+test('son budget changé pendant un calcul : gardé, annoncé, et la liste rendue propose de se refaire', async () => {
+  const ecrire = (divine, or = '') => geste({ geste: 'bourse', divine, chaos: '', exalte: '', or });
+  await calculer('divine=2');
+  await appel(PAGE, { corps: 'divine=2' });
+  // Pas encore prise par le Mac : elle part avec le nouveau montant, rien à refaire.
+  assert.match((await ecrire('3')).html, /Avec 3 divines/);
+  const { demande } = await mac('prendre');
+  assert.equal(demande.budget.divine, 3);
+  assert.doesNotMatch((await etat()).html, /nouveau budget est gardé/);
+  // Prise : le calcul finit avec l'ancien, l'écran le dit.
+  let vue = await ecrire('12', '');
+  assert.deepEqual(bourse(vue.html), ['12', '', '', '']);
+  assert.match(vue.html, /Avec 3 divines[\s\S]*Ton nouveau budget est gardé : 12 divines/);
+  assert.doesNotMatch(vue.html, /<input[^>]*disabled/);
+  assert.doesNotMatch((await ecrire('3')).html, /nouveau budget est gardé/, 'revenu au montant du calcul');
+  // Un appui sur « Relire » d'une page en retard : le montant compte, aucun second calcul.
+  await appel(PAGE, { corps: 'divine=12' });
+  assert.equal((await mac('prendre')).demande, null);
+  await mac('resultat', { id: demande.id, resultat: resultat() });
+  vue = await etat();
+  assert.deepEqual(bourse(vue.html), ['12', '', '', '']);
+  assert.match(vue.html, /Ton budget a changé[\s\S]*Refaire la liste/);
+  assert.doesNotMatch((await ecrire('3')).html, /Ton budget a changé/);
+  await ecrire('12');
+  assert.equal((await calculer('divine=12')).budget.divine, 12);
+  assert.doesNotMatch((await etat()).html, /Ton budget a changé/);
+});
+
+test('rien à acheter, ou tout acheté : son budget se change dans l’écran, avec le bouton qui refait la liste', async () => {
+  const champs = (html) => html.slice(html.indexOf('<main')).match(/data-bourse[\s\S]*?<\/form>/)?.[0] || '';
+  await calculer('divine=0,28', resultat({ etapes: [], budget: { exaltes: 94, texte: '0,28 divine' } }));
+  let vue = await etat();
+  assert.match(vue.html, /Mon budget/);
+  assert.match(vue.html, /Garde ta monnaie[\s\S]*Avec 0,28 divine/);
+  assert.deepEqual(bourse(champs(vue.html)), ['0,28', '', '', '']);
+  assert.match(champs(vue.html), /type="submit"[^>]*>Refaire la liste/);
+  vue = await geste({ geste: 'bourse', divine: '12', chaos: '', exalte: '', or: '' });
+  assert.match(vue.html, /<h2>Ton budget a changé<\/h2><p>Avec 0,28 divine/, 'l’ancien résultat ne se dit jamais du nouveau montant');
+  assert.doesNotMatch(vue.html, /La liste date d’avant/, 'dit une seule fois');
+  await calculer('divine=12');
+  for (const pas of ['talents', 'gemme', 'baton-1']) await geste({ geste: 'fait', pas, fait: '1' });
+  vue = await etat();
+  assert.match(vue.html, /Tes achats sont faits/);
+  assert.match(champs(vue.html), /Relire mon perso/);
+  assert.doesNotMatch((await geste({ geste: 'bourse', divine: '20' })).html, /La liste date d’avant/);
 });
 
 test('une rune à poser : l’achat n’est fini qu’une fois la rune posée', async () => {
@@ -633,7 +680,7 @@ test('le site en pause dit combien de temps, l’accès perdu dit quoi faire ; s
 test('sans monnaie, ou pendant que la liste se calcule, le bouton attend ; Mac éteint, l’écran le dit', async () => {
   await calculer('divine=0', avecPieces());
   assert.equal((await appel(MIEUX, { corps: 'place=corps' })).statut, 400);
-  assert.match((await etat('?vue=mieux&piece=corps')).html, /Écris d’abord ta monnaie[\s\S]*data-mieux="corps" disabled/);
+  assert.match((await etat('?vue=mieux&piece=corps')).html, /Écris d’abord ton budget[\s\S]*data-mieux="corps" disabled/);
   await appel(PAGE, { corps: 'divine=2' });
   await appel(MIEUX, { corps: 'place=corps' });
   const { demande } = await mac('prendre');

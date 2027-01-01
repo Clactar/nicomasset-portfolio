@@ -34,7 +34,8 @@ body{margin:0}
 .pourquoi{background:var(--creux);border-radius:6px;padding:14px 16px;max-width:66ch}
 .coupure{background:var(--attention);color:var(--encre);font-weight:600;border-radius:4px;padding:8px 14px;margin:4px 0}
 .bourse-form{display:grid;gap:14px}.bourse{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.champ{display:inline-flex;align-items:center;gap:6px;color:var(--gris);background:var(--creux);border-radius:5px;padding:0 10px 0 8px;min-height:44px}
+.champ{display:inline-flex;align-items:center;gap:6px;color:var(--gris);background:var(--creux);border-radius:5px;padding:0 10px 0 8px;min-height:44px;box-shadow:inset 0 0 0 1px #7a828c;cursor:text}.champ:hover{box-shadow:inset 0 0 0 1px var(--texte)}
+.bourse .nom{color:var(--texte);font-weight:620;margin-right:4px;white-space:nowrap}.budget{display:grid;gap:8px}.attente .garde{padding:10px 14px;border-left:3px solid var(--attention);background:var(--plan);font-size:16px}
 .champ img{width:24px;height:24px}.ecran .champ input{width:calc(var(--l,3)*1ch);border:0;background:none;padding:0;font-weight:660;color:var(--texte);text-align:right;min-height:40px}
 .ecran .champ input:focus-visible{outline:0}.champ:focus-within{box-shadow:inset 0 0 0 2px var(--plein)}
 .etat{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--gris);font-size:15px;min-height:44px}
@@ -139,7 +140,7 @@ body{margin:0}
   .ecran :is(h1,h2),h2{font-size:22px}.prix.grand{font-size:22px}.prix.grand img{width:32px;height:32px}.ecran .gros{font-size:21px}
   .A{height:auto;min-height:100%}
   .qs{order:9;position:sticky;bottom:0;z-index:5;padding:5px 4px 6px;gap:1px;box-shadow:0 -1px 0 var(--trait)}.qs .long,.qs small{display:none}.qs svg,.qs .court{display:block}.ecran .qs a[href]{min-width:0;justify-items:center;gap:2px;padding:5px 0;min-height:52px;background:none;color:var(--gris)}.ecran .qs .actif{background:var(--haut);color:var(--texte)}.qs b.court{font-size:13px;font-weight:560}.pastille{right:12px;top:5px}
-  .A-h{flex-wrap:wrap;gap:4px 8px;padding:6px 12px 7px}.ecran .persos a{padding:3px 10px}.A-h .lu{margin:0 0 0 auto;gap:8px;font-size:15px}.lu span{display:none}.bourse{flex:1 0 100%;gap:4px;flex-wrap:nowrap}.A:not(.e-acheter,.e-piece,.e-mieux) .A-h .bourse{display:none}.champ{padding:0 7px 0 5px;gap:4px}.champ span{font-size:14px}.champ img+input+span{display:none}.attente .bourse{flex:none}
+  .A-h{flex-wrap:wrap;gap:4px 8px;padding:6px 12px 7px}.ecran .persos a{padding:3px 10px}.A-h .lu{margin:0 0 0 auto;gap:8px;font-size:15px}.lu span{display:none}.bourse{flex:1 0 100%;gap:4px}.A:not(.e-acheter,.e-piece,.e-mieux) .A-h .bourse{display:none}.champ{padding:0 7px 0 5px;gap:4px}.champ span{font-size:14px}.champ img+input+span{display:none}.attente .bourse{flex:none}
   .A-corps{display:flex;flex-direction:column}.A-d{order:0;flex:1 0 auto}.A-g{order:1}.A-g.loin{display:none}
   .A-g{padding:12px;gap:7px;overflow:visible}.A-g>.poupee{grid-template-rows:74px 58px 58px 74px;gap:5px;max-height:none;min-height:0;flex:none}.A-g .case>img{max-height:88%}.A-g .prix.mini img{width:16px;height:16px}.A-g .rang{min-width:22px;height:22px;font-size:14px}
   .A-hors{gap:5px}.ecran .hors{min-height:54px;padding:5px 8px 5px 5px}.h-i{width:36px}.h-i img{width:34px}

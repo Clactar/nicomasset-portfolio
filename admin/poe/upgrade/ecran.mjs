@@ -182,7 +182,7 @@ function ecartees(c) {
 
 // ---------- les bandes : la liste est là, mais quelque chose cloche
 const bande = (texte, geste) => `<div class="etat attention" role="status"><p>${texte}</p>${geste}</div>`;
-const CHANGE = { perso: 'Ton perso a changé. La liste date d’avant.', relie: 'Ton perso est de nouveau relié. La liste date d’avant.', bourse: 'Ta monnaie a changé. La liste date d’avant.', remis: 'Tu as remis un achat dans ta liste. Elle date d’avant.' };
+const CHANGE = { perso: 'Ton perso a changé. La liste date d’avant.', relie: 'Ton perso est de nouveau relié. La liste date d’avant.', bourse: 'Ton budget a changé. La liste date d’avant.', remis: 'Tu as remis un achat dans ta liste. Elle date d’avant.' };
 // Le reste de l'écran tient toujours : seule la lecture de son perso attend.
 const bandeAcces = (c) => (c.lecture.acces ? bande(`${ARRETS.acces[0]}. ${ARRETS.acces[1]}`, '') : '');
 const bandeChange = (c) => (c.change ? bande(CHANGE[c.change.quoi], relire('Refaire la liste', 'texte')) : '');
@@ -218,12 +218,25 @@ function toast(c) {
 }
 const change = (c) => `<details class="change" id="change"><summary class="lien">Ce que ça change</summary>${avantApres(c.r)}${plusTard(c)}</details>`;
 
+// Son budget dans l'écran, avec le bouton qui refait la liste : là où elle s'arrête, il dit ce qu'il a vraiment.
+const refaire = (c, texte, gestes) => `<div class="budget"><h3>${texte}</h3>${bourse(c, `<div class="actes">${gestes}</div>`)}</div>`;
+const envoi = (texte) => `<button type="submit" class="plein">${texte}</button>`;
+function rienAcheter(c) {
+  const avec = e(c.r.budget?.texte || 'ce que tu avais');
+  const [titre, texte] = c.change?.quoi === 'bourse'
+    ? ['Ton budget a changé', `Avec ${avec}, rien ne valait son prix. Refais la liste avec ce que tu as maintenant.`]
+    : ['Garde ta monnaie', `Avec ${avec}, aucun objet en vente n’améliore assez ton perso pour valoir son prix.`];
+  return `<section class="attente"><h2>${titre}</h2><p>${texte}</p>${refaire(c, 'Combien as-tu maintenant ?', `${envoi('Refaire la liste')}${farmer(c, 'second')}`)}</section>`;
+}
+
 function duJour(c) {
   const x = c.suivante;
   const pied = `${ecartees(c)}${demander(c, 'acheter')}`;
-  if (!c.r.etapes.length) return `${bandes(c)}${toast(c)}${pointLibre(c)}<section class="attente"><h2>Garde ta monnaie</h2><p>Avec ${e(monnaieTexte(c.budget) || 'ce que tu as')}, aucun objet en vente n’améliore assez ton perso pour valoir son prix.</p><div class="actes">${farmer(c, 'plein')}${relire('Relire les prix', 'second')}</div></section>${savoir(c)}${prochainPoint(c)}${plusTard(c)}${pied}`;
+  // Le budget et son bouton sont déjà dans l'écran : pas de bande pour redire qu'il a changé.
+  const bandesSans = bandes(c.change?.quoi === 'bourse' ? { ...c, change: null } : c);
+  if (!c.r.etapes.length) return `${bandesSans}${toast(c)}${pointLibre(c)}${rienAcheter(c)}${savoir(c)}${prochainPoint(c)}${plusTard(c)}${pied}`;
   if (!c.liste.length) return `${bandes(c)}${toast(c)}${pointLibre(c)}<section class="attente"><h2>Ta liste est vide</h2><p>Tu as écarté tout ce que je te proposais. Refais la liste : je cherche autre chose.</p><div class="actes">${relire('Refaire la liste', 'plein')}</div></section>${pied}`;
-  if (!x) return `${bandes(c)}${toast(c)}${pointLibre(c)}<section class="attente"><h2>Tes achats sont faits</h2><p>Relis ton perso : je vérifie ce que tu portes et je refais la liste.${c.r.ensuite ? ` Ensuite viendra ${e(c.r.ensuite.titre)}, ${e(c.r.ensuite.prix?.texte ?? c.r.ensuite.prix)}.` : ''}</p><div class="actes">${relire('Relire mon perso', 'plein')}${farmer(c, 'second')}</div></section>${liste(c)}${change(c)}${savoir(c)}${pied}`;
+  if (!x) return `${bandesSans}${toast(c)}${pointLibre(c)}<section class="attente"><h2>Tes achats sont faits</h2><p>Relis ton perso : je vérifie ce que tu portes et je refais la liste.${c.r.ensuite ? ` Ensuite viendra ${e(c.r.ensuite.titre)}, ${e(c.r.ensuite.prix?.texte ?? c.r.ensuite.prix)}.` : ''}</p>${refaire(c, 'Il te reste', `${envoi('Relire mon perso')}${farmer(c, 'second')}`)}</section>${liste(c)}${change(c)}${savoir(c)}${pied}`;
   return `${bandes(c)}${toast(c)}${pointLibre(c)}${carte(c, x)}${prochainPoint(c)}${liste(c, x)}<p class="bilan pied">${bilan(c)}</p>${change(c)}${savoir(c)}${pied}`;
 }
 
@@ -245,7 +258,7 @@ function panne(c) {
 }
 function enCours(c) {
   const dites = c.demande.avancement?.length ? c.demande.avancement : ['J’attends le Mac'];
-  return `<section class="attente"><h2>Je ${c.r ? 'refais' : 'fais'} ta liste</h2><p>Avec ${e(c.demande.texte)}. Compte environ une minute. Tu peux retourner jouer : elle s’affiche toute seule, et le titre de la fenêtre dira « Prêt ».</p><ol aria-live="polite">${dites.map((t, i) => `<li class="${i < dites.length - 1 ? 'fait' : 'encours'}">${e(t)}</li>`).join('')}</ol></section>${c.r ? avant(c, 'En attendant, ta liste') : ''}`;
+  return `<section class="attente"><h2>Je ${c.r ? 'refais' : 'fais'} ta liste</h2><p>Avec ${e(c.demande.texte)}. Compte environ une minute. Tu peux retourner jouer : elle s’affiche toute seule, et le titre de la fenêtre dira « Prêt ».</p>${c.change?.quoi === 'bourse' ? `<p class="garde" role="status"><b>Ton nouveau budget est gardé${monnaieTexte(c.budget) ? ` : ${e(monnaieTexte(c.budget))}` : ''}.</b> Ce calcul finit avec l’ancien. Ensuite, un appui sur « Refaire la liste » la refait avec le nouveau.</p>` : ''}<ol aria-live="polite">${dites.map((t, i) => `<li class="${i < dites.length - 1 ? 'fait' : 'encours'}">${e(t)}</li>`).join('')}</ol></section>${c.r ? avant(c, 'En attendant, ta liste') : ''}`;
 }
 const jamais = (c) => `<section class="attente"><h2>Combien as-tu ?</h2><p>Écris ta monnaie. Je lis ton équipement, tes talents et tes gemmes, puis je te rends la liste à acheter, dans l’ordre.</p>${bourse(c, `<div class="actes"><button class="plein" type="submit">Faire ma liste</button></div>`)}<p class="bilan">Sans monnaie, tu auras quand même tes prochains points de talent. L’or est facultatif : vide, je ne compte pas de limite.</p></section>`;
 
@@ -339,9 +352,8 @@ ${gratuits.length ? `<section class="A-prochain sans-img"><div class="A-dire"><h
 const saisi = (n) => dec(n, 2);
 const nombre = (v) => Number(v.replace(/\s/g, '').replace(',', '.')) || 0;
 export function bourse(c, dessous = '') {
-  const fige = c.demande ? ' disabled' : '';
-  const champ = (k, v, nom, icone, vide = '0', un = nom, monnaie = '') => `<label class="champ">${icone ? img(icone).replace('<img', `<img${sur(monnaie && `m:${monnaie}`)}`) : ''}<input name="${k}" inputmode="decimal" autocomplete="off" maxlength="9" value="${e(v)}" placeholder="${vide}" style="--l:${Math.max(1.4, v.length + 0.4)}" aria-label="${nom}"${fige}><span data-un="${un}" data-des="${nom}">${nombre(v) < 2 ? un : nom}</span></label>`;
-  return `<form class="bourse-form" method="post" action="${c.adresse}" data-bourse><div class="bourse" role="group" aria-label="Ma monnaie">${MONNAIES.map(([k, un, nom, ic]) => champ(k, c.budget[k] ? saisi(c.budget[k]) : '', nom, c.icones?.[ic], '0', un, ic)).join('')}${champ('or', c.budget.or == null ? '' : nb(c.budget.or), 'd’or', null, '?')}</div>${dessous}</form>`;
+  const champ = (k, v, nom, icone, vide = '0', un = nom, monnaie = '') => `<label class="champ">${icone ? img(icone).replace('<img', `<img${sur(monnaie && `m:${monnaie}`)}`) : ''}<input name="${k}" inputmode="decimal" autocomplete="off" maxlength="9" value="${e(v)}" placeholder="${vide}" style="--l:${Math.max(1.4, v.length + 0.4)}" aria-label="${nom}"><span data-un="${un}" data-des="${nom}">${nombre(v) < 2 ? un : nom}</span></label>`;
+  return `<form class="bourse-form" method="post" action="${c.adresse}" data-bourse><div class="bourse" role="group" aria-label="Mon budget">${dessous ? '' : '<b class="nom">Mon budget</b>'}${MONNAIES.map(([k, un, nom, ic]) => champ(k, c.budget[k] ? saisi(c.budget[k]) : '', nom, c.icones?.[ic], '0', un, ic)).join('')}${champ('or', c.budget.or == null ? '' : nb(c.budget.or), 'd’or', null, '?')}</div>${dessous}</form>`;
 }
 
 // ---------- l'écran demandé : { ecran: 'acheter' | 'piece' | 'talents', place, achat }
