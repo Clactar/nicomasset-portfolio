@@ -304,6 +304,36 @@ test('Farmer : la réponse de chaque but, un but absent ne se propose pas, un vi
   assert.match((await etat('?vue=talents')).html, /but=ascendance[\s\S]*Deux points\.[\s\S]*Où prendre ces points/);
 });
 
+test('Guide farming : sans page, aucun onglet ; arrivée, elle a le sien après « Farmer », dans un cadre ; retirée, elle disparaît', async () => {
+  const api = async (chemin, corps) => (await appel(`/admin/api/poe${chemin}`, { methode: 'PUT', session: false, jeton: true, corps })).statut;
+  const avec = JSON.stringify({ ...ESPACE, farming: { titre: 'Guide farming', resume: 'Toutes <les> mécaniques', maj: '2027-01-01' } });
+  const page = '<!doctype html><html><body><h2 id="ritual">SECRET</h2></body></html>';
+  await calculer('divine=2', complet({ farm: { divines: but('des divines', { guide: 'ritual' }), or: but('de l’or') } }));
+  assert.doesNotMatch((await etat('?vue=farmer')).html, /farming/, 'pas encore de page : ni onglet, ni lien');
+  assert.equal((await appel('/admin/poe/farming')).statut, 404);
+  assert.equal(await api('/espace', avec), 409, 'l’onglet n’arrive pas avant sa page');
+  assert.equal(await api('/guide/guide-farming', page), 200);
+  assert.equal(await api('/espace', avec), 200);
+
+  const { html } = await etat('?vue=farmer');
+  assert.deepEqual([...html.matchAll(/aria-label="([^"]+)"><svg/g)].map((x) => x[1]), ['Acheter', 'Farmer', 'Guide farming', 'Je meurs', 'Objet trouvé', 'Crafter', 'Créer un build', 'Mes builds']);
+  assert.match(html, /Toutes &lt;les&gt; mécaniques/);
+  assert.match(html, /href="\/admin\/poe\/farming#ritual"[^>]*>Comprendre cette mécanique</);
+  assert.doesNotMatch((await etat('?vue=farmer&but=or')).html, /Comprendre cette mécanique/, 'sans ancre connue, pas de lien');
+  const r = await appel('/admin/poe/farming');
+  assert.match(r.texte, /<title>Guide farming<\/title>/);
+  assert.match(r.texte, /href="\/admin\/poe\/farming" data-vue class="actif" aria-current="page"/);
+  assert.match(r.texte, /<iframe src="\/admin\/poe\/g\/guide-farming"/);
+  const g = await appel('/admin/poe/g/guide-farming');
+  assert.equal(g.texte, page);
+  assert.match(g.entetes.get('content-security-policy'), /connect-src 'none'; form-action 'none'; frame-ancestors 'self'/);
+  assert.equal((await appel('/admin/poe/farming', { session: false })).entetes.get('location'), '/admin/connexion?vers=/admin/poe/farming');
+
+  assert.equal(await api('/espace', JSON.stringify(ESPACE)), 200);
+  assert.deepEqual(JSON.parse((await appel('/admin/api/poe', { session: false, jeton: true })).texte).guides, {});
+  assert.doesNotMatch((await etat('?vue=farmer')).html, /farming/);
+});
+
 test('Je meurs : la réparation est l’achat de la liste ; fait ou refusé, on n’y renvoie plus ; sans réparation, pas de bouton', async () => {
   await calculer('divine=2', complet());
   let { html } = await etat('?vue=meurs');

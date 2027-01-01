@@ -102,8 +102,8 @@ body{margin:0}
 .calme-p{display:grid;gap:8px}
 
 /* La barre des questions : ce qui n'est pas une pièce */
-.qs{display:grid;grid-template-columns:repeat(7,1fr);background:var(--creux);padding:0 14px 8px;gap:4px;flex:none}
-.ecran .qs a{position:relative;display:grid;align-content:center;min-height:54px;padding:5px 12px;border-radius:5px;background:var(--banc);min-width:0}.ecran .qs a:hover{background:#2c3035}
+.qs{display:flex;background:var(--creux);padding:0 14px 8px;gap:4px;flex:none}
+.ecran .qs a{position:relative;flex:1 1 0;display:grid;align-content:center;min-height:54px;padding:5px 10px;border-radius:5px;background:var(--banc);min-width:0}.ecran .qs a:not(.actif):hover{background:#2c3035}
 .ecran .qs .actif{background:var(--plein);color:var(--encre)}.qs svg,.qs .court{display:none}.qs b{font-weight:640;font-size:17px;line-height:1.2}.qs small{font-size:14.5px;line-height:1.25;color:var(--gris);white-space:nowrap}.qs .actif small{color:#41464d}
 .qs svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .pastille{position:absolute;right:8px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--plus)}
@@ -130,11 +130,15 @@ body{margin:0}
 /* Talents */
 .talents>li{display:grid;grid-template-columns:110px 1fr auto;gap:4px 16px;padding:12px 14px;border-top:1px solid var(--trait);align-items:baseline}.talents>li>div>b{font:560 20px/1.2 Archivo;display:block}.talents>li span{color:var(--magique)}.talents em{font-style:normal;color:var(--gris)}.talents .un{background:var(--haut);border-radius:7px;border:0;padding:18px 14px}.talents .un em{color:var(--texte);font-weight:620}.talents .un+li{border:0}.talents .pris{opacity:.55}.talents .pris em{color:var(--plus)}
 
+/* Huit onglets : le guide farming garde la place de son sous-titre, les autres se partagent le reste. */
+.ecran .qs a[href$="/farming"]{min-width:max-content}
+@container f (max-width:1060px){.ecran .qs a{padding:5px 6px}.qs b{font-size:14.5px}.qs small{font-size:13px}}
+
 /* Fenêtre étroite et iPhone : la réponse, puis l'équipement ; les questions sous le pouce */
 @container f (max-width:900px){
   .ecran :is(h1,h2),h2{font-size:22px}.prix.grand{font-size:22px}.prix.grand img{width:32px;height:32px}.ecran .gros{font-size:21px}
   .A{height:auto;min-height:100%}
-  .qs{order:9;position:sticky;bottom:0;z-index:5;padding:5px 4px 6px;gap:1px;box-shadow:0 -1px 0 var(--trait)}.qs .long,.qs small{display:none}.qs svg,.qs .court{display:block}.ecran .qs a{justify-items:center;gap:2px;padding:5px 0;min-height:52px;background:none;color:var(--gris)}.ecran .qs .actif{background:var(--haut);color:var(--texte)}.qs b.court{font-size:13px;font-weight:560}.pastille{right:12px;top:5px}
+  .qs{order:9;position:sticky;bottom:0;z-index:5;padding:5px 4px 6px;gap:1px;box-shadow:0 -1px 0 var(--trait)}.qs .long,.qs small{display:none}.qs svg,.qs .court{display:block}.ecran .qs a[href]{min-width:0;justify-items:center;gap:2px;padding:5px 0;min-height:52px;background:none;color:var(--gris)}.ecran .qs .actif{background:var(--haut);color:var(--texte)}.qs b.court{font-size:13px;font-weight:560}.pastille{right:12px;top:5px}
   .A-h{flex-wrap:wrap;gap:4px 8px;padding:6px 12px 7px}.ecran .persos a{padding:3px 10px}.A-h .lu{margin:0 0 0 auto;gap:8px;font-size:15px}.lu span{display:none}.bourse{flex:1 0 100%;gap:4px;flex-wrap:nowrap}.A:not(.e-acheter,.e-piece,.e-mieux) .A-h .bourse{display:none}.champ{padding:0 7px 0 5px;gap:4px}.champ span{font-size:14px}.champ img+input+span{display:none}.attente .bourse{flex:none}
   .A-corps{display:flex;flex-direction:column}.A-d{order:0;flex:1 0 auto}.A-g{order:1}.A-g.loin{display:none}
   .A-g{padding:12px;gap:7px;overflow:visible}.A-g>.poupee{grid-template-rows:74px 58px 58px 74px;gap:5px;max-height:none;min-height:0;flex:none}.A-g .case>img{max-height:88%}.A-g .prix.mini img{width:16px;height:16px}.A-g .rang{min-width:22px;height:22px;font-size:14px}
@@ -225,7 +229,7 @@ body{margin:0}
   .builds:not(.ouvert) .A-d{display:none}.builds.ouvert .A-g{display:none}.ecran .builds .retourb{display:flex;align-self:flex-start;color:var(--texte);margin-bottom:-8px}.builds .A-g{flex:1;background:var(--banc)}
   .ecran .bl.defaut{background:var(--creux);box-shadow:none}.bl.defaut small{color:var(--gris)}
   .ecran .deuxb.cote{grid-template-columns:1fr 1fr;gap:12px;font-size:15px}.ecran .deuxb.cote h3{font-size:16px;min-height:2.5em}
-  .ecran .A.e-guide{height:100dvh}
+  .ecran .A:is(.e-guide,.e-farming){height:100dvh}
 }
 
 /* Les infobulles (bulles/, repris du guide). Leur cadre vit hors de l'écran : il lui faut la remise à zéro que l'écran se donne. */

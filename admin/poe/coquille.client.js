@@ -67,6 +67,8 @@ function poser(d, ailleurs) {
   prevoir();
   chargerBulles();
 }
+// /admin/poe/farming#ritual : l'ancre est pour la page du cadre.
+const ancrer = () => { const f = z.querySelector('.e-farming iframe'); if (f && location.hash) f.contentWindow.location.replace(f.getAttribute('src') + location.hash); };
 // Une réponse partie avant un geste plus récent est écartée. Session perdue ou version changée : la page se recharge.
 async function demander(url, options = {}, ailleurs = false) {
   const n = ++tour;
@@ -140,7 +142,7 @@ async function aller(url) {
   try {
     await garder();
     const pris = await demander(url, {}, true);
-    if (pris) { history.pushState({}, '', url); z.querySelector('.A-d')?.focus({ preventScroll: true }); }
+    if (pris) { history.pushState({}, '', url); ancrer(); z.querySelector('.A-d')?.focus({ preventScroll: true }); }
   } catch { location.href = url; }
   suivre();
 }
@@ -194,12 +196,13 @@ document.addEventListener('paste', (ev) => {
   essayer(f.querySelector('button'), () => (fichier ? capture(fichier) : lireObjet({ texte })));
 });
 addEventListener('popstate', async (ev) => {
-  try { await demander(ici(), {}, true); remettre(ev.state?.y || []); } catch { location.reload(); }
+  try { await demander(ici(), {}, true); ancrer(); remettre(ev.state?.y || []); } catch { location.reload(); }
   suivre();
 });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { relire(); relirePerso(); } });
 addEventListener('focus', relirePerso);
 addEventListener('pageshow', (ev) => { if (ev.persisted) relire(); });
+ancrer();
 suivre();
 prevoir();
 relirePerso();
