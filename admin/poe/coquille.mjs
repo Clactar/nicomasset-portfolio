@@ -1,11 +1,11 @@
-// La fenêtre : le perso et la bourse en haut, les sept questions, puis l'écran. Et le script, qui ne fabrique rien :
+// La fenêtre : le perso et la bourse en haut, les questions, puis l'écran. Et le script, qui ne fabrique rien :
 // il échange l'écran que le serveur a rendu, sans recharger la page.
 
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { AUCUNE, lier, siennes } from './bulles.mjs';
 import { e, quand, typo, vers } from './commun.mjs';
-import { guide, mesBuilds, reponses, resumeBuilds, titreBuilds } from './builds.mjs';
+import { farming, guide, mesBuilds, reponses, resumeBuilds, titreBuilds } from './builds.mjs';
 import { LE, QUESTIONS, pageQuestion, question } from './demander.mjs';
 import { PIECES } from './upgrade/etat.mjs';
 import { bourse, contexte, corps, gauche, resume, titre } from './upgrade/ecran.mjs';
@@ -23,17 +23,19 @@ const ICONES = {
   acheter: '<path d="M4 7h14l-1.5 9h-11z"/><path d="M8 7a3 3 0 0 1 6 0"/>', farmer: '<path d="M4 6l5-2 4 2 5-2v12l-5 2-4-2-5 2z"/><path d="M9 4v12M13 6v12"/>',
   meurs: '<path d="M11 3a7 7 0 0 0-4 12.700V18h8v-2.300A7 7 0 0 0 11 3z"/><path d="M8.500 10v1.200M13.500 10v1.200M11 13.500v1"/>', objet: '<path d="M11 4v14M4 11h14"/>',
   crafter: '<path d="M5 17l7-7"/><path d="M10 6l3-3 6 6-3 3z"/>', creer: '<path d="M11 3l2 5.500 5.500 2-5.500 2-2 5.500-2-5.500-5.500-2 5.500-2z"/>', builds: '<path d="M4 6h14M4 11h14M4 16h14"/>',
+  farming: '<path d="M11 6c-2-1.500-4.500-2-7-2v12c2.500 0 5 .5 7 2 2-1.500 4.500-2 7-2V4c-2.500 0-5 .5-7 2z"/><path d="M11 6v12"/>',
 };
-const COURTS = { objet: 'Objet', creer: 'Créer' };
+const COURTS = { objet: 'Objet', creer: 'Créer', meurs: 'Meurs', farming: 'Guide' };
 
 const REPONSES = { farmer, meurs, objet, mieux };
 const chezLesBuilds = (c) => ['builds', 'guide'].includes(c.vue.ecran);
 
 function barre(c) {
   if (!c.build.id) return '';
-  const actif = c.vue.question ? c.vue.question.ecran.replace(/-.*/, '') : chezLesBuilds(c) ? 'builds' : c.vue.piece ? 'acheter' : Object.hasOwn(REPONSES, c.vue.ecran) ? c.vue.ecran : 'acheter';
+  const actif = c.vue.question ? c.vue.question.ecran.replace(/-.*/, '') : chezLesBuilds(c) ? 'builds' : c.vue.piece ? 'acheter' : c.vue.ecran === 'farming' || Object.hasOwn(REPONSES, c.vue.ecran) ? c.vue.ecran : 'acheter';
   const une = (cle, long, dessous, href, plus = '') => `<a href="${e(href)}" ${plus} class="${actif === cle ? 'actif' : ''}"${actif === cle ? ' aria-current="page"' : ''} aria-label="${long}"><svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true">${ICONES[cle]}</svg><b class="long">${long}</b><b class="court" aria-hidden="true">${COURTS[cle] || long.replace('Mes builds', 'Builds')}</b><small>${dessous}</small>${cle === 'builds' && reponses(c.demandes, c.maintenant).length ? '<i class="pastille"></i>' : ''}</a>`;
-  return `<nav class="qs" aria-label="Que faire">${une('acheter', 'Acheter', resume(c), c.adresse, 'data-vue')}${une('farmer', 'Farmer', resumeFarmer(c), `${c.adresse}?vue=farmer`, 'data-vue')}${une('meurs', 'Je meurs', 'Où ça coince ?', `${c.adresse}?vue=meurs`, 'data-vue')}${une('objet', 'Objet trouvé', resumeObjet(c), `${c.adresse}?vue=objet`, 'data-vue')}${Object.entries(QUESTIONS).map(([k, q]) => une(k, q.titre, 'Demande à Atlas', `${c.adresse}?question=${k}`, 'data-vue')).join('')}${une('builds', 'Mes builds', resumeBuilds(c), '/admin/poe/builds', 'data-vue')}</nav>`;
+  const f = c.espace.farming;
+  return `<nav class="qs" aria-label="Que faire">${une('acheter', 'Acheter', resume(c), c.adresse, 'data-vue')}${une('farmer', 'Farmer', resumeFarmer(c), `${c.adresse}?vue=farmer`, 'data-vue')}${f ? une('farming', e(f.titre), e(f.resume), '/admin/poe/farming', 'data-vue') : ''}${une('meurs', 'Je meurs', 'Où ça coince ?', `${c.adresse}?vue=meurs`, 'data-vue')}${une('objet', 'Objet trouvé', resumeObjet(c), `${c.adresse}?vue=objet`, 'data-vue')}${Object.entries(QUESTIONS).map(([k, q]) => une(k, q.titre, 'Demande à Atlas', `${c.adresse}?question=${k}`, 'data-vue')).join('')}${une('builds', 'Mes builds', resumeBuilds(c), '/admin/poe/builds', 'data-vue')}</nav>`;
 }
 
 function haut(c) {
@@ -53,7 +55,7 @@ function haut(c) {
 export function rendre(s) {
   const c = contexte(s);
   const q = c.vue.question;
-  const plein = { builds: mesBuilds, guide }[c.vue.ecran];
+  const plein = { builds: mesBuilds, guide, farming }[c.vue.ecran];
   const bulles = s.bulles || AUCUNE;
   const { html, fiches } = lier(typo(`<div class="A e-${q ? 'question' : c.vue.ecran}${c.r ? '' : ' e-jamais'}">${haut(c)}${barre(c)}${plein ? plein(c) : `<div class="A-corps">${gauche(c)}<main class="A-d" tabindex="-1">${q ? pageQuestion(c, q) : (REPONSES[c.vue.ecran] || corps)(c)}</main></div>`}</div>`), bulles, siennes(c, bulles));
   return { html, titre: q ? q.titre : plein ? titreBuilds(c) : c.vue.ecran === 'objet' ? titreObjet(c) : c.vue.ecran === 'mieux' ? titreMieux(c) : titre(c), attend: c.objet.demande && !c.objet.demande.muet ? 1000 : (c.mieux.demande && !c.mieux.demande.muet) || c.lecture.enCours ? 2000 : c.demande ? 3000 : 0, resultat: c.resultat_id, adresse: c.adresse, relance: c.relance || '', version: VERSION, bulles: bulles.cle, fiches };

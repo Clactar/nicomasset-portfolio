@@ -3,7 +3,7 @@
 // Ce dépôt est public : aucun build n'y vit. Tout le contenu est envoyé par Jarvis
 // (scripts/poe2-publier.py) avec le jeton de synchro et rangé sur le volume :
 //   poe/espace.json       : persos, builds, codes Path of Building, nouveautés
-//   poe/guides/<id>.html  : le guide autonome d'un build, à une adresse stable (/admin/poe/g/<id>)
+//   poe/guides/<id>.html  : le guide autonome d'un build, à une adresse stable (/admin/poe/g/<id>), et celui du farming (guide-farming)
 //   poe/upgrade.json      : l'écran « Acheter », voir upgrade/etat.mjs
 //   poe/bulles.json       : les fiches du jeu pour les infobulles, voir bulles.mjs
 //   poe/demandes.json     : ce que Nicolas demande ici ; Jarvis le relève, le confie à Atlas et l'acquitte
@@ -13,12 +13,13 @@
 //
 // /admin/poe ouvre « Acheter » pour le build joué. Ses écrans (coquille.mjs) sont des adresses ordinaires ; avec l'en-tête
 // `x-vue`, la même adresse rend l'écran seul, en JSON, et 204 si rien n'a changé. Le guide, lui, est une page à part
-// (/admin/poe/g/<id>) : dans la fenêtre du Mac il s'affiche dans un cadre, sur le site il prend toute la page.
+// (/admin/poe/g/<id>) : dans la fenêtre du Mac il s'affiche dans un cadre, sur le site il prend toute la page. Le guide farming
+// (/admin/poe/farming, `espace.farming`) est un onglet des deux côtés : toujours dans un cadre, sous la barre.
 
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { ETATS, injecterRetour, reponses } from './builds.mjs';
+import { ETATS, FARMING, injecterRetour, reponses } from './builds.mjs';
 import { lireBulles } from './bulles.mjs';
 import { creerEtat } from './upgrade/etat.mjs';
 import { lireVue, page, rendre } from './coquille.mjs';
@@ -39,8 +40,8 @@ const POLICES = new URL('./polices/', import.meta.url);
 const CSP_GUIDE =
   "default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'";
 const CSP_GUIDE_CADRE = CSP_GUIDE.replace("frame-ancestors 'none'", "frame-ancestors 'self'");
-const cspPage = (nonce, fenetre) =>
-  `default-src 'none'; ${fenetre ? "frame-src 'self'; " : ''}connect-src 'self'; img-src 'self' data:; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'; font-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'`;
+const cspPage = (nonce) =>
+  `default-src 'none'; frame-src 'self'; connect-src 'self'; img-src 'self' data:; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'; font-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'`;
 
 const empreinte = (octets) => crypto.createHash('sha256').update(octets).digest('hex');
 
@@ -65,10 +66,12 @@ function defautEspace(e) {
   const vus = new Set();
   for (const b of e.builds) {
     if (!ID.test(b.id || '') || vus.has(b.id)) return `build « ${b.id} » : identifiant invalide ou en double`;
+    if (b.id === FARMING) return `« ${FARMING} » est réservé au guide farming`;
     vus.add(b.id);
     if (!Object.hasOwn(ETATS, b.etat)) return `build « ${b.id} » : état inconnu`;
     if (b.perso && !persos.has(b.perso)) return `build « ${b.id} » : perso inconnu`;
   }
+  if (e.farming != null && ![e.farming.titre, e.farming.resume].every((x) => x && typeof x === 'string')) return 'farming : titre et resume sont attendus';
   return null;
 }
 
@@ -113,6 +116,7 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
       const perso = q.get('perso');
       return { build: joue() || AUCUN, vue: () => ({ ecran: 'builds', fiche: ['nouveautes', 'demandes'].includes(q.get('voir')) ? q.get('voir') : null, perso: espace.persos.some((x) => x.id === perso) ? perso : null }) };
     }
+    if (pathname === '/admin/poe/farming') return espace.farming ? { build: joue() || AUCUN, vue: () => ({ ecran: 'farming' }) } : null;
     const [, id, suite] = /^\/admin\/poe\/b\/([^/]+)(\/upgrade|\/guide)?$/.exec(pathname) || [];
     const build = espace.builds.find((b) => b.id === id);
     if (!build) return null;
@@ -186,11 +190,11 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
       const recu = JSON.parse(octets.toString('utf8'));
       const defaut = defautEspace(recu);
       if (defaut) return json(res, 400, { erreur: defaut });
-      const absent = recu.builds.find((b) => b.guide && !fs.existsSync(guideDe(b.id)));
-      if (absent) return json(res, 409, { erreur: `le guide de « ${absent.id} » n'est pas encore arrivé` });
+      const cites = new Set([...recu.builds.filter((b) => b.guide).map((b) => b.id), ...(recu.farming ? [FARMING] : [])]);
+      const absent = [...cites].find((id) => !fs.existsSync(guideDe(id)));
+      if (absent) return json(res, 409, { erreur: `le guide « ${absent} » n'est pas encore arrivé` });
       ecrire(fichierEspace, octets);
       espace = recu;
-      const cites = new Set(recu.builds.filter((b) => b.guide).map((b) => b.id));
       for (const id of guides()) if (!cites.has(id)) fs.rmSync(guideDe(id));
       return json(res, 200, { ok: true, builds: recu.builds.length });
     }
@@ -266,7 +270,7 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
       const vue = vueDe(ecran);
       if ('x-vue' in req.headers) return vue.cle === req.headers['x-vue'] ? envoyer(res, 204) : json(res, 200, vue);
       const nonce = crypto.randomBytes(16).toString('base64');
-      return html(res, 200, page(vue, nonce), { 'content-security-policy': cspPage(nonce, fenetre) });
+      return html(res, 200, page(vue, nonce), { 'content-security-policy': cspPage(nonce) });
     }
 
     const mi = /^\/admin\/poe\/image\/([a-f0-9]{24})$/.exec(p);
@@ -287,6 +291,8 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
       if (!police) return envoyer(res, 404, '', 'text/plain');
       return envoyer(res, 200, police, 'font/woff2', { 'cache-control': 'private, max-age=31536000, immutable' });
     }
+
+    if (p === `/admin/poe/g/${FARMING}` && espace.farming && m === 'GET') return html(res, 200, lire(guideDe(FARMING)), { 'content-security-policy': CSP_GUIDE_CADRE });
 
     const mb = /^\/admin\/poe\/(b|g)\/([^/]+)(\/demande|\/objet|\/mieux|\/lecture|\/upgrade(?:\/geste|\/etat|\/fait)?)?$/.exec(p);
     const build = mb && espace.builds.find((b) => b.id === mb[2]);

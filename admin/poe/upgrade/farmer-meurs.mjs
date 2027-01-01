@@ -35,7 +35,7 @@ export function farmer(c) {
   const buts = Object.entries(c.r.farm).filter(([, x]) => x).map(([k, x]) => [k, x.but]);
   const lignes = [['Pour entrer', f.entree], ['Ce que ça rapporte', f.gain], ['Le geste', f.geste], ['La quête d’abord', f.porte], ['Le piège', f.piege, 'piege']].filter(([, t]) => t);
   return `${bandePiece(c)}<div class="jeveux"><span>Je veux</span>${choix(buts, c.vue.but, (k) => versFarmer(c, k))}</div>
-<section class="activite"><header>${f.palier ? `<span class="palier">${e(f.palier)}</span>` : ''}<div><h2>${e(f.titre)}</h2><p>${e(point(f.court))}</p></div></header><p class="pq">${e(f.pourquoi)}</p></section>
+<section class="activite"><header>${f.palier ? `<span class="palier">${e(f.palier)}</span>` : ''}<div><h2>${e(f.titre)}</h2><p>${e(point(f.court))}</p></div></header><p class="pq">${e(f.pourquoi)}</p>${f.guide && c.espace.farming ? `<p>${vers(`/admin/poe/farming#${f.guide}`, 'Comprendre cette mécanique', 'lien')}</p>` : ''}</section>
 <dl class="fiche">${lignes.map(([dt, dd, classe = '']) => `<div class="${classe}"><dt>${dt}</dt><dd>${e(dd)}</dd></div>`).join('')}</dl>
 ${f.palier ? paliers(c, f.palier) : ''}${apres(f.apres)}${demander(c, 'farmer', 'ce farm')}`;
 }

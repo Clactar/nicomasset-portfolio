@@ -1,4 +1,4 @@
-// « Mes builds » : la liste à gauche, la fiche, les nouveautés ou les demandes à droite, et le guide dans la fenêtre du Mac.
+// « Mes builds » : la liste à gauche, la fiche, les nouveautés ou les demandes à droite, et les guides montrés dans un cadre.
 // Tout vient de l'espace envoyé par Jarvis (gaming/poe2/builds.json) : rien n'est calculé ici.
 
 import { dateCourte } from '../vues.mjs';
@@ -108,8 +108,13 @@ export function mesBuilds(c) {
   return `<div class="A-corps builds${c.vue.fiche ? ' ouvert' : ''}">${avis.length ? `<div class="avis-b etat attention" role="status">${avis.map((a) => `<p>${e(a.texte)}</p>`).join('')}</div>` : ''}<aside class="A-g" aria-label="Mes builds">${liste(c, builds, y)}</aside><main class="A-d" tabindex="-1">${vers(LISTE, 'Tous mes builds', 'texte fleche retourb')}${droite}</main></div>`;
 }
 // Le guide est une page autonome, avec ses survols et son habillage : il s'ouvre tel quel, dans un cadre.
-export const guide = (c) => { const y = c.espace.builds.find((b) => b.id === c.vue.fiche); return `<div class="G"><div class="G-h">${vers(adresse(y), e(y.nom), 'texte fleche')}<span>Guide complet</span></div><iframe src="/admin/poe/g/${y.id}" title="Guide ${e(y.nom)}"></iframe></div>`; };
+const cadre = (id, titre, tete = '') => `<div class="G">${tete}<iframe src="/admin/poe/g/${id}" title="${e(titre)}"></iframe></div>`;
+export const guide = (c) => { const y = c.espace.builds.find((b) => b.id === c.vue.fiche); return cadre(y.id, `Guide ${y.nom}`, `<div class="G-h">${vers(adresse(y), e(y.nom), 'texte fleche')}<span>Guide complet</span></div>`); };
+// Le guide farming a son onglet, et sa page l'identifiant réservé FARMING parmi les guides : aucun build ne peut le prendre.
+export const FARMING = 'guide-farming';
+export const farming = (c) => cadre(FARMING, c.espace.farming.titre);
 export const titreBuilds = (c) => {
+  if (c.vue.ecran === 'farming') return c.espace.farming.titre;
   const nom = c.espace.builds.find((b) => b.id === c.vue.fiche)?.nom;
   return nom ? `${c.vue.ecran === 'guide' ? 'Guide : ' : ''}${nom}` : { nouveautes: 'Nouveautés', demandes: 'Mes demandes' }[c.vue.fiche] || 'Mes builds';
 };

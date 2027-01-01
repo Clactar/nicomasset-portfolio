@@ -53,7 +53,7 @@ before(async () => {
 after(() => serveur.close());
 
 test('sans connexion, rien ne sort : ni page, ni guide, ni code, ni police, ni API', async () => {
-  for (const chemin of ['/admin/poe', '/admin/poe/', '/admin/poe/b/warp', '/admin/poe/g/warp', '/admin/poe/g/inconnu', '/admin/poe/builds', '/admin/poe/police/archivo.woff2', '/admin/poe/bulles/x.json', '/admin/poe/../poe/g/warp', '/admin//poe/g/warp']) {
+  for (const chemin of ['/admin/poe', '/admin/poe/', '/admin/poe/b/warp', '/admin/poe/g/warp', '/admin/poe/g/inconnu', '/admin/poe/builds', '/admin/poe/farming', '/admin/poe/g/guide-farming', '/admin/poe/police/archivo.woff2', '/admin/poe/bulles/x.json', '/admin/poe/../poe/g/warp', '/admin//poe/g/warp']) {
     const r = await appel(chemin);
     assert.equal(r.statut, 303, chemin);
     assert.match(r.entetes.get('location'), /^\/admin\/connexion/);
@@ -92,7 +92,7 @@ test('Mes builds : rangés par état, celui qu’il joue ouvert, les nouveautés
   assert.match(r.texte, /sans perso, niveau 92/);
   assert.match(r.texte, /Cette semaine.: Warp plus fort/);
   assert.equal(r.entetes.get('cache-control'), 'no-store');
-  assert.doesNotMatch(r.entetes.get('content-security-policy'), /frame-src/, 'sur le site, aucun cadre');
+  assert.match(r.entetes.get('content-security-policy'), /frame-src 'self'/, 'aucun cadre venu d’ailleurs');
   const n = (await appel('/admin/poe/builds?voir=nouveautes', { session: true })).texte;
   assert.ok(n.lastIndexOf('Warp plus fort') < n.indexOf('Les semaines d’avant') && n.indexOf('Vieille nouvelle') > n.indexOf('Les semaines d’avant'));
   assert.doesNotMatch(n, /href="javascript:/);
@@ -168,6 +168,8 @@ test('un contenu invalide est refusé et laisse l’ancien en place', async () =
     { ...ESPACE, builds: [{ ...ESPACE.builds[0], etat: 'constructor' }] },
     { ...ESPACE, builds: [{ ...ESPACE.builds[0], perso: 'inconnu' }] },
     { builds: [] },
+    { ...ESPACE, builds: [{ ...ESPACE.builds[1], id: 'guide-farming' }] },
+    { ...ESPACE, farming: { titre: 'Guide farming' } },
   ];
   for (const e of mauvais) assert.equal((await appel('/admin/api/poe/espace', { methode: 'PUT', jeton: true, corps: JSON.stringify(e) })).statut, 400);
   assert.equal((await appel('/admin/api/poe/guide/..%2Fx', { methode: 'PUT', jeton: true, corps: GUIDE })).statut, 400);
