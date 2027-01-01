@@ -6,7 +6,8 @@
 //   faits, poses : les achats faits et les runes posées de ce résultat ; un nouveau résultat repart de zéro
 //   budget   : sa bourse, à jour : un achat coché la fait baisser. `or` à null : il ne l'a pas dit, pas de limite
 //   payes    : ce que chaque achat coché a pris dans la bourse, pour le rendre si l'achat est annulé
-//   change   : pourquoi la liste ne correspond plus à sa bourse ou à ses refus, ou null
+//   change   : pourquoi la liste ne correspond plus à sa bourse ou à ses refus, ou null. Une bourse changée pendant un calcul
+//              y reste quand il rend sa liste : elle est faite avec le montant d'avant
 //   refus    : ses « Pas d'accord », par sorte de pièce. `remis` garde la trace d'un refus levé, pour que la fenêtre
 //              du Mac et le site se mettent d'accord : le geste le plus récent gagne
 //   erreur   : pourquoi le dernier calcul a raté, ou null
@@ -200,12 +201,14 @@ export function creerEtat({ lire, sauver, maintenant }) {
       if (e.objet?.id === pas) e.objet.mis = !e.objet.mis;
     },
     bourse(e, f) {
-      const avant = e.budget;
+      const { budget: avant, demande: d } = e;
       e.budget = lireBourse(f);
       const pareil = (a) => a && [...MONNAIES.map(([k]) => k), 'or'].every((k) => (a[k] ?? null) === (e.budget[k] ?? null));
-      if (!e.resultat || pareil(avant)) return;
-      // Le même montant retapé ne périme pas la liste.
-      if (e.change?.quoi === 'bourse') { if (pareil(e.change.avant)) e.change = null; } else e.change ||= { quoi: 'bourse', avant };
+      if (pareil(avant) || (!e.resultat && !d)) return;
+      // Le Mac ne l'a pas encore prise : elle part avec ce montant.
+      if (d && !d.prise_le) { Object.assign(d, { budget: e.budget, texte: enTexte(e.budget) }); return; }
+      // Le même montant retapé ne périme pas la liste. Pendant un calcul, c'est le montant de ce calcul qui compte.
+      if (e.change?.quoi === 'bourse') { if (pareil(e.change.avant)) e.change = null; } else if (d || !e.change) e.change = { quoi: 'bourse', avant: d ? d.budget : avant };
     },
   };
 
@@ -253,13 +256,16 @@ export function creerEtat({ lire, sauver, maintenant }) {
       sauver(etats);
       return true;
     },
-    // Un second appui pendant un calcul ne lance rien. Sans somme envoyée (la fenêtre de Jarvis qui s'ouvre), la bourse connue sert ;
+    // Un second appui pendant un calcul ne lance rien, mais le montant envoyé avec lui est gardé. Sans somme envoyée (la fenêtre de Jarvis qui s'ouvre), la bourse connue sert ;
     // s'il n'y en a jamais eu, il n'y a rien à lancer.
     demander(id, f) {
       const e = etat(id);
-      if (e.demande) return;
-      if (f.seule && (f.resultat !== e.resultat_id || !relance(e))) return;
       const saisie = MONNAIES.some(([k]) => k in f);
+      if (e.demande) {
+        if (saisie) { GESTES.bourse(e, f); sauver(etats); }
+        return;
+      }
+      if (f.seule && (f.resultat !== e.resultat_id || !relance(e))) return;
       if (!saisie && !e.budget) return;
       const budget = saisie ? lireBourse(f) : e.budget;
       const t = maintenant();
@@ -275,7 +281,6 @@ export function creerEtat({ lire, sauver, maintenant }) {
       const e = etat(id);
       if (!Object.hasOwn(GESTES, geste)) return false;
       if (!['bourse', 'remettre', 'mets'].includes(geste) && (!e.resultat || f.resultat !== e.resultat_id)) return false;
-      if (geste === 'bourse' && e.demande) return false;
       GESTES[geste](e, f);
       sauver(etats);
       return true;
@@ -349,7 +354,7 @@ export function creerEtat({ lire, sauver, maintenant }) {
       const [, e] = enCours(id) || [];
       if (!e) return false;
       const suite = r?.etat === 'ok'
-        ? { ...e, demande: null, erreur: null, resultat: r, resultat_id: id, faits: [], poses: [], payes: {}, change: null, recu_le, seule: Boolean(e.demande.seule) }
+        ? { ...e, demande: null, erreur: null, resultat: r, resultat_id: id, faits: [], poses: [], payes: {}, change: e.change?.quoi === 'bourse' ? e.change : null, recu_le, seule: Boolean(e.demande.seule) }
         : { ...e, demande: null, erreur: { code: String(r?.erreur?.code || 'calcul'), texte: String(r?.erreur?.texte || '') } };
       Object.assign(suite, relier(e, r));
       essayer(suite);

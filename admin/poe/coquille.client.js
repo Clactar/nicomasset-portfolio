@@ -1,10 +1,12 @@
 const z = document.getElementById('ecran');
-let minuteur; let frappe; let relance; let tour = 0;
+let minuteur; let frappe; let envoi; let relance; let tour = 0;
 const adresse = () => z.dataset.adresse;
 const ici = () => location.pathname + location.search;
 const attend = () => Number(z.dataset.attend);
 const suivre = () => { clearTimeout(minuteur); if (attend() || !document.hidden) minuteur = setTimeout(relire, attend() || 15000); };
 const champs = () => [...z.querySelectorAll('input:not([type=hidden]),textarea:not([readonly])')];
+// Sa bourse s'enregistre toute seule dès que l'écran la porte en haut ; sur « Combien as-tu ? », elle attend le bouton.
+const enregistre = () => z.querySelector('.A-h [data-bourse]');
 const cleDe = (i) => `${i.closest('.A-h') ? 'h' : ''}${i.name}`;
 const large = (i) => {
   i.style.setProperty('--l', Math.max(1.4, i.value.length + 0.4));
@@ -45,7 +47,8 @@ new MutationObserver(() => document.querySelectorAll('body>.bulle').forEach((x) 
 
 // Ce qu'il est en train d'écrire et ce qu'il a déplié survivent à la mise à jour du même écran.
 function poser(d, ailleurs) {
-  const tapes = champs().filter((i) => i.value !== i.defaultValue || i === document.activeElement).map((i) => [cleDe(i), i.value, i === document.activeElement, i.selectionStart, i.selectionEnd]);
+  // Un montant déjà enregistré se relit du serveur, qui le tient à jour : un achat coché le fait baisser.
+  const tapes = champs().filter((i) => i === document.activeElement || (i.value !== i.defaultValue && (frappe || !i.closest('.champ') || !enregistre()))).map((i) => [cleDe(i), i.value, i === document.activeElement, i.selectionStart, i.selectionEnd]);
   const ouverts = [...z.querySelectorAll('details[open][id]')].map((x) => x.id);
   const y = hauteurs();
   if (ailleurs || !Bulles.figee) Bulles.fermer();
@@ -54,7 +57,7 @@ function poser(d, ailleurs) {
   if (!ailleurs) {
     for (const [cle, valeur, la, a, b] of tapes) {
       const i = champs().find((x) => cleDe(x) === cle);
-      if (!i || i.disabled) continue;
+      if (!i) continue;
       i.value = valeur;
       if (i.closest('.champ')) large(i);
       if (la) { i.focus({ preventScroll: true }); i.setSelectionRange(a, b); }
@@ -83,7 +86,7 @@ async function demander(url, options = {}, ailleurs = false) {
   return true;
 }
 // Un guide ouvert garde sa place et ses cases : rien ne le redessine dans son dos.
-async function relire() { try { if (!frappe && !z.querySelector('iframe')) await demander(ici()); } catch { /* serveur muet : on repasse */ } suivre(); }
+async function relire() { try { if (!frappe && !envoi && !z.querySelector('iframe')) await demander(ici()); } catch { /* serveur muet : on repasse */ } suivre(); }
 // Des pièces manquaient : si la page est encore ouverte à l'heure dite, elle relit seule. Le serveur n'en accepte qu'une.
 const VEILLE_MS = 5 * 60 * 1000;
 function prevoir() {
@@ -105,7 +108,13 @@ async function relirePerso() {
 }
 const geste = (corps) => demander(`${adresse()}/geste?ici=${encodeURIComponent(ici())}`, { method: 'POST', body: new URLSearchParams({ ...corps, resultat: z.dataset.resultat }) });
 const lireBourse = (f) => Object.fromEntries(new FormData(f || z.querySelector('[data-bourse]')));
-async function garder() { if (!frappe) return; clearTimeout(frappe); frappe = 0; await geste({ ...lireBourse(), geste: 'bourse' }); }
+async function garder() {
+  if (!frappe) return;
+  clearTimeout(frappe); frappe = 0; envoi = true;
+  try { await geste({ ...lireBourse(), geste: 'bourse' }); } catch (e) { if (!frappe) armer(3000); throw e; } finally { envoi = false; }
+}
+// Serveur muet : le montant reste dans le champ et repart jusqu'à ce qu'il soit gardé.
+function armer(ms) { clearTimeout(frappe); frappe = setTimeout(() => garder().catch(() => {}).then(suivre), ms); }
 // Un formulaire dont la réponse est une redirection : l'écran se relit ensuite.
 async function envoyer(url, corps, formulaire) {
   tour++;
@@ -173,11 +182,12 @@ document.addEventListener('submit', (ev) => {
 });
 document.addEventListener('input', (ev) => {
   if (!ev.target.closest('.champ')) return;
-  large(ev.target);
-  if (ev.target.closest('.attente')) return;
-  clearTimeout(frappe);
-  frappe = setTimeout(() => garder().catch(() => {}).then(suivre), 700);
+  // Le budget du haut et celui de l'écran sont le même.
+  for (const i of z.querySelectorAll(`.champ input[name=${ev.target.name}]`)) { if (i !== ev.target) i.value = ev.target.value; large(i); }
+  if (enregistre()) armer(700);
 });
+// Un clic dans un montant le sélectionne en entier, à chaque fois : on tape par-dessus.
+document.addEventListener('click', (ev) => { if (ev.target.matches('.champ input')) ev.target.select(); });
 document.addEventListener('change', (ev) => {
   const [fichier] = ev.target.files || [];
   if (!fichier) return;

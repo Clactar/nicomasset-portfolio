@@ -68,7 +68,7 @@ function accueil(c) {
   const d = c.mieux.demande;
   const attend = c.demande ? 'Ta liste se termine d’abord.' : d && !d.muet ? `Je cherche d’abord pour ${LE[d.place]}.` : '';
   const bourse = enExaltes(c.budget, c.r.cours) >= 1;
-  return `<section class="attente"><p>J’essaie sur ton perso des ${des} en vente, et je te montre seulement ce qui fait vraiment mieux que ${tien}.</p><p>${bourse ? `Avec ${e(monnaieTexte(c.budget))}.` : 'Écris d’abord ta monnaie en haut.'}${attend ? ` ${attend}` : ''}</p><div class="actes">${lancer(place, 'Chercher mieux', 'plein', !bourse || attend)}</div></section>`;
+  return `<section class="attente"><p>J’essaie sur ton perso des ${des} en vente, et je te montre seulement ce qui fait vraiment mieux que ${tien}.</p><p>${bourse ? `Avec ${e(monnaieTexte(c.budget))}.` : 'Écris d’abord ton budget en haut.'}${attend ? ` ${attend}` : ''}</p><div class="actes">${lancer(place, 'Chercher mieux', 'plein', !bourse || attend)}</div></section>`;
 }
 function enCours(d) {
   const dites = d.avancement.length ? d.avancement : ['J’attends le Mac'];
