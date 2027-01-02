@@ -1,11 +1,12 @@
-// L'écran « Acheter » : son perso à gauche, la réponse à droite. Des fonctions qui prennent le contrat
+// L'écran « À faire » : son perso à gauche, ses points puis quoi acheter à droite. Des fonctions qui prennent le contrat
 // (gaming/poe2/upgrade/CONTRAT.md, côté Jarvis) et rendent du HTML. Aucun calcul sur le perso ou les prix, sauf la bourse.
 // Un champ absent s'écrit « à confirmer » ou ne s'écrit pas : jamais zéro. Un résultat d'avant le 27/12 à 21h n'a ni
 // `pieces`, ni `place`, ni `pourquoi`, ni `ecartes` : tout s'affiche sans.
 
 import { e, nb, dec, pl, quand, prix, gains, gainCourt, bulle, img, mot, sur, tete, vers, MONNAIES, RARETES } from '../commun.mjs';
 import { LE, demander } from '../demander.mjs';
-import { RAISONS, achats, aPlacer, enExaltes, regrouper, refuse, famille, monnaieTexte, PIECES } from './etat.mjs';
+import { carteTalent, talents, tesPoints, atlasAPlacer } from '../points/ecran.mjs';
+import { RAISONS, achats, aPlacer, enExaltes, refuse, famille, monnaieTexte, PIECES } from './etat.mjs';
 
 export const VIEUX_MS = 6 * 3600 * 1000;
 const CASES = { arme: 'Bâton', casque: 'Tiare', focus: 'Focus', corps: 'Robe', amulette: 'Amulette', anneau1: 'Anneau', anneau2: 'Anneau', gants: 'Gants', ceinture: 'Ceinture', bottes: 'Bottes' };
@@ -146,7 +147,7 @@ export function rangee(c, x) {
 }
 const liste = (c, sauf) => { const l = c.liste.filter((x) => x !== sauf); return l.length ? `<div class="liste">${l.map((x) => marque(c, x) + rangee(c, x)).join('')}</div>` : ''; };
 export function carte(c, x) {
-  return `<section class="A-prochain${x.icone ? '' : ' sans-img'}">${x.icone ? `<div class="A-gros"${sur(cleAchat(x))}>${img(x.icone)}</div>` : ''}<div class="A-dire"><h2>${vers(c.lienDe(x), e(x.titre))}</h2>${x.base ? `<p class="jeu rare">${mot(cleAchat(x), e(x.base))}</p>` : ''}<p>${e(detail(x))}</p>${gains(x.gain)}</div>${prixDe(c, x)}${c.fait(x) ? '' : marque(c, x)}${attention(x)}${agir(c, x)}</section>`;
+  return `<section class="A-prochain${x.icone ? '' : ' sans-img'}">${x.icone ? `<div class="A-gros"${sur(cleAchat(x))}>${img(x.icone)}</div>` : ''}<div class="A-dire"><h2>${vers(c.lienDe(x), e(x.titre))}</h2>${x.base ? `<p class="jeu rare">${mot(cleAchat(x), e(x.base))}</p>` : ''}<p>${e(detail(x))}</p>${gains(x.gain)}</div>${prixDe(c, x)}${c.fait(x) ? '' : carteTalent(x)}${c.fait(x) ? '' : marque(c, x)}${attention(x)}${agir(c, x)}</section>`;
 }
 function bilan(c) {
   const l = c.restent;
@@ -198,22 +199,9 @@ export function bandePiece(c) {
   return dit ? bande(`${dit} Ce que tu vois date ${datee(c)}.`, vers(c.adresse, 'Voir', 'texte')) : bandeAcces(c) + bandeChange(c);
 }
 
-// ---------- 1. Acheter
-function pointLibre(c) {
-  if (!c.pointLibre) return '';
-  const n = somme(c.points, (t) => t.points);
-  const [t] = c.points;
-  const un = c.points.length === 1;
-  return `<section class="point"><i class="palier">${n}</i><div><b>${un && n === 1 ? `Place ton point : ${mot(cleTalent(t), e(t.nom))}` : `Place tes ${n} points`}</b><p>${un ? `${n > 1 ? `${e(t.nom)}, ${n} fois. ` : ''}${e(effet(t))}` : c.points.map((x) => mot(cleTalent(x), e(x.nom))).join(', ')}</p></div>${un ? bouton('C’est placé', 'second', poste('fait', 'talents', { fait: '1' })) : vers(`${c.adresse}?vue=talents`, 'Voir lesquels', 'second')}</section>`;
-}
-const effet = (t) => String(t.effet || '').replace(/ \/ /g, ', ');
-function prochainPoint(c) {
-  const t = c.r.talents.find((x) => x.quand !== 'maintenant');
-  return t && !c.pointLibre ? vers(`${c.adresse}?vue=talents`, `<span>Prochain point, ${e(t.quand)}</span><b>${e(t.nom)}</b>`, 'npoint', sur(cleTalent(t))) : '';
-}
+// ---------- 1. À faire
 function toast(c) {
   const x = c.dernier && c.liste.find((y) => y.id === c.dernier);
-  if (c.dernier === 'talents') return `<div class="toast" role="status"><p class="ok">C’est placé.</p>${bouton('Annuler', 'texte', poste('fait', 'talents', { fait: '0' }))}</div>`;
   return x && c.fini(x) ? `<div class="toast" role="status"><p><b class="ok">${e(x.titre)}</b> : fait. ${ilReste(c)}</p>${bouton('Annuler', 'texte', poste('fait', x.id, { fait: '0' }))}</div>` : '';
 }
 const change = (c) => `<details class="change" id="change"><summary class="lien">Ce que ça change</summary>${avantApres(c.r)}${plusTard(c)}</details>`;
@@ -234,10 +222,10 @@ function duJour(c) {
   const pied = `${ecartees(c)}${demander(c, 'acheter')}`;
   // Le budget et son bouton sont déjà dans l'écran : pas de bande pour redire qu'il a changé.
   const bandesSans = bandes(c.change?.quoi === 'bourse' ? { ...c, change: null } : c);
-  if (!c.r.etapes.length) return `${bandesSans}${toast(c)}${pointLibre(c)}${rienAcheter(c)}${savoir(c)}${prochainPoint(c)}${plusTard(c)}${pied}`;
-  if (!c.liste.length) return `${bandes(c)}${toast(c)}${pointLibre(c)}<section class="attente"><h2>Ta liste est vide</h2><p>Tu as écarté tout ce que je te proposais. Refais la liste : je cherche autre chose.</p><div class="actes">${relire('Refaire la liste', 'plein')}</div></section>${pied}`;
-  if (!x) return `${bandesSans}${toast(c)}${pointLibre(c)}<section class="attente"><h2>Tes achats sont faits</h2><p>Relis ton perso : je vérifie ce que tu portes et je refais la liste.${c.r.ensuite ? ` Ensuite viendra ${e(c.r.ensuite.titre)}, ${e(c.r.ensuite.prix?.texte ?? c.r.ensuite.prix)}.` : ''}</p>${refaire(c, 'Il te reste', `${envoi('Relire mon perso')}${farmer(c, 'second')}`)}</section>${liste(c)}${change(c)}${savoir(c)}${pied}`;
-  return `${bandes(c)}${toast(c)}${pointLibre(c)}${carte(c, x)}${prochainPoint(c)}${liste(c, x)}<p class="bilan pied">${bilan(c)}</p>${change(c)}${savoir(c)}${pied}`;
+  if (!c.r.etapes.length) return `${bandesSans}${toast(c)}${rienAcheter(c)}${savoir(c)}${plusTard(c)}${pied}`;
+  if (!c.liste.length) return `${bandes(c)}${toast(c)}<section class="attente"><h2>Ta liste est vide</h2><p>Tu as écarté tout ce que je te proposais. Refais la liste : je cherche autre chose.</p><div class="actes">${relire('Refaire la liste', 'plein')}</div></section>${pied}`;
+  if (!x) return `${bandesSans}${toast(c)}<section class="attente"><h2>Tes achats sont faits</h2><p>Relis ton perso : je vérifie ce que tu portes et je refais la liste.${c.r.ensuite ? ` Ensuite viendra ${e(c.r.ensuite.titre)}, ${e(c.r.ensuite.prix?.texte ?? c.r.ensuite.prix)}.` : ''}</p>${refaire(c, 'Il te reste', `${envoi('Relire mon perso')}${farmer(c, 'second')}`)}</section>${liste(c)}${change(c)}${savoir(c)}${pied}`;
+  return `${bandes(c)}${toast(c)}${carte(c, x)}${liste(c, x)}<p class="bilan pied">${bilan(c)}</p>${change(c)}${savoir(c)}${pied}`;
 }
 
 // ---------- ce qui arrête la liste : ce qui s'est passé, quoi faire, et la liste d'avant dessous
@@ -326,26 +314,9 @@ function unAchat(c, x, porte, nom) {
   const suite = objet ? '' : `<p class="suite-p">${e(detail(x))}</p>`;
   const rune = x.rune && !f ? `<p class="suite-p">Ensuite : ${x.ouvre ? `ouvre ${pl(x.ouvre, 'emplacement', 'emplacements')}, puis ` : ''}pose ${x.rune.nombre} ${e(x.rune.nom)}. ${x.rune.compris ? 'C’est dans le prix.' : `Compte ${e(x.rune.prix)}.`}</p>` : objet && !x.rune && detail(x) ? `<p class="suite-p">${e(detail(x))}</p>` : '';
   const portes = porte ? bullePortee(c, x.place) : '';
-  return `${titre}<div class="A-verdict"><div>${gains(x.gain)}</div>${prixDe(c, x)}</div>${f ? '' : marque(c, x)}${attention(x)}${agir(c, x)}
+  return `${titre}<div class="A-verdict"><div>${gains(x.gain)}</div>${prixDe(c, x)}</div>${f ? '' : carteTalent(x)}${f ? '' : marque(c, x)}${attention(x)}${agir(c, x)}
 ${n && x !== n && !f ? `<p class="ordre">C’est ton achat ${c.rang(x)} sur ${c.liste.length}. ${vers(c.lienDe(n), `D’abord : ${e(n.titre)}, ${e(n.prix.texte)}`, 'lien')}</p>` : ''}
 ${suite}${face(portes, f && ['objet', 'unique'].includes(x.genre) ? '' : bulleVisee(x))}${!portes && x.remplace && !f ? `<p class="suite-p">À la place de ${e(x.remplace)}.</p>` : ''}${rune}`;
-}
-
-// ---------- 3. Talents, en liste : jamais de carte de l'arbre
-function talents(c) {
-  const place = c.points.length && !c.pointLibre;
-  const n = somme(c.points, (t) => t.points);
-  const seul = c.pointLibre && c.points.length === 1;
-  const place1 = bouton('C’est placé', 'plein', poste('fait', 'talents', { fait: '1' }));
-  const gain = (t) => [t.gain || []].flat().map((g) => (/^[+−-]/.test(g) ? gains([g]) : `<small>${e(g)}</small>`)).join('');
-  const ligne = (t, classe, dit) => `<li class="${classe}"><em>${dit}</em><div><b>${mot(cleTalent(t), e(t.nom))}${t.points > 1 ? `, ${t.points} fois` : ''}</b><span${sur(cleTalent(t))}>${e(effet(t))}</span>${t.chemin ? `<small>${e(t.chemin)}</small>` : ''}${t.retirer ? `<small>À la place de ${e(t.retirer)}</small>` : ''}${gain(t)}${t.or ? `<small>${nb(t.or)} d’or</small>` : ''}</div>${seul && t === c.points[0] ? place1 : ''}</li>`;
-  const apres = regrouper(c.r.talents.filter((t) => t.quand !== 'maintenant'));
-  const gratuits = c.r.rappels || [];
-  return `${bandePiece(c)}${tete(c.pointLibre ? (n > 1 ? 'Place tes points' : 'Place ton point') : 'Tes prochains points', vers(c.adresse, 'Toute la liste', 'texte'))}
-<p class="gros-p">${c.pointLibre ? `Tu as ${pl(n, 'point libre', 'points libres')}. ${n > 1 ? 'Prends-les dans cet ordre.' : ''}` : place ? 'C’est placé. Voici la suite.' : apres.length ? 'Tu n’as aucun point libre. Prends-les dans cet ordre.' : 'Tu n’as aucun point libre, et rien à prévoir pour l’instant.'}</p>
-<ol class="talents">${c.points.map((t) => ligne(t, place ? 'pris' : 'un', place ? 'placé' : 'maintenant')).join('')}${apres.map((t, i) => ligne(t, i || c.points.length ? '' : 'un', e(t.quand))).join('')}</ol>
-${c.pointLibre ? `${gains(c.r.gain_talents)}${seul ? '' : `<div class="actes">${place1}</div>`}` : place ? `<div class="actes">${bouton('Annuler', 'texte', poste('fait', 'talents', { fait: '0' }))}</div>` : ''}
-${gratuits.length ? `<section class="A-prochain sans-img"><div class="A-dire"><h2>Gratuit, et pas encore pris</h2>${gratuits.map((x) => `<p>${e(x)}</p>`).join('')}</div><div class="A-prix"><span class="prix grand">gratuit</span></div>${ouAscendance(c) ? `<div class="actes">${vers(ouAscendance(c), 'Où prendre ces points', 'plein')}</div>` : ''}</section>` : ''}${demander(c, 'talents')}`;
 }
 
 // ---------- la bourse, en haut de tous les écrans
@@ -357,9 +328,9 @@ export function bourse(c, dessous = '') {
 }
 
 // ---------- l'écran demandé : { ecran: 'acheter' | 'piece' | 'talents', place, achat }
-export const corps = (c) => (c.r && c.vue.ecran === 'piece' ? piece(c) : c.r && c.vue.ecran === 'talents' ? talents(c) : acheter(c));
+export const corps = (c) => (c.r && c.vue.ecran === 'piece' ? piece(c) : c.vue.ecran === 'talents' ? talents(c) : tesPoints(c) + acheter(c));
 
-// Sous « Acheter », dans la barre : la réponse du moment.
+// Sous « À faire », dans la barre : la réponse du moment.
 export function resume(c) {
   if (c.demande) return c.demande.muet ? 'Le Mac ne répond pas' : 'Calcul en cours';
   if (c.erreur?.code === 'acces') return 'Perso à relier';
@@ -373,6 +344,6 @@ export function titre(c) {
   if (c.demande) return c.demande.muet ? 'Le Mac ne répond pas' : 'Calcul en cours…';
   if (c.erreur) return ARRETS[c.erreur.code]?.[0] || ARRETS.calcul[0];
   if (!c.r) return 'Path of Exile';
-  const n = c.restent.length + (c.pointLibre ? 1 : 0);
+  const n = c.restent.length + (c.pointLibre ? 1 : 0) + (atlasAPlacer(c) ? 1 : 0);
   return n ? `Prêt : ${pl(n, 'chose', 'choses')} à faire` : 'Prêt : rien à faire';
 }

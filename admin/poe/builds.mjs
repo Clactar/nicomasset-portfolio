@@ -68,20 +68,27 @@ function comparaison(c, mien, y) {
   const col = (b) => `<div><h3>${e(b.nom)}</h3>${etat(b)}<dl class="fiche">${[['Classe', b.classe], ['Niveau', b.niveau], ...chiffresDe(c, b).map((x) => [x.nom, x.valeur, true])].map(([dt, dd, fort]) => `<div><dt>${e(dt)}</dt><dd>${fort ? `<b>${e(dd)}</b>` : e(dd)}</dd></div>`).join('')}</dl>${points(b.forces, 'plus')}${points(b.limites, 'moins')}</div>`;
   return `<div class="deuxb cote">${col(mien)}${col(y)}</div><p class="suite-p">Ce que tu gardes, ce que tu rends et le coût en or : à confirmer. Demande-le à Atlas en bas de cette page.</p>`;
 }
-const enChiffres = (y, chiffres) => `${chiffres.length ? `<dl class="chiffres">${chiffres.map((x) => `<div><dt>${e(x.nom)}</dt><dd>${e(x.valeur)}</dd></div>`).join('')}</dl>` : ''}
-${y.forces?.length || y.limites?.length ? `<div class="deuxb">${y.forces?.length ? `<div><h3>Ce qu’il fait bien</h3>${points(y.forces, 'plus')}</div>` : ''}${y.limites?.length ? `<div><h3>Ses limites</h3>${points(y.limites, 'moins')}</div>` : ''}</div>` : ''}`;
+const enBref = (y, chiffres) => `${y.forces?.length || y.limites?.length ? `<div class="deuxb">${y.forces?.length ? `<div><h3>Ce qu’il fait bien</h3>${points(y.forces, 'plus')}</div>` : ''}${y.limites?.length ? `<div><h3>Ses limites</h3>${points(y.limites, 'moins')}</div>` : ''}</div>` : ''}
+${chiffres.length ? `<dl class="chiffres">${chiffres.map((x) => `<div><dt>${e(x.nom)}</dt><dd>${e(x.valeur)}</dd></div>`).join('')}</dl>` : ''}`;
 // Le code reste dans la page : si le navigateur refuse la copie, il s'ouvre et se sélectionne.
 const code = (v, i) => `<li><b>${e(v.nom)}</b><button class="second" type="button" data-code="code-${i}">Copier le code</button><button class="texte" type="button" id="voir-${i}" data-bascule="code-${i} voir-${i} cacher-${i}">Voir</button><button class="texte" type="button" id="cacher-${i}" data-bascule="code-${i} voir-${i} cacher-${i}" hidden>Cacher</button><textarea readonly hidden id="code-${i}" rows="4" aria-label="Code ${e(v.nom)}">${e(v.code)}</textarea></li>`;
+
+// Le premier est celui qu'il lui faut ; les autres attendent repliés.
+function codes(l) {
+  const bloc = (x) => `<ul class="codes">${x}</ul>`;
+  const [un, ...autres] = l.map(code);
+  return un ? `<h3>Path of Building</h3>${bloc(un)}${autres.length ? `<details class="change" id="versions"><summary class="lien">Les autres versions (${autres.length})</summary>${bloc(autres.join(''))}</details>` : ''}` : '';
+}
 
 function fiche(c, y) {
   const mien = c.espace.builds.find((b) => b.etat === 'joue');
   const compare = c.vue.compare && mien && mien !== y;
   const perso = c.espace.persos.find((p) => p.id === y.perso);
   const lui = nouveautes(c).filter((n) => n.builds?.includes(y.id));
-  const guide = y.guide ? (c.fenetre ? vers(`${adresse(y)}/guide`, 'Ouvrir le guide', y.upgrade ? 'second' : 'plein') : `<a class="${y.upgrade ? 'second' : 'plein'}" href="/admin/poe/g/${y.id}">Ouvrir le guide</a>`) : '';
-  return `<section class="A-prochain sans-img fb"><div class="A-dire"><h2>${e(y.nom)}</h2>${etat(y)}<p>${e(y.resume)}</p></div><div class="actes">${y.upgrade ? vers(`${adresse(y)}/upgrade`, 'Quoi acheter', 'plein') : ''}${guide}${mien && mien !== y ? vers(`${adresse(y)}${compare ? '' : '?comparer=1'}`, compare ? 'Fermer la comparaison' : 'Comparer au mien', 'second', `aria-expanded="${Boolean(compare)}"`) : ''}</div>${y.guide ? '' : '<p>Pas encore de guide. Demande-le à Atlas en bas de cette page.</p>'}</section>
-${compare ? comparaison(c, mien, y) : enChiffres(y, chiffresDe(c, y))}
-${y.variantes?.length ? `<h3>Path of Building</h3><ul class="codes">${y.variantes.map(code).join('')}</ul>` : ''}
+  const guide = y.guide ? (c.fenetre ? vers(`${adresse(y)}/guide`, 'Ouvrir le guide', 'plein') : `<a class="plein" href="/admin/poe/g/${y.id}">Ouvrir le guide</a>`) : '';
+  return `<section class="A-prochain sans-img fb"><div class="A-dire"><h2>${e(y.nom)}</h2>${etat(y)}</div><div class="actes">${guide}${y.upgrade ? vers(`${adresse(y)}/upgrade`, 'Quoi faire maintenant', guide ? 'second' : 'plein') : ''}${mien && mien !== y ? vers(`${adresse(y)}${compare ? '' : '?comparer=1'}`, compare ? 'Fermer la comparaison' : 'Comparer au mien', 'second', `aria-expanded="${Boolean(compare)}"`) : ''}</div><p class="resume">${e(y.resume)}</p>${y.guide ? '' : '<p>Pas encore de guide. Demande-le à Atlas en bas de cette page.</p>'}</section>
+${compare ? comparaison(c, mien, y) : enBref(y, chiffresDe(c, y))}
+${codes(y.variantes || [])}
 ${lui.length ? `<h3>Ce qui a changé pour lui</h3>${lui.map((n) => nouvelle(c, n)).join('')}` : ''}
 <p class="suite-p">${e(y.classe)}, niveau ${e(y.niveau)}, ${perso ? `perso ${e(perso.nom)} (${e(perso.classe)}, niveau ${e(perso.niveau)}, ligue ${e(perso.ligue)}${perso.lu_le ? `, relevé le ${jour(perso.lu_le)}` : ''})` : 'sans perso pour l’instant'}. Calculé pour la version ${e(y.patch)}, mis à jour le ${jour(y.maj)}.</p>${demander({ ...c, build: y }, 'build')}`;
 }

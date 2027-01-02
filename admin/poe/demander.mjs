@@ -17,7 +17,7 @@ const DE_PIECE = {
   rune: { titre: 'Rune', sujet: (p) => `la rune sur ${p}`, texte: (p) => `Quelle rune je mets sur ${p} ?` },
   craft: { titre: 'Crafter', sujet: (p) => `crafter ${p}`, texte: (p) => `Je peux crafter mieux que ce que je porte, pour ${p} ? Ou je l’achète ?` },
 };
-const SUJETS = { acheter: 'ta liste d’achats', farmer: 'quoi farmer', meurs: 'ce qui te tue', talents: 'tes talents', objet: 'un objet trouvé', build: 'ce build' };
+const SUJETS = { acheter: 'ta liste d’achats', farmer: 'quoi farmer', meurs: 'ce qui te tue', talents: 'tes talents', atlas: 'ton arbre d’Atlas', objet: 'un objet trouvé', build: 'ce build' };
 
 // « piece-corps », « rune-corps », « objet » : ce que la demande retient. null : un écran qu'on ne connaît pas.
 export function sujetDe(ecran) {
