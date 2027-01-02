@@ -10,7 +10,8 @@
 //   poe/demandes.json     : ce que Nicolas demande ici ; Jarvis le relève, le confie à Atlas et l'acquitte
 //
 // Jarvis sert ces mêmes écrans dans sa fenêtre sur le Mac (`fenetre: true`), avec son propre volume. Les demandes et les
-// refus des deux côtés se rejoignent par POST /admin/api/poe/demandes et /admin/api/poe/refus, ses points d'Atlas par /admin/api/poe/atlas.
+// refus des deux côtés se rejoignent par POST /admin/api/poe/demandes et /admin/api/poe/refus, ses points d'Atlas par
+// /admin/api/poe/atlas, sa liste (le dernier calcul et ce qu'il y a coché) par /admin/api/poe/listes.
 //
 // /admin/poe ouvre « Acheter » pour le build joué. Ses écrans (coquille.mjs) sont des adresses ordinaires ; avec l'en-tête
 // `x-vue`, la même adresse rend l'écran seul, en JSON, et 204 si rien n'a changé. Le guide, lui, est une page à part
@@ -232,6 +233,17 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
       const { refus } = JSON.parse((await lireCorps(req)).toString('utf8'));
       if (!refus || typeof refus !== 'object') return json(res, 400, { erreur: 'refus attendus' });
       return json(res, 200, { changes: upgrade.rejoindreRefus(refus, (id) => espace.builds.some((b) => b.id === id)), refus: upgrade.refus() });
+    }
+    // `listes` : leurs dates, à chaque fois. `donner` : rend celle-là en entier ; `build` et `liste` : pose celle de l'autre côté.
+    if (p === '/admin/api/poe/listes' && m === 'POST') {
+      const { donner, build, liste } = JSON.parse((await lireCorps(req, RESULTAT_MAX)).toString('utf8'));
+      let posee = false;
+      try {
+        posee = espace.builds.some((b) => b.id === build && b.upgrade) && upgrade.rejoindreListe(build, liste, essayer);
+      } catch (e) {
+        return json(res, 400, { erreur: `liste impossible à afficher : ${e.message}` });
+      }
+      return json(res, 200, { posee, listes: upgrade.listes(), liste: donner ? upgrade.liste(donner) : null });
     }
     if (p === '/admin/api/poe/atlas' && m === 'POST') {
       const { coches } = JSON.parse((await lireCorps(req)).toString('utf8'));

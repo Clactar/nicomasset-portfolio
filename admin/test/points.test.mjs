@@ -178,6 +178,39 @@ test('la fenêtre du Mac et le site se rejoignent : le geste le plus récent gag
   assert.equal(suivant((await site.etat('?vue=atlas')).html), 'Talent a2');
 });
 
+test('la fenêtre et le site montrent la même liste : la plus récente, puis le dernier geste dessus', async () => {
+  const joindre = async () => {
+    const [ici, la] = [await mac.api('/listes', {}), await site.api('/listes', {})];
+    const plus = (a, b) => `${a?.recu_le}${a?.touche_le}` > `${b?.recu_le || ''}${b?.touche_le || ''}`;
+    for (const [de, vers, a, b] of [[mac, site, ici, la], [site, mac, la, ici]]) if (a.listes.warp && plus(a.listes.warp, b.listes.warp)) return (await vers.api('/listes', { build: 'warp', liste: (await de.api('/listes', { donner: 'warp' })).liste })).posee;
+    return false;
+  };
+  passer(60);
+  await mac.calculer(resultat({ talents: [talent('7', 'maintenant')] }));
+  assert.equal(await joindre(), true);
+  assert.match(points((await site.etat()).html), /Nœud 7/);
+  assert.equal(await joindre(), false, 'rien de neuf, rien ne part');
+  passer(5);
+  await site.geste({ geste: 'fait', pas: 'talents', fait: '1' });
+  assert.equal(await joindre(), true);
+  assert.doesNotMatch(points((await mac.etat()).html), /Nœud 7/, 'placé au téléphone, placé sur le Mac');
+  const vieille = (await site.api('/listes', { donner: 'warp' })).liste;
+  passer(5);
+  await mac.calculer(resultat({ talents: [talent('8', 'maintenant')] }));
+  passer(5);
+  await site.geste({ geste: 'bourse', divine: '9' });
+  assert.equal(await joindre(), true);
+  assert.match(points((await site.etat()).html), /Nœud 8/, 'un geste sur une vieille liste ne la fait pas gagner');
+  assert.equal((await mac.api('/listes', { build: 'warp', liste: vieille })).posee, false);
+  const neuve = { ...vieille, recu_le: new Date(instant.getTime() + 1000).toISOString() };
+  assert.equal((await site.api('/listes', { build: 'warp', liste: { ...neuve, resultat: { etat: 'ok', etapes: null } } })).statut, 400);
+  assert.equal((await site.api('/listes', { build: 'autre', liste: neuve })).posee, false);
+  await site.appel(PAGE, { corps: 'divine=2' });
+  assert.equal((await site.api('/listes', { build: 'warp', liste: neuve })).posee, false, 'un calcul en cours passe d’abord');
+  const { demande } = await site.api('/upgrade/prendre', {});
+  await site.api('/upgrade/resultat', { id: demande.id, resultat: resultat() });
+});
+
 test('un arbre abîmé est refusé à l’envoi, l’ancien reste ; un arbre fini le dit', async () => {
   for (const casse of [{ arbres: [] }, { arbres: [{ id: 'x', nom: 'X' }] }, { arbres: [arbre('x', 'X', [noeud('1', 1), noeud('1', 2)])] }, { arbres: [arbre('a b', 'X', [])] }]) assert.equal((await site.espace(casse)).statut, 400);
   assert.match((await site.etat('?vue=atlas')).html, /Ton arbre d’Atlas/);

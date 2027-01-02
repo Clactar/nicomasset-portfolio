@@ -17,6 +17,8 @@
 //   mieux    : « Chercher mieux », une pièce à la fois : { demande, resultats: { place: { id, resultat, recu_le, avec } } }
 //   lecture  : son perso relu seul, à l'ouverture et au retour sur la page : { demande, le, acces }. `acces` : Path of Building
 //              ne le relie plus au jeu. Une lecture met à jour ce qu'il porte, jamais la liste ni les prix
+//   touche_le : son dernier geste sur cette liste, ou son arrivée. La fenêtre du Mac et le site montrent la même liste : la plus récente
+//              gagne, puis le dernier geste dessus (`listes`, `rejoindreListe`)
 //   seule    : ce résultat vient d'une relecture que la page a lancée seule ; elle n'en lance pas une seconde
 
 import crypto from 'node:crypto';
@@ -98,7 +100,11 @@ const cout = (r, id) => {
   return x ? { exaltes: x.prix.exaltes, or: x.or || 0 } : null;
 };
 
-const NEUF = { demande: null, resultat: null, resultat_id: '', faits: [], poses: [], payes: {}, refus: {}, change: null, erreur: null, budget: null, recu_le: null, seule: false, objet: null, mieux: null, lecture: null };
+const NEUF = { demande: null, resultat: null, resultat_id: '', faits: [], poses: [], payes: {}, refus: {}, change: null, erreur: null, budget: null, recu_le: null, touche_le: null, seule: false, objet: null, mieux: null, lecture: null };
+// Ce qui voyage entre la fenêtre et le site : la liste et ce qu'il y a fait. Ses refus se réunissent à part, un par un.
+const LISTE = ['resultat', 'resultat_id', 'faits', 'poses', 'payes', 'change', 'budget', 'recu_le', 'touche_le'];
+const age = (e) => [Date.parse(e?.recu_le) || 0, Date.parse(e?.touche_le) || 0];
+const plusRecente = (a, b) => { const [x, y] = [age(a), age(b)]; return x[0] > y[0] || (x[0] === y[0] && x[1] > y[1]); };
 // Ce qu'il porte, sans ce qui change d'une lecture à l'autre pour la même pièce (image, fiche).
 const porte = (pieces) => JSON.stringify(Object.entries(pieces || {}).sort(([a], [b]) => a.localeCompare(b)).map(([k, p]) => [k, p.nom, p.base, p.implicites, p.lignes, p.enchantements, (p.runes || []).map((r) => r.nom)]));
 const nomDe = (p) => (p.nom && p.nom !== p.base ? `${p.nom} ${p.base}` : p.base);
@@ -282,6 +288,7 @@ export function creerEtat({ lire, sauver, maintenant }) {
       if (!Object.hasOwn(GESTES, geste)) return false;
       if (!['bourse', 'remettre', 'mets'].includes(geste) && (!e.resultat || f.resultat !== e.resultat_id)) return false;
       GESTES[geste](e, f);
+      e.touche_le = maintenant().toISOString();
       sauver(etats);
       return true;
     },
@@ -302,6 +309,19 @@ export function creerEtat({ lire, sauver, maintenant }) {
       }
       if (n) sauver(etats);
       return n;
+    },
+
+    listes: () => Object.fromEntries(Object.entries(etats).filter(([, e]) => e.resultat && e.recu_le).map(([id, { recu_le, touche_le }]) => [id, { recu_le, touche_le }])),
+    liste: (id) => (etats[id]?.resultat && etats[id].recu_le ? Object.fromEntries(LISTE.map((k) => [k, etats[id][k]])) : null),
+    // Une liste venue de l'autre côté. Un calcul en cours ici passe d'abord : il en rendra une plus neuve. `seule` : elle ne se relit pas seule une seconde fois.
+    rejoindreListe(id, recue, essayer) {
+      const e = etat(id);
+      if (e.demande || !Array.isArray(recue?.faits) || !Array.isArray(recue.poses) || !recue.resultat_id || !plusRecente(recue, e)) return false;
+      const suite = { ...e, ...Object.fromEntries(LISTE.map((k) => [k, recue[k] ?? NEUF[k]])), erreur: null, seule: true };
+      essayer(suite);
+      Object.assign(e, suite);
+      sauver(etats);
+      return true;
     },
 
     // Ce que le Mac appelle. `reprise` : il vient de démarrer, une demande déjà prise n'a donc plus personne.
@@ -354,7 +374,7 @@ export function creerEtat({ lire, sauver, maintenant }) {
       const [, e] = enCours(id) || [];
       if (!e) return false;
       const suite = r?.etat === 'ok'
-        ? { ...e, demande: null, erreur: null, resultat: r, resultat_id: id, faits: [], poses: [], payes: {}, change: e.change?.quoi === 'bourse' ? e.change : null, recu_le, seule: Boolean(e.demande.seule) }
+        ? { ...e, demande: null, erreur: null, resultat: r, resultat_id: id, faits: [], poses: [], payes: {}, change: e.change?.quoi === 'bourse' ? e.change : null, recu_le, touche_le: recu_le, seule: Boolean(e.demande.seule) }
         : { ...e, demande: null, erreur: { code: String(r?.erreur?.code || 'calcul'), texte: String(r?.erreur?.texte || '') } };
       Object.assign(suite, relier(e, r));
       essayer(suite);
