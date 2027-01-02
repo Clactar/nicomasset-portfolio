@@ -91,7 +91,8 @@ export function talents(c) {
   const n = somme(c.points);
   const seul = c.pointLibre && c.points.length === 1;
   const place1 = bouton('C’est placé', 'plein', fait(true));
-  const gain = (t) => [t.gain || []].flat().map((g) => (/^[+−-]/.test(g) ? gains([g]) : `<small>${e(g)}</small>`)).join('');
+  // Le gain d'un seul point libre se lit sous lui ; celui de plusieurs, sous la liste.
+  const gain = (t) => [t.gain || (seul && t === c.points[0] && c.r.gain_talents) || []].flat().map((g) => (/^[+−-]/.test(g) ? gains([g]) : `<small>${e(g)}</small>`)).join('');
   const ligne = (t, classe, dit) => `<li class="${[classe, t.carte ? 'illustre' : ''].filter(Boolean).join(' ')}"><em>${dit}</em><div><b>${mot(cleTalent(t), e(t.nom))}${t.points > 1 ? `, ${t.points} fois` : ''}</b><span${sur(cleTalent(t))}>${e(effet(t))}</span>${t.chemin ? `<small>${e(t.chemin)}</small>` : ''}${t.retirer ? `<small>À la place de ${e(t.retirer)}</small>` : ''}${gain(t)}${t.or ? `<small>${nb(t.or)} d’or</small>` : ''}${seul && t === c.points[0] ? place1 : ''}</div>${carteTalent(t)}</li>`;
   const apres = regrouper(c.r.talents.filter((t) => t.quand !== 'maintenant'));
   const gratuits = c.r.rappels || [];
@@ -99,7 +100,7 @@ export function talents(c) {
   return `${titrePoints(c, c.pointLibre ? (n > 1 ? 'Place tes points' : 'Place ton point') : 'Tes prochains points')}${bandePiece(c)}
 <p class="gros-p">${c.pointLibre ? `Tu as ${pl(n, 'point libre', 'points libres')}. ${n > 1 ? 'Prends-les dans cet ordre.' : ''}` : place ? 'C’est placé. Voici la suite.' : apres.length ? 'Tu n’as aucun point libre. Prends-les dans cet ordre.' : 'Tu n’as aucun point libre, et rien à prévoir pour l’instant.'}</p>
 <ol class="talents">${c.points.map((t) => ligne(t, place ? 'pris' : 'un', place ? 'placé' : 'maintenant')).join('')}${apres.map((t, i) => ligne(t, i || c.points.length ? '' : 'un', e(t.quand))).join('')}</ol>
-${c.pointLibre ? `${gains(c.r.gain_talents)}${seul ? '' : `<div class="actes">${place1}</div>`}` : place ? `<div class="actes">${bouton('Annuler', 'texte', fait(false))}</div>` : ''}
+${c.pointLibre ? (seul ? '' : `${gains(c.r.gain_talents)}<div class="actes">${place1}</div>`) : place ? `<div class="actes">${bouton('Annuler', 'texte', fait(false))}</div>` : ''}
 ${gratuits.length ? `<section class="A-prochain sans-img"><div class="A-dire"><h2>Gratuit, et pas encore pris</h2>${gratuits.map((x) => `<p>${e(x)}</p>`).join('')}</div><div class="A-prix"><span class="prix grand">gratuit</span></div>${ascendance ? `<div class="actes">${vers(ascendance, 'Où prendre ces points', 'plein')}</div>` : ''}</section>` : ''}${demander(c, 'talents')}`;
 }
 

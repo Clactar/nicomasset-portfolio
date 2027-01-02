@@ -715,6 +715,32 @@ test('son perso se relit seul, au plus une fois toutes les cinq minutes, sans re
   assert.match((await etat('?vue=mieux&piece=corps')).html, /J’essaie sur ton perso/, 'mesurée contre l’ancienne robe : la réponse s’efface');
 });
 
+test('ses points viennent de la dernière lecture, jamais d’une liste faite à un autre niveau', async () => {
+  const point = (id, nom, quand = 'maintenant') => ({ id, nom, effet: '+1', quand });
+  passer(3600);
+  await calculer('divine=2', { ...avecPieces(), talents: [point('1', 'Ancien talent')] });
+  passer(301);
+  await lecture(relu({ talents: [point('2', 'Talent du jour'), point('3', 'Talent suivant', 'niveau 61')], gain_talents: ['+1,3 % de dégâts sur un boss'] }));
+  let { html } = await etat('?vue=talents');
+  assert.match(html, /Talent du jour[\s\S]*\+1,3 %<\/b> de dégâts sur un boss[\s\S]*Talent suivant/);
+  assert.doesNotMatch(html, /Ancien talent/);
+  const touche = () => JSON.parse(disque()).warp.touche_le;
+  assert.equal(touche(), instant.toISOString(), 'la relecture passe devant la liste d’en face');
+  const memes = { talents: [point('2', 'Talent du jour'), point('3', 'Talent suivant', 'niveau 61')] };
+  await geste({ geste: 'fait', pas: 'talents', fait: '1' });
+  passer(301);
+  await lecture(relu(memes));
+  assert.deepEqual(JSON.parse(disque()).warp.faits, ['talents'], 'le site du jeu en retard ne décoche rien');
+  assert.notEqual(touche(), instant.toISOString(), 'rien de neuf : l’autre côté garde la sienne');
+  passer(301);
+  await lecture(relu({ perso: { nom: 'persodessai', niveau: 61 }, talents: [point('3', 'Talent suivant')] }));
+  assert.deepEqual(JSON.parse(disque()).warp.faits, [], 'un nouveau point : à placer');
+  assert.match((await etat('?vue=talents')).html, /Tu as 1 point libre[\s\S]*Talent suivant/);
+  passer(301);
+  await lecture(relu({ perso: { nom: 'persodessai', niveau: 62 } }));
+  assert.doesNotMatch((await etat('?vue=talents')).html, /Talent suivant/, 'sans points lus, rien plutôt qu’un vieux conseil');
+});
+
 test('accès expiré : la lecture seule le dit, chaque retour réessaie, et tout repart sans import', async () => {
   passer(301);
   await lecture(rate('acces'));

@@ -16,8 +16,8 @@
 //              ne s'écrit pas ici : gardé en mémoire le temps que le Mac le lise
 //   mieux    : « Chercher mieux », une pièce à la fois : { demande, resultats: { place: { id, resultat, recu_le, avec } } }
 //   lecture  : son perso relu seul, à l'ouverture et au retour sur la page : { demande, le, acces }. `acces` : Path of Building
-//              ne le relie plus au jeu. Une lecture met à jour ce qu'il porte, jamais la liste ni les prix
-//   touche_le : son dernier geste sur cette liste, ou son arrivée. La fenêtre du Mac et le site montrent la même liste : la plus récente
+//              ne le relie plus au jeu. Une lecture met à jour ce qu’il porte et où vont ses points, jamais les achats ni les prix
+//   touche_le : son dernier geste sur cette liste, son arrivée, ou la relecture qui a vu son perso changer. La fenêtre du Mac et le site montrent la même liste : la plus récente
 //              gagne, puis le dernier geste dessus (`listes`, `rejoindreListe`)
 //   seule    : ce résultat vient d'une relecture que la page a lancée seule ; elle n'en lance pas une seconde
 
@@ -161,6 +161,13 @@ export function creerEtat({ lire, sauver, maintenant }) {
     if (r?.etat === 'erreur' || !e.lecture) return {};
     return { lecture: { ...e.lecture, acces: false } };
   }
+  // Où vont ses points : ceux de la lecture. Si elle ne les donne pas, ceux de la liste ne valent qu'au même niveau.
+  const libres = (x) => aPlacer(x).map((t) => t.id).join(' ');
+  const vu = (x) => JSON.stringify([x.perso.niveau, x.talents, x.pieces ? porte(x.pieces) : '']);
+  function points(e, r) {
+    if (Array.isArray(r.talents)) return { talents: r.talents, gain_talents: r.gain_talents || [] };
+    return e.resultat.perso.niveau === r.perso.niveau ? {} : { talents: [], gain_talents: [] };
+  }
   function relu(e, r) {
     const suite = { ...e, lecture: { demande: null, le: maintenant().toISOString(), acces: Boolean(e.lecture.acces) } };
     if (r?.etat !== 'ok') return { ...suite, ...relier(suite, r) };
@@ -171,7 +178,11 @@ export function creerEtat({ lire, sauver, maintenant }) {
     if (!e.resultat || e.demande) return suite;
     const { pieces, perso } = e.resultat;
     if ((pieces && porte(pieces) !== porte(r.pieces)) || perso.niveau !== r.perso.niveau) suite.change ||= { quoi: 'perso' };
-    suite.resultat = { ...e.resultat, pieces: r.pieces, perso: { ...perso, niveau: r.perso.niveau }, lu_le: r.lu_le };
+    suite.resultat = { ...e.resultat, ...points(e, r), pieces: r.pieces, perso: { ...perso, niveau: r.perso.niveau }, lu_le: r.lu_le };
+    // « C'est placé » tient tant que la lecture montre les mêmes points : le site du jeu a souvent quelques minutes de retard.
+    if (libres(suite.resultat) !== libres(e.resultat)) suite.faits = e.faits.filter((x) => x !== 'talents');
+    // Ce qu'il porte ou ses points ont bougé : cette liste passe devant celle d'en face (fenêtre du Mac ou site).
+    if (vu(suite.resultat) !== vu(e.resultat)) suite.touche_le = suite.lecture.le;
     return suite;
   }
 
