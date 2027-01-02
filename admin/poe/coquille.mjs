@@ -12,6 +12,7 @@ import { bourse, contexte, corps, gauche, resume, titre } from './upgrade/ecran.
 import { montre, objet, resumeObjet, titreObjet } from './upgrade/objet.mjs';
 import { mieux, titreMieux } from './upgrade/mieux.mjs';
 import { farmer, meurs, resumeFarmer } from './upgrade/farmer-meurs.mjs';
+import { pageAtlas, resumePoints } from './points/ecran.mjs';
 
 const fichiers = (...l) => l.map((f) => fs.readFileSync(new URL(f, import.meta.url), 'utf8')).join('\n');
 const STYLE = fichiers('./outil.css', './bulles/bulles.css');
@@ -20,22 +21,28 @@ const SCRIPT = fichiers('./bulles/bulles.js', './coquille.client.js');
 export const VERSION = crypto.createHash('sha256').update(STYLE + SCRIPT).digest('hex').slice(0, 12);
 
 const ICONES = {
+  points: '<circle cx="11" cy="5" r="2.500"/><circle cx="5" cy="16" r="2.500"/><circle cx="17" cy="16" r="2.500"/><path d="M9.800 7.200 6.200 13.800M12.200 7.200l3.600 6.600"/>', plus: '<circle cx="5" cy="11" r="1.200"/><circle cx="11" cy="11" r="1.200"/><circle cx="17" cy="11" r="1.200"/>',
   acheter: '<path d="M4 7h14l-1.5 9h-11z"/><path d="M8 7a3 3 0 0 1 6 0"/>', farmer: '<path d="M4 6l5-2 4 2 5-2v12l-5 2-4-2-5 2z"/><path d="M9 4v12M13 6v12"/>',
   meurs: '<path d="M11 3a7 7 0 0 0-4 12.700V18h8v-2.300A7 7 0 0 0 11 3z"/><path d="M8.500 10v1.200M13.500 10v1.200M11 13.500v1"/>', objet: '<path d="M11 4v14M4 11h14"/>',
   crafter: '<path d="M5 17l7-7"/><path d="M10 6l3-3 6 6-3 3z"/>', creer: '<path d="M11 3l2 5.500 5.500 2-5.500 2-2 5.500-2-5.500-5.500-2 5.500-2z"/>', builds: '<path d="M4 6h14M4 11h14M4 16h14"/>',
   farming: '<path d="M11 6c-2-1.500-4.500-2-7-2v12c2.500 0 5 .5 7 2 2-1.500 4.500-2 7-2V4c-2.500 0-5 .5-7 2z"/><path d="M11 6v12"/>',
 };
-const COURTS = { objet: 'Objet', creer: 'Créer', meurs: 'Meurs', farming: 'Guide' };
 
 const REPONSES = { farmer, meurs, objet, mieux };
 const chezLesBuilds = (c) => ['builds', 'guide'].includes(c.vue.ecran);
 
+// Quatre onglets pour chaque session ; le reste, de temps en temps, dans une seconde rangée, repliée sous « Plus » au téléphone.
 function barre(c) {
   if (!c.build.id) return '';
-  const actif = c.vue.question ? c.vue.question.ecran.replace(/-.*/, '') : chezLesBuilds(c) ? 'builds' : c.vue.piece ? 'acheter' : c.vue.ecran === 'farming' || Object.hasOwn(REPONSES, c.vue.ecran) ? c.vue.ecran : 'acheter';
-  const une = (cle, long, dessous, href, plus = '') => `<a href="${e(href)}" ${plus} class="${actif === cle ? 'actif' : ''}"${actif === cle ? ' aria-current="page"' : ''} aria-label="${long}"><svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true">${ICONES[cle]}</svg><b class="long">${long}</b><b class="court" aria-hidden="true">${COURTS[cle] || long.replace('Mes builds', 'Builds')}</b><small>${dessous}</small>${cle === 'builds' && reponses(c.demandes, c.maintenant).length ? '<i class="pastille"></i>' : ''}</a>`;
+  const { ecran, question: q, piece } = c.vue;
+  const actif = q ? q.ecran.replace(/-.*/, '') : chezLesBuilds(c) ? 'builds' : piece ? 'acheter' : ['talents', 'atlas'].includes(ecran) ? 'points' : ecran === 'farming' || Object.hasOwn(REPONSES, ecran) ? ecran : 'acheter';
+  const lien = (cle, href, nom, dedans) => `<a href="${e(href)}" data-vue class="${actif === cle ? 'actif' : ''}"${actif === cle ? ' aria-current="page"' : ''} aria-label="${nom}">${dedans}</a>`;
+  const icone = (cle) => `<svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true">${ICONES[cle]}</svg>`;
+  const grand = (cle, nom, dessous, href) => lien(cle, href, nom, `${icone(cle)}<b>${nom}</b><small>${dessous}</small>${cle === 'builds' && reponses(c.demandes, c.maintenant).length ? '<i class="pastille"></i>' : ''}`);
   const f = c.espace.farming;
-  return `<nav class="qs" aria-label="Que faire">${une('acheter', 'Acheter', resume(c), c.adresse, 'data-vue')}${une('farmer', 'Farmer', resumeFarmer(c), `${c.adresse}?vue=farmer`, 'data-vue')}${f ? une('farming', e(f.titre), e(f.resume), '/admin/poe/farming', 'data-vue') : ''}${une('meurs', 'Je meurs', 'Où ça coince ?', `${c.adresse}?vue=meurs`, 'data-vue')}${une('objet', 'Objet trouvé', resumeObjet(c), `${c.adresse}?vue=objet`, 'data-vue')}${Object.entries(QUESTIONS).map(([k, q]) => une(k, q.titre, 'Demande à Atlas', `${c.adresse}?question=${k}`, 'data-vue')).join('')}${une('builds', 'Mes builds', resumeBuilds(c), '/admin/poe/builds', 'data-vue')}</nav>`;
+  const reste = [['objet', 'Objet trouvé', `${c.adresse}?vue=objet`], ['meurs', 'Je meurs', `${c.adresse}?vue=meurs`], ...(f ? [['farming', e(f.titre), '/admin/poe/farming']] : []), ...Object.entries(QUESTIONS).map(([k, x]) => [k, x.titre, `${c.adresse}?question=${k}`])];
+  const dansPlus = reste.some(([k]) => k === actif);
+  return `<nav class="qs" aria-label="Que faire"><div class="qs-1">${grand('acheter', 'À faire', resume(c), c.adresse)}${grand('points', 'Points', resumePoints(c), `${c.adresse}?vue=talents`)}${grand('farmer', 'Farmer', resumeFarmer(c), `${c.adresse}?vue=farmer`)}${grand('builds', 'Mes builds', resumeBuilds(c), '/admin/poe/builds')}<button type="button" class="plusq${dansPlus ? ' actif' : ''}" data-deplie aria-expanded="false" aria-controls="reste">${icone('plus')}<b>Plus</b></button></div><div class="qs-2" id="reste">${reste.map(([k, nom, href]) => lien(k, href, nom, `${icone(k)}<b>${nom}</b>`)).join('')}</div></nav>`;
 }
 
 function haut(c) {
@@ -55,16 +62,16 @@ function haut(c) {
 export function rendre(s) {
   const c = contexte(s);
   const q = c.vue.question;
-  const plein = { builds: mesBuilds, guide, farming }[c.vue.ecran];
+  const plein = { builds: mesBuilds, guide, farming, atlas: pageAtlas }[c.vue.ecran];
   const bulles = s.bulles || AUCUNE;
   const { html, fiches } = lier(typo(`<div class="A e-${q ? 'question' : c.vue.ecran}${c.r ? '' : ' e-jamais'}">${haut(c)}${barre(c)}${plein ? plein(c) : `<div class="A-corps">${gauche(c)}<main class="A-d" tabindex="-1">${q ? pageQuestion(c, q) : (REPONSES[c.vue.ecran] || corps)(c)}</main></div>`}</div>`), bulles, siennes(c, bulles));
-  return { html, titre: q ? q.titre : plein ? titreBuilds(c) : c.vue.ecran === 'objet' ? titreObjet(c) : c.vue.ecran === 'mieux' ? titreMieux(c) : titre(c), attend: c.objet.demande && !c.objet.demande.muet ? 1000 : (c.mieux.demande && !c.mieux.demande.muet) || c.lecture.enCours ? 2000 : c.demande ? 3000 : 0, resultat: c.resultat_id, adresse: c.adresse, relance: c.relance || '', version: VERSION, bulles: bulles.cle, fiches };
+  return { html, titre: q ? q.titre : c.vue.ecran === 'atlas' ? 'Ton arbre d’Atlas' : plein ? titreBuilds(c) : c.vue.ecran === 'objet' ? titreObjet(c) : c.vue.ecran === 'mieux' ? titreMieux(c) : titre(c), attend: c.objet.demande && !c.objet.demande.muet ? 1000 : (c.mieux.demande && !c.mieux.demande.muet) || c.lecture.enCours ? 2000 : c.demande ? 3000 : 0, resultat: c.resultat_id, adresse: c.adresse, relance: c.relance || '', version: VERSION, bulles: bulles.cle, fiches };
 }
 
 // La clé demandée si le résultat y répond, sinon la première qui a une réponse.
 const parmi = (reponses, cle) => { const l = Object.keys(reponses || {}).filter((k) => reponses[k]); return l.includes(cle) ? cle : l[0] || null; };
-// L'écran que l'adresse demande : ?piece=corps, ?achat=<id>, ?vue=talents, ?vue=farmer&but=or, ?vue=meurs&cause=mana, ?vue=objet&piece=corps, ?vue=mieux&piece=corps, ?question=crafter
-export function lireVue(params, { resultat, objet: trouve }) {
+// L'écran que l'adresse demande : ?piece=corps, ?achat=<id>, ?vue=talents, ?vue=atlas&arbre=breach&noeud=<id>, ?vue=farmer&but=or, ?vue=meurs&cause=mana, ?vue=objet&piece=corps, ?vue=mieux&piece=corps, ?question=crafter
+export function lireVue(params, { resultat, objet: trouve, atlas }) {
   const q = question(params.get('question'), params.get('piece'));
   if (q) return { ecran: 'question', question: q };
   // ?question=farmer : l'adresse d'avant, dans une page restée ouverte.
@@ -81,6 +88,7 @@ export function lireVue(params, { resultat, objet: trouve }) {
     const place = params.get('piece') || '';
     if (Object.hasOwn(PIECES, place) && resultat?.pieces?.[place]) return { ecran: vue, piece: place, place };
   }
+  if (vue === 'atlas') return atlas ? { ecran: vue, arbre: params.get('arbre'), noeud: params.get('noeud') } : { ecran: 'talents' };
   const achat = params.get('achat');
   if (achat) {
     const x = resultat?.etapes.find((y) => (y.id || `e${y.rang}`) === achat);

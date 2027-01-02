@@ -102,11 +102,12 @@ body{margin:0}
 .face{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}.face.seul{grid-template-columns:minmax(0,340px)}
 .calme-p{display:grid;gap:8px}
 
-/* La barre des questions : ce qui n'est pas une pièce */
-.qs{display:flex;background:var(--creux);padding:0 14px 8px;gap:4px;flex:none}
-.ecran .qs a{position:relative;flex:1 1 0;display:grid;align-content:center;min-height:54px;padding:5px 10px;border-radius:5px;background:var(--banc);min-width:0}.ecran .qs a:not(.actif):hover{background:#2c3035}
-.ecran .qs .actif{background:var(--plein);color:var(--encre)}.qs svg,.qs .court{display:none}.qs b{font-weight:640;font-size:17px;line-height:1.2}.qs small{font-size:14.5px;line-height:1.25;color:var(--gris);white-space:nowrap}.qs .actif small{color:#41464d}
-.qs svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* Quatre onglets, puis ce qui sert de temps en temps */
+.qs{background:var(--creux);padding:0 14px 6px;flex:none}.qs-1{display:flex;gap:4px}.qs-2{display:flex;gap:2px;padding-top:4px;flex-wrap:wrap}
+.qs a{position:relative}.qs :is(svg,.plusq){display:none}.qs svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ecran .qs-1 a{flex:1 1 0;display:grid;align-content:center;min-height:54px;padding:5px 14px;border-radius:5px;background:var(--banc);min-width:0}.ecran .qs-1 a:not(.actif):hover{background:#2c3035}
+.ecran .qs-1 .actif{background:var(--plein);color:var(--encre)}.qs-1 b{font-weight:640;font-size:18px;line-height:1.2}.qs small{font-size:14.5px;line-height:1.25;color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qs .actif small{color:#41464d}
+.ecran .qs-2 a{display:flex;align-items:center;min-height:36px;padding:0 12px;border-radius:5px;color:var(--gris);font-size:15px}.qs-2 b{font-weight:500}.ecran .qs-2 a:hover{color:var(--texte)}.ecran .qs-2 .actif{background:var(--haut);color:var(--texte)}
 .pastille{position:absolute;right:8px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--plus)}
 .A-h .lu{color:var(--gris);display:flex;align-items:center;gap:10px;margin-right:auto;white-space:nowrap}.ecran .A-h .lu .lien{min-height:44px}
 
@@ -114,7 +115,6 @@ body{margin:0}
 .ecran .npoint{display:flex;gap:12px;align-items:baseline;min-height:44px;padding:8px 10px;color:var(--gris);border-radius:5px;margin:-6px 0}.ecran .npoint:hover{background:var(--plan)}.npoint b{font:560 18px Archivo;color:var(--magique)}
 .pied{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 10px}.ecran .pied .lien{min-height:44px;white-space:nowrap}
 .toast{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--plan);border-radius:5px;padding:2px 6px 2px 14px;border-left:3px solid var(--plus)}
-.point{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:var(--plan);border-radius:7px;padding:12px 14px}.point b{font-size:18px}.point p{color:var(--magique)}.point .palier{background:var(--magique);color:var(--encre);box-shadow:none}
 .aa{border-collapse:collapse;width:100%}.aa td{white-space:nowrap}.ecran .buts.quatre button{padding:0 9px}.aa :is(th,td){text-align:right;font-weight:600;padding:7px 10px;border-top:1px solid var(--trait)}.aa thead :is(th,td){border:0;color:var(--gris);font-weight:500}.aa tr>:first-child{text-align:left;font-weight:400;color:var(--gris)}.aa td.plus{color:var(--plus)}.aa td.moins{color:var(--moins)}
 .savoir{border-left:3px solid var(--attention);padding:2px 0 2px 14px;display:grid;gap:4px}
 .arret{display:grid;gap:14px;background:var(--haut);border-radius:7px;padding:20px;border-top:4px solid var(--attention)}.arret p{font-size:18px;max-width:56ch}.ecran .arret .second{background:#535a62}.ecran .avant{color:var(--gris);font-weight:500;margin-bottom:-8px;padding-left:10px}
@@ -131,15 +131,13 @@ body{margin:0}
 /* Talents */
 .talents>li{display:grid;grid-template-columns:110px 1fr auto;gap:4px 16px;padding:12px 14px;border-top:1px solid var(--trait);align-items:baseline}.talents>li>div>b{font:560 20px/1.2 Archivo;display:block}.talents>li span{color:var(--magique)}.talents em{font-style:normal;color:var(--gris)}.talents .un{background:var(--haut);border-radius:7px;border:0;padding:18px 14px}.talents .un em{color:var(--texte);font-weight:620}.talents .un+li{border:0}.talents .pris{opacity:.55}.talents .pris em{color:var(--plus)}
 
-/* Huit onglets : le guide farming a une place fixe, tenue par « Toutes les mécaniques ». Plus long, son sous-titre se coupe : il ne serre pas les autres. */
-.ecran .qs a[href$="/farming"]{min-width:158px}
-@container f (max-width:1060px){.ecran .qs a{padding:5px 6px}.ecran .qs a[href$="/farming"]{min-width:136px}.qs b{font-size:14.5px}.qs small{font-size:13px}}
-
 /* Fenêtre étroite et iPhone : la réponse, puis l'équipement ; les questions sous le pouce */
 @container f (max-width:900px){
   .ecran :is(h1,h2),h2{font-size:22px}.prix.grand{font-size:22px}.prix.grand img{width:32px;height:32px}.ecran .gros{font-size:21px}
   .A{height:auto;min-height:100%}
-  .qs{order:9;position:sticky;bottom:0;z-index:5;padding:5px 4px 6px;gap:1px;box-shadow:0 -1px 0 var(--trait)}.qs .long,.qs small{display:none}.qs svg,.qs .court{display:block}.ecran .qs a[href]{min-width:0;justify-items:center;gap:2px;padding:5px 0;min-height:52px;background:none;color:var(--gris)}.ecran .qs .actif{background:var(--haut);color:var(--texte)}.qs b.court{font-size:13px;font-weight:560}.pastille{right:12px;top:5px}
+  .qs{order:9;position:sticky;bottom:0;z-index:5;padding:5px 4px 6px;box-shadow:0 -1px 0 var(--trait);display:flex;flex-direction:column-reverse}.qs small{display:none}.ecran .qs svg{display:block}.ecran .qs .plusq{display:grid}
+  .ecran .qs-1 :is(a,.plusq){flex:1 1 0;justify-items:center;align-content:center;gap:2px;padding:5px 0;min-height:52px;border-radius:5px;background:none;color:var(--gris)}.ecran .qs-1 .actif{background:var(--haut);color:var(--texte)}.qs-1 b{font-size:13px;font-weight:560}.pastille{right:12px;top:5px}
+  .qs-2{display:none;grid-template-columns:1fr 1fr;gap:4px;padding:6px 4px 8px}.qs-1:has([aria-expanded=true])+.qs-2{display:grid}.ecran .qs-2 a{min-height:48px;gap:10px;background:var(--banc);color:var(--texte);font-size:16px}
   .A-h{flex-wrap:wrap;gap:4px 8px;padding:6px 12px 7px}.ecran .persos a{padding:3px 10px}.A-h .lu{margin:0 0 0 auto;gap:8px;font-size:15px}.lu span{display:none}.bourse{flex:1 0 100%;gap:4px}.A:not(.e-acheter,.e-piece,.e-mieux) .A-h .bourse{display:none}.champ{padding:0 7px 0 5px;gap:4px}.champ span{font-size:14px}.champ img+input+span{display:none}.attente .bourse{flex:none}
   .A-corps{display:flex;flex-direction:column}.A-d{order:0;flex:1 0 auto}.A-g{order:1}.A-g.loin{display:none}
   .A-g{padding:12px;gap:7px;overflow:visible}.A-g>.poupee{grid-template-rows:74px 58px 58px 74px;gap:5px;max-height:none;min-height:0;flex:none}.A-g .case>img{max-height:88%}.A-g .prix.mini img{width:16px;height:16px}.A-g .rang{min-width:22px;height:22px;font-size:14px}
@@ -147,7 +145,7 @@ body{margin:0}
   .A-d{padding:10px 12px 14px;overflow:visible;gap:12px}.A-prochain{grid-template-columns:56px minmax(0,1fr);padding:12px;gap:10px 12px}.A-gros{min-height:56px}.A-gros img{max-width:48px;max-height:64px}.A-prix{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}.A-verdict .A-prix{display:grid}.sans-img{grid-template-columns:minmax(0,1fr)}
   .gains li{font-size:17px}.ecran :is(.plein,.second,.choix){padding:0 10px}.ecran .texte{padding:0 4px}.actes{gap:5px}.ecran .actes :is(.plein,.second){flex:1 1 auto}
   .ecran .rangee{grid-template-columns:16px 34px minmax(0,1fr) auto;min-height:52px;gap:0 9px;padding:5px 6px}.r-i img{max-width:34px;max-height:38px}.r-o{display:none}.rangee .r-g{grid-column:3;grid-row:2;font-size:15px;justify-self:start}.rangee .r-t{grid-column:3;grid-row:1}.rangee>:is(.r-n,.r-i,.r-p){grid-row:1/3}.rangee .r-t i{display:none}
-  .pied{padding:0 6px}.ecran .npoint{padding:8px 6px;gap:2px 10px;flex-wrap:wrap}.ecran .avant{padding-left:6px}.point{grid-template-columns:auto 1fr}.point>button{grid-column:1/-1}.aa :is(th,td){padding:6px 4px}.arret{padding:14px}
+  .pied{padding:0 6px}.ecran .npoint{padding:8px 6px;gap:2px 10px;flex-wrap:wrap}.ecran .avant{padding-left:6px}.aa :is(th,td){padding:6px 4px}.arret{padding:14px}
   .A-tete{flex-wrap:wrap;gap:4px 12px}.A-tete .verbes{order:3;flex:1 0 100%}.verbes{align-self:stretch}.ecran .verbes a{padding:0 8px;flex:1 1 auto;text-align:center;white-space:nowrap;font-size:15.5px}
   .face{grid-template-columns:minmax(0,1fr)}.e-piece .face>.objetjeu:last-child:not(:first-child){order:-1}.objetjeu header{min-height:0}
   .talents>li{grid-template-columns:84px 1fr;padding:12px 6px}.talents>li>button{grid-column:1/-1}.talents .un{padding:14px 12px}
@@ -184,7 +182,6 @@ body{margin:0}
 .talents .un+.un{margin-top:6px}
 
 /* Farmer, Je meurs */
-.ecran .qs small{overflow:hidden;text-overflow:ellipsis}
 .jeveux{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.buts{display:flex;gap:4px;flex-wrap:wrap}
 .ecran .buts a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:5px;color:var(--gris);background:var(--creux);font-weight:500}.ecran .buts a:hover{color:var(--texte)}.ecran .buts .actif{background:var(--haut);color:var(--texte);font-weight:620;box-shadow:inset 0 0 0 1px #6a7079}.ecran .buts.quatre a{padding:0 9px}
 .activite{display:grid;gap:8px}.activite header{display:flex;gap:14px;align-items:center}.activite header p{font-size:18px}.activite .palier{height:56px;min-width:56px;font-size:22px;background:var(--creux);box-shadow:inset 0 0 0 1px var(--trait)}
@@ -237,3 +234,38 @@ body{margin:0}
 .bulle,.bulle *{box-sizing:border-box}.bulle p{margin:0}
 .ecran a[data-i]{cursor:pointer}
 @media (hover:none){[data-i]{cursor:pointer}}
+
+/* Tes points : l'arbre se lit sans cliquer. Le jaune est celui des images d'Atlas, autour du talent visé. */
+.ecran{--vise:#ffd65c}
+.tespoints{display:grid;gap:6px}.tespoints .npoint{margin:0}
+.pts{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pts.seul{grid-template-columns:minmax(0,1fr)}
+.pt{display:flex;flex-direction:column;gap:10px;min-width:0;background:var(--haut);border-radius:7px;padding:12px 14px 14px}
+.pt header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.pt header span{color:#c6cbd1;white-space:nowrap}.pt header .ok{color:var(--plus)}
+.pt .actes{margin-top:auto}.ecran .pt .second{background:#535a62}.ecran .pt .second:hover{background:#5f6770}
+.vue-pt{display:block}.planche{border-radius:5px;overflow:hidden;background:#14161a}.planche>img{display:block;width:100%;height:auto}
+.dit{display:grid;gap:5px;align-content:start}.dit p{color:#c6cbd1;max-width:62ch}.ecran .dit .nom{font:600 20px/1.2 Archivo;color:var(--vise)}.ecran .dit .effet{color:var(--magique)}.dit small{color:var(--gris)}
+.options{display:grid;gap:5px}.options li{background:var(--creux);border-radius:5px;padding:7px 11px;color:var(--magique)}.options small{display:block;color:var(--gris);font-size:14px}.options .bonne{box-shadow:inset 3px 0 0 var(--vise)}.options .bonne small{color:var(--vise)}
+.loupe{position:relative;aspect-ratio:900/560;overflow:hidden}.loupe>div{position:absolute}.loupe img{display:block;width:100%;height:auto}
+.n{position:absolute;translate:-50% -50%;aspect-ratio:1;border-radius:50%}
+.n.vise{box-shadow:0 0 0 4px var(--vise),0 0 22px 10px color-mix(in srgb,var(--vise) 35%,transparent)}
+@container f (min-width:901px){.pts.seul .pt{display:grid;grid-template-columns:minmax(400px,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:8px 18px}.pts.seul .vue-pt{grid-row:1/4}.pts.seul .pt :is(header,.dit,.actes){grid-column:2}}
+.talents .illustre{grid-template-columns:110px minmax(0,1fr) minmax(0,420px);align-items:start}.talents .illustre>div:nth-child(2){display:grid;gap:4px;justify-items:start}.talents .plein{margin-top:8px}
+.A-prochain>.planche{grid-column:1/-1;max-width:640px}.A-d>.planche{max-width:640px}
+
+/* L'arbre d'Atlas */
+.A-corps.large{grid-template-columns:minmax(0,1fr)}
+.nombre{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:7px;padding:0 5px;border-radius:4px;background:var(--vise);color:var(--encre);font-size:14px}
+.arbrepage{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:18px;align-items:start}.arbrevue{display:grid;gap:8px}.arbrevue .suite-p{max-width:none}.ecran .e-atlas .buts{order:2}.arbredit{display:grid;gap:12px;align-content:start}.ecran .arbrepage .npoint{margin:0}
+.toile{overflow:auto;height:max(420px,calc(100dvh - 384px));border-radius:7px;background:#14161a;overscroll-behavior:contain}.toile>div{position:relative}.toile img{display:block;width:100%;height:auto}
+.ecran .toile .n{display:grid;place-items:center}.ecran .toile .n:hover{box-shadow:0 0 0 3px var(--plein)}
+.toile .n.pris{box-shadow:0 0 0 3px var(--plus)}.toile .n svg{position:absolute;right:-22%;bottom:-22%;width:58%;height:58%;min-width:14px;min-height:14px;padding:2px;border-radius:50%;background:var(--plus);color:var(--encre)}
+.ecran .toile .suivant{outline:3px dashed var(--vise);outline-offset:5px}.ecran .toile .n.vise{box-shadow:0 0 0 4px var(--vise),0 0 22px 10px color-mix(in srgb,var(--vise) 35%,transparent)}.ecran .toile .suivant.vise{outline:0}
+.ecran .fichea .nom{font-size:21px;color:var(--vise)}.ecran .aide{color:#c6cbd1;font-size:15px}
+.apres-a{display:grid}.ecran .ap{display:grid;gap:1px;padding:8px 10px;border-top:1px solid var(--trait)}.ecran .ap:hover{background:var(--plan)}.ap b{font-weight:600}.ap :is(span,small){color:var(--gris);font-size:15px;line-height:1.3}
+.fb .resume{grid-column:1/-1;max-width:70ch}
+@container f (max-width:1100px){.arbrepage{grid-template-columns:minmax(0,1fr) 340px}.pts{gap:10px}}
+@container f (max-width:900px){
+  .pts,.pts.seul{grid-template-columns:minmax(0,1fr)}.pt{padding:12px}.arbrepage{grid-template-columns:minmax(0,1fr)}
+  .ecran .e-atlas .buts{order:4}.toile{height:62dvh}.toile>div{width:760px}
+  .talents .illustre{grid-template-columns:minmax(0,1fr)}.ecran .buts a{padding:0 11px}
+}

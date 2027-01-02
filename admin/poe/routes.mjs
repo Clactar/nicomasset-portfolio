@@ -5,11 +5,12 @@
 //   poe/espace.json       : persos, builds, codes Path of Building, nouveautés
 //   poe/guides/<id>.html  : le guide autonome d'un build, à une adresse stable (/admin/poe/g/<id>), et celui du farming (guide-farming)
 //   poe/upgrade.json      : l'écran « Acheter », voir upgrade/etat.mjs
+//   poe/atlas.json        : ce qu'il a coché dans son arbre d'Atlas, voir points/etat.mjs
 //   poe/bulles.json       : les fiches du jeu pour les infobulles, voir bulles.mjs
 //   poe/demandes.json     : ce que Nicolas demande ici ; Jarvis le relève, le confie à Atlas et l'acquitte
 //
 // Jarvis sert ces mêmes écrans dans sa fenêtre sur le Mac (`fenetre: true`), avec son propre volume. Les demandes et les
-// refus des deux côtés se rejoignent par POST /admin/api/poe/demandes et /admin/api/poe/refus.
+// refus des deux côtés se rejoignent par POST /admin/api/poe/demandes et /admin/api/poe/refus, ses points d'Atlas par /admin/api/poe/atlas.
 //
 // /admin/poe ouvre « Acheter » pour le build joué. Ses écrans (coquille.mjs) sont des adresses ordinaires ; avec l'en-tête
 // `x-vue`, la même adresse rend l'écran seul, en JSON, et 204 si rien n'a changé. Le guide, lui, est une page à part
@@ -22,11 +23,13 @@ import path from 'node:path';
 import { ETATS, FARMING, injecterRetour, reponses } from './builds.mjs';
 import { lireBulles } from './bulles.mjs';
 import { creerEtat } from './upgrade/etat.mjs';
+import { creerPoints, defautAtlas } from './points/etat.mjs';
 import { lireVue, page, rendre } from './coquille.mjs';
 import { sujetDe, surEcran } from './demander.mjs';
 
 const ID = /^[a-z0-9][a-z0-9-]{0,60}$/;
-const ESPACE_MAX = 4 * 1024 * 1024;
+const ESPACE_MAX = 12 * 1024 * 1024;
+const RESULTAT_MAX = 8 * 1024 * 1024;
 const GUIDE_MAX = 8 * 1024 * 1024;
 const OBJET_MAX = 8 * 1024 * 1024;
 const DEMANDE = /^d-[a-z0-9]{1,16}-[a-f0-9]{6}$/;
@@ -72,7 +75,7 @@ function defautEspace(e) {
     if (b.perso && !persos.has(b.perso)) return `build « ${b.id} » : perso inconnu`;
   }
   if (e.farming != null && ![e.farming.titre, e.farming.resume].every((x) => x && typeof x === 'string')) return 'farming : titre et resume sont attendus';
-  return null;
+  return e.atlas == null ? null : defautAtlas(e.atlas);
 }
 
 export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, html, json, envoyer, rediriger, pageErreur }) {
@@ -95,10 +98,12 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
     sauver: (etats) => ecrire(fichierUpgrade, JSON.stringify(etats)),
     maintenant,
   });
+  const fichierAtlas = path.join(racine, 'atlas.json');
+  const points = creerPoints({ lire: () => JSON.parse(lire(fichierAtlas) || 'null'), sauver: (coches) => ecrire(fichierAtlas, JSON.stringify(coches)), maintenant });
   const joue = () => espace.builds.find((b) => b.upgrade && b.etat === 'joue') || espace.builds.find((b) => b.upgrade);
   const contenu = (build, etat, vue) => ({
     ...etat, build, espace, demandes, fenetre, adresse: `/admin/poe/b/${build.id}/upgrade`,
-    perso: espace.persos.find((x) => x.id === build.perso), icones: espace.monnaies, gemmes: espace.gemmes, bulles, vue,
+    perso: espace.persos.find((x) => x.id === build.perso), atlas: points.pour(espace.atlas), icones: espace.monnaies, gemmes: espace.gemmes, bulles, vue,
   });
   // Les images arrivent dans le résultat, en `data:`. Servies à part et gardées par le navigateur, un écran pèse dix fois moins.
   const images = new Map();
@@ -120,7 +125,7 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
     const [, id, suite] = /^\/admin\/poe\/b\/([^/]+)(\/upgrade|\/guide)?$/.exec(pathname) || [];
     const build = espace.builds.find((b) => b.id === id);
     if (!build) return null;
-    if (suite === '/upgrade') return build.upgrade ? { build, vue: (etat) => lireVue(q, etat) } : null;
+    if (suite === '/upgrade') return build.upgrade ? { build, vue: (etat) => lireVue(q, { ...etat, atlas: espace.atlas }) } : null;
     if (suite === '/guide') return fenetre && build.guide ? { build: joue() || AUCUN, vue: () => ({ ecran: 'guide', fiche: id }) } : null;
     return { build: joue() || AUCUN, vue: () => ({ ecran: 'builds', fiche: id, compare: q.get('comparer') === '1' }) };
   };
@@ -228,6 +233,11 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
       if (!refus || typeof refus !== 'object') return json(res, 400, { erreur: 'refus attendus' });
       return json(res, 200, { changes: upgrade.rejoindreRefus(refus, (id) => espace.builds.some((b) => b.id === id)), refus: upgrade.refus() });
     }
+    if (p === '/admin/api/poe/atlas' && m === 'POST') {
+      const { coches } = JSON.parse((await lireCorps(req)).toString('utf8'));
+      if (!coches || typeof coches !== 'object') return json(res, 400, { erreur: 'coches attendues' });
+      return json(res, 200, { changees: points.rejoindre(coches), coches: points.coches() });
+    }
     if (p === '/admin/api/poe/ack' && m === 'POST') {
       const corps = JSON.parse((await lireCorps(req)).toString('utf8'));
       const le = maintenant().toISOString();
@@ -247,7 +257,7 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
     }
     const mu = /^\/admin\/api\/poe\/upgrade\/(prendre|avancement|resultat)$/.exec(p);
     if (mu && m === 'POST') {
-      const corps = JSON.parse((await lireCorps(req)).toString('utf8'));
+      const corps = JSON.parse((await lireCorps(req, RESULTAT_MAX)).toString('utf8'));
       if (mu[1] === 'prendre') return json(res, 200, { demande: upgrade.prendre(corps) });
       if (mu[1] === 'avancement') return json(res, upgrade.avancer(corps) ? 200 : 409, {});
       let connue;
@@ -322,11 +332,12 @@ export function creerPoe({ dossier, maintenant, fenetre, lireCorps, formulaire, 
         return rediriger(res, `/admin/poe/b/${id}/upgrade`);
       }
       if (action === '/upgrade/geste' && m === 'POST') {
-        const f = formulaire(await lireCorps(req, 4096));
-        const compte = upgrade.geste(id, f);
+        const f = formulaire(await lireCorps(req, 64 * 1024));
+        const coches = f.geste === 'atlas' ? points.geste(espace.atlas, f) : null;
+        const compte = !coches && upgrade.geste(id, f);
         // Un geste fait depuis « Mes builds » (sa monnaie) laisse sur « Mes builds ».
         const ici = ouVa(new URL(url.searchParams.get('ici') || '/', 'http://x')) || ouVa(new URL(`/admin/poe/b/${id}/upgrade`, 'http://x'));
-        return json(res, 200, vueDe(ici, compte && f.geste !== 'bourse' ? { dernier: f.pas } : {}));
+        return json(res, 200, vueDe(ici, coches ? { coches } : compte && f.geste !== 'bourse' ? { dernier: f.pas } : {}));
       }
       // La page d'avant le 27/12 au soir, restée ouverte : 401 la fait se recharger.
       return envoyer(res, 401);

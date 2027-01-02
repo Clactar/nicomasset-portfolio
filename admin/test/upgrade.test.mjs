@@ -113,7 +113,7 @@ test('une demande : prise une fois, suivie ligne à ligne, un second appui ne la
 
 test('un résultat d’avant, sans pièces ni places, s’affiche en entier', async () => {
   const { html } = await etat();
-  assert.match(html, /Place ton point : Vite[\s\S]*Gemme[\s\S]*or à confirmer[\s\S]*2 achats, 10 exaltés en tout/);
+  assert.match(html, /Passif[\s\S]*1 point à placer[\s\S]*Vite[\s\S]*C’est placé[\s\S]*Gemme[\s\S]*or à confirmer[\s\S]*2 achats, 10 exaltés en tout/);
   assert.match(html, /Ton équipement s’affichera ici/);
   assert.match((await etat('?achat=baton-1')).html, /Le bâton[\s\S]*Chercher en vente[\s\S]*C’est ton achat 2 sur 2/);
   assert.match((await etat('?piece=corps')).html, /Gemme/, 'une pièce inconnue ramène à la liste');
@@ -351,7 +351,7 @@ test('Farmer : la réponse de chaque but, un but absent ne se propose pas, un vi
   assert.match((await etat('?vue=talents')).html, /but=ascendance[\s\S]*Deux points\.[\s\S]*Où prendre ces points/);
 });
 
-test('Guide farming : sans page, aucun onglet ; arrivée, elle a le sien après « Farmer », dans un cadre ; retirée, elle disparaît', async () => {
+test('Guide farming : sans page, aucun onglet ; arrivée, elle a le sien dans la seconde rangée, dans un cadre ; retirée, elle disparaît', async () => {
   const api = async (chemin, corps) => (await appel(`/admin/api/poe${chemin}`, { methode: 'PUT', session: false, jeton: true, corps })).statut;
   const avec = JSON.stringify({ ...ESPACE, farming: { titre: 'Guide farming', resume: 'Toutes <les> mécaniques', maj: '2027-01-01' } });
   const page = '<!doctype html><html><body><h2 id="ritual">SECRET</h2></body></html>';
@@ -363,8 +363,7 @@ test('Guide farming : sans page, aucun onglet ; arrivée, elle a le sien après 
   assert.equal(await api('/espace', avec), 200);
 
   const { html } = await etat('?vue=farmer');
-  assert.deepEqual([...html.matchAll(/aria-label="([^"]+)"><svg/g)].map((x) => x[1]), ['Acheter', 'Farmer', 'Guide farming', 'Je meurs', 'Objet trouvé', 'Crafter', 'Créer un build', 'Mes builds']);
-  assert.match(html, /Toutes &lt;les&gt; mécaniques/);
+  assert.deepEqual([...html.matchAll(/aria-label="([^"]+)"><svg/g)].map((x) => x[1]), ['À faire', 'Points', 'Farmer', 'Mes builds', 'Objet trouvé', 'Je meurs', 'Guide farming', 'Crafter', 'Créer un build']);
   assert.match(html, /href="\/admin\/poe\/farming#ritual"[^>]*>Comprendre cette mécanique</);
   assert.doesNotMatch((await etat('?vue=farmer&but=or')).html, /Comprendre cette mécanique/, 'sans ancre connue, pas de lien');
   const r = await appel('/admin/poe/farming');

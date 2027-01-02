@@ -45,12 +45,28 @@ const toucherFiche = (ev) => {
 };
 new MutationObserver(() => document.querySelectorAll('body>.bulle').forEach((x) => { x.onclick = toucherFiche; })).observe(document.body, { childList: true });
 
+// L'arbre d'Atlas est plus grand que son cadre : il s'ouvre sur le talent entouré, puis garde la place où il l'a laissé.
+const toile = () => z.querySelector('.toile');
+const placeToile = () => { const t = toile(); return t && { arbre: t.dataset.arbre, x: t.scrollLeft, y: t.scrollTop }; };
+function cadrer(avant) {
+  const t = toile();
+  if (!t) return;
+  const memeArbre = avant?.arbre === t.dataset.arbre;
+  if (memeArbre) t.scrollTo(avant.x, avant.y);
+  const n = t.querySelector('.vise');
+  if (!n) return;
+  const [a, b] = [n.getBoundingClientRect(), t.getBoundingClientRect()];
+  if (memeArbre && a.left >= b.left && a.right <= b.right && a.top >= b.top && a.bottom <= b.bottom) return;
+  t.scrollTo(t.scrollLeft + a.left + a.width / 2 - b.left - b.width / 2, t.scrollTop + a.top + a.height / 2 - b.top - b.height / 2);
+}
 // Ce qu'il est en train d'écrire et ce qu'il a déplié survivent à la mise à jour du même écran.
-function poser(d, ailleurs) {
+function poser(d, ailleurs, garde) {
   // Un montant déjà enregistré se relit du serveur, qui le tient à jour : un achat coché le fait baisser.
   const tapes = champs().filter((i) => i === document.activeElement || (i.value !== i.defaultValue && (frappe || !i.closest('.champ') || !enregistre()))).map((i) => [cleDe(i), i.value, i === document.activeElement, i.selectionStart, i.selectionEnd]);
   const ouverts = [...z.querySelectorAll('details[open][id]')].map((x) => x.id);
   const y = hauteurs();
+  const vue = placeToile();
+  const gauche = z.querySelector('.A-g')?.scrollTop || 0;
   if (ailleurs || !Bulles.figee) Bulles.fermer();
   z.innerHTML = d.html;
   Bulles.charger({ fiches: d.fiches });
@@ -64,7 +80,8 @@ function poser(d, ailleurs) {
     }
     for (const id of ouverts) { const x = document.getElementById(id); if (x) x.open = true; }
   }
-  remettre(ailleurs ? [0, y[1]] : y);
+  remettre(ailleurs && !garde ? [0, ...(z.querySelector('.A-g') ? [gauche] : [])] : y);
+  cadrer(vue);
   Object.assign(z.dataset, { cle: d.cle, attend: d.attend, resultat: d.resultat, adresse: d.adresse, relance: d.relance, bulles: d.bulles });
   document.title = d.titre;
   prevoir();
@@ -73,7 +90,7 @@ function poser(d, ailleurs) {
 // /admin/poe/farming#ritual : l'ancre est pour la page du cadre.
 const ancrer = () => { const f = z.querySelector('.e-farming iframe'); if (f && location.hash) f.contentWindow.location.replace(f.getAttribute('src') + location.hash); };
 // Une réponse partie avant un geste plus récent est écartée. Session perdue ou version changée : la page se recharge.
-async function demander(url, options = {}, ailleurs = false) {
+async function demander(url, options = {}, ailleurs = false, garde = false) {
   const n = ++tour;
   const r = await fetch(url, { redirect: 'manual', ...options, headers: { 'x-vue': ailleurs ? 'neuve' : z.dataset.cle } });
   if (r.type === 'opaqueredirect' || r.status === 401) { location.reload(); return false; }
@@ -82,7 +99,7 @@ async function demander(url, options = {}, ailleurs = false) {
   const d = await r.json();
   if (d.version !== z.dataset.version) { location.reload(); return false; }
   if (n !== tour) return false;
-  poser(d, ailleurs);
+  poser(d, ailleurs, garde);
   return true;
 }
 // Un guide ouvert garde sa place et ses cases : rien ne le redessine dans son dos.
@@ -146,25 +163,33 @@ async function copier(b) {
     dire(document.execCommand('copy') ? 'Code copié' : 'Copie-le ici');
   }
 }
-async function aller(url) {
+// `garde` : un talent touché dans l'arbre. La page ne remonte pas, et « retour » ne les repasse pas un par un.
+async function aller(url, garde) {
   history.replaceState({ y: hauteurs() }, '');
   try {
     await garder();
-    const pris = await demander(url, {}, true);
-    if (pris) { history.pushState({}, '', url); ancrer(); z.querySelector('.A-d')?.focus({ preventScroll: true }); }
+    const pris = await demander(url, {}, true, garde);
+    if (pris && garde) {
+      history.replaceState({}, '', url);
+      z.querySelector('.toile .vise')?.focus({ preventScroll: true });
+      // En étroit, la fiche est sous l'arbre : on l'amène, sinon rien ne semble s'être passé.
+      const f = z.querySelector('.fichea');
+      if (f && f.getBoundingClientRect().top > innerHeight - 160) f.scrollIntoView({ block: 'end' });
+    } else if (pris) { history.pushState({}, '', url); ancrer(); z.querySelector('.A-d')?.focus({ preventScroll: true }); }
   } catch { location.href = url; }
   suivre();
 }
 
 document.addEventListener('click', (ev) => {
   const a = ev.target.closest('a[data-vue]');
-  if (a && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey) { ev.preventDefault(); aller(a.getAttribute('href')); return; }
+  if (a && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey) { ev.preventDefault(); aller(a.getAttribute('href'), 'garde' in a.dataset); return; }
   const b = ev.target.closest('button');
   if (!b) return;
   if (b.dataset.bascule) {
     for (const id of b.dataset.bascule.split(' ')) { const x = document.getElementById(id); x.hidden = !x.hidden; }
     if (b.dataset.ouvre) document.getElementById(b.dataset.ouvre).hidden = false;
-  } else if (b.dataset.code) copier(b);
+  } else if ('deplie' in b.dataset) b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true');
+  else if (b.dataset.code) copier(b);
   else if ('objet' in b.dataset) essayer(b, () => lireObjet({}));
   else if (b.dataset.mieux) essayer(b, async () => { await garder(); await envoyer(adresse().replace(/upgrade$/, 'mieux'), { place: b.dataset.mieux }); });
   else if (b.dataset.geste) essayer(b, async () => { await garder(); await geste(Object.fromEntries(new URLSearchParams(b.dataset.geste))); });
@@ -213,6 +238,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { re
 addEventListener('focus', relirePerso);
 addEventListener('pageshow', (ev) => { if (ev.persisted) relire(); });
 ancrer();
+cadrer();
 suivre();
 prevoir();
 relirePerso();
