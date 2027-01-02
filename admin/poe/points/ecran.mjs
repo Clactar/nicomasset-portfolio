@@ -46,7 +46,7 @@ function passif(c) {
   if (!c.r) return null;
   if (!c.pointLibre) {
     const t = c.r.talents.find((x) => x.quand !== 'maintenant');
-    return t ? { ligne: vers(versPassif(c), `<span>Prochain point, ${e(t.quand)}</span><b>${e(t.nom)}</b>`, 'npoint', sur(cleTalent(t))) } : null;
+    return t ? { ligne: vers(versPassif(c), `<span>Prochain point, ${e(t.quand)}</span><b>${e(t.nom)}</b>${c.vieux ? `<small>perso lu ${quand(c.r.lu_le, c.maintenant)}</small>` : ''}`, 'npoint', sur(cleTalent(t))) } : null;
   }
   const [t, ...suite] = c.points;
   const n = somme(c.points);
